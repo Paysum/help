@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "maple",
-  "name": "PaySum Help",
-  "description": "Support for PaySum buyers and sellers.",
+  "name": "Paysum Help",
+  "description": "Support for Paysum buyers and sellers.",
   "logo": "/logo/paysum.png",
   "favicon": "/logo/favicon.png",
   "colors": {
@@ -211,7 +211,7 @@
   "footer": {
     "links": [
       {
-        "header": "PaySum",
+        "header": "Paysum",
         "items": [
           {
             "label": "Service status",
