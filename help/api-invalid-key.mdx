@@ -1,0 +1,23 @@
+---
+title: "unauthorized"
+description: "The request has no key, a wrong key, or a key you turned off or that ran out."
+icon: "/icons/Code.svg"
+---
+
+## What this means
+
+The request has no key, a wrong key, or a key you turned off or that ran out.
+
+You may also see: invalid_api_key / api_key_disabled / api_key_expired
+
+## What to do
+
+1. Send the header Authorization: Bearer sk_… on every request.
+2. Check the key in Integrations → API keys is enabled and not expired. Create a new one if needed.
+
+<Frame>
+  <img className="block dark:hidden" src="https://paysum.io/docs-assets/integrations/api-keys.webp" alt="API keys in the dashboard" loading="lazy" />
+  <img className="hidden dark:block" src="https://paysum.io/docs-assets/integrations/api-keys.dark.webp" alt="API keys in the dashboard" loading="lazy" />
+</Frame>
+
+[Open API keys](https://paysum.io/dashboard/api-keys)

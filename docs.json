@@ -1,0 +1,228 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "PaySum Help",
+  "description": "Support for PaySum buyers and sellers.",
+  "logo": "/logo/paysum.png",
+  "favicon": "/logo/favicon.png",
+  "colors": {
+    "primary": "#2259c7",
+    "light": "#82b2ff",
+    "dark": "#194bab"
+  },
+  "background": {
+    "color": {
+      "light": "#f8faff",
+      "dark": "#1c1c1c"
+    }
+  },
+  "contextual": {
+    "display": "header",
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "grok",
+      "aistudio"
+    ]
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start here",
+        "pages": [
+          "index"
+        ],
+        "icon": "/icons/Home.svg"
+      },
+      {
+        "group": "For buyers",
+        "pages": [
+          "help/find-my-order"
+        ],
+        "icon": "/icons/Box.svg"
+      },
+      {
+        "group": "Set up your store",
+        "pages": [
+          "help/create-store",
+          "help/add-product",
+          "help/sell-file",
+          "help/import",
+          "help/change-look",
+          "help/custom-domain",
+          "help/announcement-bar",
+          "help/status-page",
+          "help/team"
+        ],
+        "icon": "/icons/Shop2.svg"
+      },
+      {
+        "group": "Sell and get paid",
+        "pages": [
+          "help/turn-on-payments",
+          "help/manual-payments",
+          "help/crypto-coins",
+          "help/withdraw",
+          "help/buyer-missing-order",
+          "help/refund",
+          "help/coupon"
+        ],
+        "icon": "/icons/Card.svg"
+      },
+      {
+        "group": "Connect your tools",
+        "pages": [
+          "help/discord-roles",
+          "help/sale-alerts",
+          "help/sell-on-website",
+          "help/api-key"
+        ],
+        "icon": "/icons/Plug.svg"
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          {
+            "group": "Checkout",
+            "pages": [
+              "help/invalid-email",
+              "help/accept-terms",
+              "help/no-methods",
+              "help/method-unavailable",
+              "help/coupon-invalid",
+              "help/coupon-expired",
+              "help/coupon-free-shipping",
+              "help/gift-card-invalid",
+              "help/gift-card-short",
+              "help/balance-short",
+              "help/balance-sign-in",
+              "help/discord-required",
+              "help/shipping-address",
+              "help/no-shipping-country",
+              "help/store-not-found",
+              "help/session-expired",
+              "help/fraud-hold",
+              "help/too-many-requests"
+            ],
+            "icon": "/icons/Cart.svg"
+          },
+          {
+            "group": "Payment setup",
+            "pages": [
+              "help/stripe-key-format",
+              "help/stripe-rejected",
+              "help/webhook-secret",
+              "help/provider-could-not-create",
+              "help/usd-only",
+              "help/square-location",
+              "help/crypto-wallet-missing",
+              "help/owner-only-credentials",
+              "help/custom-provider-url"
+            ],
+            "icon": "/icons/Card.svg"
+          },
+          {
+            "group": "Orders and delivery",
+            "pages": [
+              "help/no-keys",
+              "help/keyauth-missing",
+              "help/order-not-completed",
+              "help/supplier-out"
+            ],
+            "icon": "/icons/Box.svg"
+          },
+          {
+            "group": "Discord",
+            "pages": [
+              "help/discord-add-bot",
+              "help/discord-guild-access",
+              "help/discord-grant-failed",
+              "help/discord-roles-fetch",
+              "help/discord-webhook-url"
+            ],
+            "icon": "/icons/Discord.svg"
+          },
+          {
+            "group": "Custom domains",
+            "pages": [
+              "help/domain-premium",
+              "help/domain-invalid",
+              "help/domain-taken",
+              "help/domain-txt",
+              "help/domain-propagating",
+              "help/domain-ddos"
+            ],
+            "icon": "/icons/Global.svg"
+          },
+          {
+            "group": "Sign-in and account",
+            "pages": [
+              "help/wrong-password",
+              "help/bad-code",
+              "help/too-many-attempts",
+              "help/account-exists",
+              "help/password-rules",
+              "help/suspended"
+            ],
+            "icon": "/icons/Users.svg"
+          },
+          {
+            "group": "API, embeds and webhooks",
+            "pages": [
+              "help/api-invalid-key",
+              "help/api-permission",
+              "help/api-rate-limit",
+              "help/api-bad-request",
+              "help/api-build-failed",
+              "help/webhook-signature",
+              "help/elements-hosted",
+              "help/elements-trace"
+            ],
+            "icon": "/icons/Code.svg"
+          }
+        ],
+        "icon": "/icons/AlertCircle.svg"
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Developer docs",
+        "href": "https://docs.paysum.io"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Contact support",
+      "href": "https://paysum.io/contact"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/help",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "header": "PaySum",
+        "items": [
+          {
+            "label": "Service status",
+            "href": "https://status.paysum.io"
+          },
+          {
+            "label": "Contact support",
+            "href": "https://paysum.io/contact"
+          }
+        ]
+      }
+    ]
+  }
+}

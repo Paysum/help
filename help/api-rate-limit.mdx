@@ -1,0 +1,21 @@
+---
+title: "rate_limit_exceeded"
+description: "This key made too many requests this hour."
+icon: "/icons/Code.svg"
+---
+
+## What this means
+
+This key made too many requests this hour.
+
+## What to do
+
+1. Wait the number of seconds in the Retry-After header, then retry.
+2. Cache answers you ask for often, such as the product list.
+
+<Frame>
+  <img className="block dark:hidden" src="https://paysum.io/docs-assets/integrations/api-keys.webp" alt="API keys in the dashboard" loading="lazy" />
+  <img className="hidden dark:block" src="https://paysum.io/docs-assets/integrations/api-keys.dark.webp" alt="API keys in the dashboard" loading="lazy" />
+</Frame>
+
+[Rate limits](https://docs.paysum.io/api/rate-limits)

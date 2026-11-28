@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  --help-line: #dbe5f5;
+  --help-card: #fff;
+  --help-tint: #edf3ff;
+}
+
+.dark {
+  --help-line: #3a3a3a;
+  --help-card: #242424;
+  --help-tint: #25344d;
+}
+
+#content-area :is(h1, h2, h3) {
+  font-family: "Manrope", var(--font-sans, sans-serif);
+  text-wrap: balance;
+}
+
+#content-area p {
+  text-wrap: pretty;
+}
+
+#content-area .card {
+  border-color: var(--help-line);
+  background-color: var(--help-card);
+}
+
+#content-area a.card:hover {
+  background-color: var(--help-tint);
+}
+
+#content-area a.card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sidebar-group img[src*="/icons/"] {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  object-fit: contain;
+}
+
+.dark .sidebar-group img[src*="/icons/"] {
+  filter: brightness(1.8) saturate(.7);
+}
+
+.chat-assistant-floating-input {
+  display: none;
+}

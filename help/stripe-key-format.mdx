@@ -1,0 +1,24 @@
+---
+title: "Use a Stripe secret key (sk_live_"
+description: "The key pasted isn’t a secret key. Usually it’s the publishable key, which starts with pk_."
+icon: "/icons/Card.svg"
+---
+
+## What this means
+
+The key pasted isn’t a secret key. Usually it’s the publishable key, which starts with pk_.
+
+You may also see: sk_test_) or restricted key (rk_live_ / rk_test_).
+
+## What to do
+
+1. In Stripe, open Developers → API keys.
+2. Reveal and copy the Secret key (starts with sk_), not the Publishable key.
+3. Paste it into Paysum and save.
+
+<Frame>
+  <img className="block dark:hidden" src="https://paysum.io/docs-assets/payments/overview.webp" alt="The Payments page in the dashboard" loading="lazy" />
+  <img className="hidden dark:block" src="https://paysum.io/docs-assets/payments/overview.dark.webp" alt="The Payments page in the dashboard" loading="lazy" />
+</Frame>
+
+[Open Payment methods](https://paysum.io/dashboard/payments)

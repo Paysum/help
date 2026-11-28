@@ -1,0 +1,21 @@
+---
+title: "Endpoints must use https://."
+description: "A custom payment provider URL is not secure, or has a password inside it."
+icon: "/icons/Card.svg"
+---
+
+## What this means
+
+A custom payment provider URL is not secure, or has a password inside it.
+
+You may also see: Put credentials in the headers, not in the URL.
+
+## What to do
+
+1. Use an address that starts with https://.
+2. Move any key or password out of the URL and into the header fields.
+
+<Frame>
+  <img className="block dark:hidden" src="https://paysum.io/docs-assets/payments/overview.webp" alt="The Payments page in the dashboard" loading="lazy" />
+  <img className="hidden dark:block" src="https://paysum.io/docs-assets/payments/overview.dark.webp" alt="The Payments page in the dashboard" loading="lazy" />
+</Frame>

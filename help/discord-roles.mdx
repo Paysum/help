@@ -1,0 +1,33 @@
+---
+title: "Set up Discord roles"
+description: "Give buyers a Discord role after payment and fix roles that do not arrive."
+icon: "/icons/Discord.svg"
+---
+
+## Connect your server
+
+1. Open [**Discord → Roles** in the PaySum dashboard](https://paysum.io/dashboard/discord/integration).
+2. Select **Add bot to server**. In Discord, select your server and authorize the bot.
+3. In Discord, open **Server Settings → Roles**. Give the bot **Manage Roles**, then move its role above every role it needs to grant.
+4. Back in PaySum, select **Pick a linked server**, then select your server.
+
+## Map a product to a role
+
+In **Role mappings**, select a product and the Discord role the buyer should get. Add the mapping. If a role is missing after you change the Discord role order, select **Refresh roles**.
+
+Buyers link Discord at checkout using the account that should receive the role. PaySum assigns the role when the order completes. A pending order does not grant access.
+
+<Frame caption="Role mappings in the PaySum dashboard.">
+  <img className="block dark:hidden" src="https://paysum.io/docs-assets/growth/discord-roles.webp" alt="Discord role mappings in the PaySum dashboard" width="1440" height="1407" loading="lazy" />
+  <img className="hidden dark:block" src="https://paysum.io/docs-assets/growth/discord-roles.dark.webp" alt="Discord role mappings in the PaySum dashboard" width="1440" height="1407" loading="lazy" />
+</Frame>
+
+## Fix a missing role
+
+**If you are the buyer:** Check that the order is complete. Open the store's Discord server with the same Discord account you linked at checkout. If the role is still missing, give the store your order ID. Do not buy the product again to fix a role.
+
+**If you run the store:** Open **Orders** and check that the order completed. Check the product mapping, the buyer's Discord account, and their server membership. Confirm that the bot is still in the linked server, has **Manage Roles**, and sits above the role it should grant. If the server or role still does not appear, see [Discord server access](/help/discord-guild-access) or [Discord roles do not load](/help/discord-roles-fetch).
+
+## Choose what happens on a refund
+
+Under **On refund or chargeback**, choose whether to remove the role and remove the buyer from the server, remove only the role, or leave the role in place.
