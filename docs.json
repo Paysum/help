@@ -223,6 +223,10 @@
           }
         ]
       }
-    ]
+    ],
+    "socials": {
+      "discord": "https://discord.gg/9qWgjNYF7n",
+      "x": "https://x.com/paysumhq"
+    }
   }
 }
