@@ -97,6 +97,8 @@
               "help/coupon-free-shipping",
               "help/gift-card-invalid",
               "help/gift-card-short",
+              "help/voucher-invalid",
+              "help/voucher-short",
               "help/balance-short",
               "help/balance-sign-in",
               "help/discord-required",
@@ -120,7 +122,8 @@
               "help/square-location",
               "help/crypto-wallet-missing",
               "help/owner-only-credentials",
-              "help/custom-provider-url"
+              "help/custom-provider-url",
+              "help/rewarble-unavailable"
             ],
             "icon": "/icons/Card.svg"
           },
