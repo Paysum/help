@@ -4,8 +4,8 @@
 .tutorial-frame { overflow: hidden; border: 1px solid #8794ab55; border-radius: .85rem; margin-block: 1.25rem; background: #101725; }
 .tutorial-frame img { display: block; width: 100%; height: auto; margin: 0; }
 .tutorial-frame img.hidden { display: none; }
-.dark .tutorial-frame img.dark\\:block { display: block; }
-.dark .tutorial-frame img.dark\\:hidden { display: none; }
+.dark .tutorial-frame img[class~="dark:block"] { display: block; }
+.dark .tutorial-frame img[class~="dark:hidden"] { display: none; }
 .tutorial-card { display: grid; gap: .35rem; padding: 1rem; border: 1px solid #8794ab55; border-radius: .75rem; color: inherit; text-decoration: none; }
 .tutorial-card:hover { border-color: #527ff3; background: #527ff315; }
 .tutorial-card span { font-size: .9rem; }
