@@ -1,6 +1,4 @@
 .help-brand { display: inline-flex; gap: .65rem; align-items: center; white-space: nowrap; font-weight: 650; }
-.help-chat { padding: .5rem .75rem; border: 1px solid currentColor; border-radius: .55rem; cursor: pointer; }
-.help-chat:hover { opacity: .8; }
 .tutorial-frame { overflow: hidden; border: 1px solid #8794ab55; border-radius: .85rem; margin-block: 1.25rem; background: #101725; }
 .tutorial-frame img { display: block; width: 100%; height: auto; margin: 0; }
 .tutorial-frame img.hidden { display: none; }
@@ -27,7 +25,6 @@ footer a + a { margin-inline-start: 1.25rem; }
   --help-card: #151f32;
   --help-focus: #87adff;
 }
-.nextra-navbar { --nextra-navbar-height: 60px; }
 .nextra-navbar .nextra-search input,
 .help-home-search .nextra-search input {
   border: 1px solid var(--help-edge);
