@@ -1,18 +1,12 @@
-# Paysum Help
+# Paysum Help Center
 
-This Mintlify site serves buyers and sellers. Developer documentation stays at
-`docs.paysum.io`.
+The Nextra site serves buyer and seller tutorials. Article source stays in
+`help/*.mdx` and sidebar order comes from `docs.json`. The build generates
+the Nextra content and Pagefind index from those files.
 
-Run `npx mint dev --port 3334` from this directory to preview the site. Run
-`npx mint broken-links` to check local links.
+Run `npm ci` and `npm run build` for the static site in `out/`. Use
+`npm run dev` for editing. Preview the static build to test search.
 
-## Publish
-
-Create a new **Site** in the Paysum Mintlify organization and connect this
-repository on `main`, with the content directory set to the repository root.
-Verify the Mintlify preview before connecting `help.paysum.io`. Do not change
-the `docs.paysum.io` project or its DNS.
-
-Every article from the previous site keeps its `/help/<slug>` path. The `/help`
-landing page redirects to `/`, and old article fragments still open the matching
-article. Dashboard screenshots use the public Paysum assets.
+Existing article URLs are `/help/<slug>`. The index is at `/help` and old
+article fragments still open the matching article. Dashboard captures use
+sample store data so public tutorials contain no customer information.

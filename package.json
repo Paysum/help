@@ -1,0 +1,20 @@
+{
+  "name": "paysum-help",
+  "private": true,
+  "scripts": {
+    "prepare:content": "node scripts/patch-nextra.mjs && node scripts/prepare-content.mjs",
+    "dev": "npm run prepare:content && next dev --webpack",
+    "build": "npm run prepare:content && next build --webpack",
+    "postbuild": "pagefind --site out --output-path out/_pagefind --root-selector article --exclude-selectors '.nextra-breadcrumb,.nextra-toc,.nextra-navigation'"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "nextra": "^4.6.0",
+    "nextra-theme-docs": "4.6.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.4.0"
+  }
+}

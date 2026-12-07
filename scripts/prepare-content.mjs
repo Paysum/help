@@ -1,0 +1,45 @@
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+
+const config = JSON.parse(await readFile('docs.json', 'utf8'))
+const meta = {}
+const listed = new Set()
+const titles = new Map()
+const articles = (await readdir('help')).filter((file) => file.endsWith('.mdx')).sort()
+
+await mkdir('content/help', { recursive: true })
+await mkdir('public', { recursive: true })
+for (const path of ['logo', 'images', 'icons', 'legacy-links.js']) {
+  await cp(path, `public/${path}`, { recursive: true })
+}
+
+for (const file of articles) {
+  const source = await readFile(`help/${file}`, 'utf8')
+  const title = source.match(/^title: "(.+)"$/m)?.[1]
+  if (!title) throw new Error(`Missing title in ${file}`)
+  titles.set(file.slice(0, -4), title)
+  await writeFile(`content/help/${file}`, source)
+}
+
+function addGroup({ group, pages }) {
+  const entries = pages.filter((page) => typeof page === 'string' && page.startsWith('help/'))
+  if (entries.length) meta[`--${group}`] = { type: 'separator', title: group }
+  for (const entry of entries) {
+    const slug = entry.slice(5)
+    if (!titles.has(slug)) throw new Error(`Missing article: ${entry}`)
+    meta[slug] = titles.get(slug)
+    listed.add(slug)
+  }
+  for (const child of pages.filter((page) => typeof page === 'object')) addGroup(child)
+}
+
+for (const group of config.navigation.groups) addGroup(group)
+for (const [slug, title] of titles) if (!listed.has(slug)) meta[slug] = title
+await writeFile('content/help/_meta.js', `export default ${JSON.stringify(meta, null, 2)}\n`)
+await writeFile('content/_meta.js', 'export default { index: "Home", help: "All articles" }\n')
+await writeFile('content/index.mdx', await readFile('index.mdx', 'utf8'))
+await writeFile('content/help/index.mdx', [
+  '---', 'title: All articles', '---', '',
+  ...Object.entries(meta).map(([key, value]) => typeof value === 'string'
+    ? `- [${value.replaceAll('[', '\\[').replaceAll(']', '\\]')}](/help/${key})`
+    : `\n## ${value.title}\n`),
+].join('\n'))
