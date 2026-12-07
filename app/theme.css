@@ -12,3 +12,67 @@
 footer a + a { margin-inline-start: 1.25rem; }
 .tutorial-frame figcaption { padding: .65rem .85rem; background: #8794ab16; color: #b7c5df; font-size: .875rem; }
 .tutorial-card strong { display: flex; align-items: center; gap: .6rem; }
+
+:root {
+  --help-text: #19253a;
+  --help-muted: #52617a;
+  --help-edge: #dce5f1;
+  --help-card: #f5f8fe;
+  --help-focus: #2364e4;
+}
+.dark {
+  --help-text: #edf2fb;
+  --help-muted: #a7b3c9;
+  --help-edge: #25324a;
+  --help-card: #151f32;
+  --help-focus: #87adff;
+}
+.nextra-navbar { --nextra-navbar-height: 60px; }
+.nextra-navbar .nextra-search input,
+.help-home-search .nextra-search input {
+  border: 1px solid var(--help-edge);
+  border-radius: .65rem;
+  background: var(--help-card);
+}
+.help-nav-link { font-size: .875rem; font-weight: 550; color: var(--help-muted); }
+.nextra-sidebar { border-inline-end: 1px solid var(--help-edge); }
+.nextra-sidebar a, .nextra-mobile-nav a { line-height: 1.4; }
+.nextra-breadcrumb { color: var(--help-muted); }
+article h1 { color: var(--help-text); letter-spacing: -.035em; }
+.help-home-search { margin-block: 1.5rem 2rem; }
+.help-home-search .nextra-search input { width: 100%; padding: .8rem 1rem; font-size: 1rem; }
+.help-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: .75rem;
+  margin-block: 1rem 1.5rem;
+}
+.help-card-grid .tutorial-card {
+  padding: 1rem 1.05rem;
+  background: var(--help-card);
+  color: var(--help-text);
+  border-color: var(--help-edge);
+  text-decoration: none;
+  transition: border-color .15s, background-color .15s;
+}
+.help-card-grid .tutorial-card:hover { border-color: var(--help-focus); }
+.tutorial-card span { color: var(--help-muted); line-height: 1.45; }
+.tutorial-card:focus-visible { outline: 2px solid var(--help-focus); outline-offset: 3px; }
+.tutorial-card img { flex: 0 0 20px; margin: 0; }
+@media (max-width: 480px) {
+  .help-brand { font-size: .9rem; }
+  .help-nav-link { display: none; }
+}
+.help-article-heading { margin-block: 1.75rem 1rem; }
+.help-article-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 690;
+  line-height: 1.12;
+}
+.help-article-heading p {
+  margin-block-start: .65rem;
+  color: var(--help-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}

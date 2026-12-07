@@ -1,4 +1,4 @@
-import { Cards, Callout } from 'nextra/components'
+import { Search, Callout } from 'nextra/components'
 import { useMDXComponents as getThemeComponents } from 'nextra-theme-docs'
 
 const themeComponents = getThemeComponents()
@@ -21,7 +21,8 @@ export function useMDXComponents(components) {
     Frame,
     Note,
     Card,
-    CardGroup: Cards,
+    CardGroup: ({ children }) => <div className="help-card-grid">{children}</div>,
+    HelpSearch: () => <div className="help-home-search" data-pagefind-ignore><Search placeholder="Search tutorials and troubleshooting…" /></div>,
     ...components,
   }
 }

@@ -14,6 +14,10 @@ export default async function Page({ params }) {
   const { default: Content, toc, metadata, sourceCode } = await importPage(resolvedParams.mdxPath)
   return (
     <Wrapper toc={toc} metadata={metadata} sourceCode={sourceCode}>
+      <header className="help-article-heading">
+        <h1>{metadata.title}</h1>
+        {metadata.description && <p>{metadata.description}</p>}
+      </header>
       <Content params={resolvedParams} />
     </Wrapper>
   )
