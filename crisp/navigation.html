@@ -1,0 +1,297 @@
+<style id="paysum-help-nav-style">
+.csh-article .csh-aside.paysum-has-navigation{max-height:none;overflow:visible}
+.csh-article .csh-aside.paysum-has-navigation > :not(.paysum-help-nav){display:none}
+.paysum-help-nav{box-sizing:border-box;font-size:14px;line-height:1.45;margin:0 0 24px;color:inherit;background:transparent;overflow:visible}
+.paysum-help-nav details{display:block;max-height:none;overflow:visible;background:transparent;margin:3px 0}
+.paysum-help-nav summary{display:list-item;cursor:pointer;padding:7px 8px;font-weight:600;overflow-wrap:anywhere}
+.paysum-help-nav > details > summary{font-size:15px}
+.paysum-help-nav a,.paysum-help-index a{color:inherit;text-decoration:none}
+.paysum-help-nav a:hover,.paysum-help-nav a:focus-visible,.paysum-help-index a:hover,.paysum-help-index a:focus-visible{text-decoration:underline}
+.paysum-help-nav ul{margin:0 0 6px 12px;padding:0 0 0 9px;border-left:1px solid #8895aa55;list-style:none}
+.paysum-help-nav li a,.paysum-help-index-link{display:block;padding:5px 7px;border-radius:5px;overflow-wrap:anywhere}
+.paysum-help-nav [aria-current=page]{background:#2469ce1a;font-weight:700}
+.paysum-help-nav-mobile{display:none}
+.paysum-help-index{--directory-line:#8797ae45;--directory-accent:#2267ce;scroll-margin-top:24px;margin:32px 0;line-height:1.55}
+.paysum-help-index *{box-sizing:border-box}
+.paysum-directory-header{border-bottom:1px solid var(--directory-line);padding:0 0 22px}
+.paysum-directory-header h2{margin:0 0 4px;font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.035em}
+.paysum-directory-header p{margin:0;opacity:.76}
+.paysum-directory-layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px;padding-top:22px}
+.paysum-directory-categories{align-self:start;position:sticky;top:14px;min-width:0}
+.paysum-directory-categories button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:8px 10px;margin-bottom:3px;border:0;border-radius:6px;color:inherit;background:transparent;font:inherit;font-size:14px;cursor:pointer}
+.paysum-directory-categories button:hover,.paysum-directory-categories button[aria-pressed=true]{background:#2267ce1a}
+.paysum-directory-categories button[aria-pressed=true]{font-weight:650}
+.paysum-directory-count{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.paysum-directory-content{min-width:0}
+.paysum-directory-search{display:flex;align-items:center;gap:10px;border:1px solid var(--directory-line);border-radius:8px;padding:0 12px}
+.paysum-directory-search:focus-within{outline:2px solid #5999f4;outline-offset:1px}
+.paysum-directory-search svg{flex:none;opacity:.75}
+.paysum-help-index-filter{min-width:0;flex:1;padding:10px 0;border:0;outline:0;color:inherit;background:transparent;font:inherit;font-size:15px}
+.paysum-help-index-status{margin:8px 0 16px;font-size:13px;opacity:.76}
+.paysum-help-index-list section{margin:0 0 20px}
+.paysum-help-index-list h3{margin:0;font-size:15px;font-weight:650;border-bottom:1px solid var(--directory-line);padding:5px 0 8px}
+.paysum-help-index-list ul{list-style:none;padding:0;margin:0}
+.paysum-help-index-list li{border-bottom:1px solid var(--directory-line)}
+.paysum-help-index-list li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 8px;color:inherit;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
+.paysum-help-index-list li a:hover{background:#2267ce12;text-decoration:none}
+.paysum-help-index-list li a::after{content:"";flex:none;width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.65;margin-right:4px}
+.paysum-help-index [hidden]{display:none}
+.paysum-directory-link{display:inline-flex;align-items:center;border:1px solid #8797ae55;border-radius:6px;padding:6px 11px;margin:2px 0 18px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
+.paysum-directory-link:hover{background:#2267ce12}
+@media(max-width:900px){.paysum-help-nav-desktop{display:none}.paysum-help-nav-mobile{display:block;border:1px solid #8895aa55;border-radius:8px;padding:4px 8px}}
+@media(max-width:680px){.paysum-directory-layout{grid-template-columns:minmax(0,1fr);gap:12px}.paysum-directory-categories{position:static;display:flex;overflow:auto;gap:4px;padding-bottom:5px}.paysum-directory-categories button{width:auto;flex:none;white-space:nowrap;margin:0;padding:6px 9px}}
+body.paysum-theme{--ph-bg:#101722;--ph-panel:#172232;--ph-line:#2b3a50;--ph-text:#edf4ff;--ph-muted:#aabbd1;--ph-blue:#80baff;background:var(--ph-bg);color:var(--ph-text);color-scheme:dark;font-family:system-ui,sans-serif}
+body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;border-bottom:1px solid var(--ph-line)}
+.paysum-theme .csh-header-background{display:none!important}
+.paysum-theme > header > .csh-wrapper{display:flex;align-items:center;gap:14px;width:auto;max-width:none;padding:10px clamp(14px,3vw,40px);margin:0}
+.paysum-theme .csh-header-main{display:contents}
+.paysum-theme .csh-header-main-logo{float:none;margin:0;margin-right:auto;color:var(--ph-text)!important}
+.paysum-theme .csh-header-main-actions,.paysum-theme .csh-header-main .csh-clear{display:none}
+.paysum-theme .csh-header-search{flex:0 1 340px;min-width:0;margin:0!important;padding:0!important}
+.paysum-theme .csh-header-search-field{background:var(--ph-panel)!important;border:1px solid var(--ph-line);border-radius:8px;color:var(--ph-text)!important}
+.paysum-theme .csh-header-search-field input{color:inherit!important}
+.paysum-theme .csh-header-search-field input::placeholder{color:var(--ph-muted)}
+.paysum-theme > .paysum-shell{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;background:var(--ph-bg)!important;color:var(--ph-text)}
+.paysum-shell > .csh-wrapper{box-sizing:border-box;width:100%;max-width:1180px;min-width:0;margin:0 auto;padding:clamp(22px,4vw,54px)}
+.paysum-shell > .paysum-help-nav{position:sticky;top:var(--ph-header,70px);max-height:calc(100dvh - var(--ph-header,70px));overflow:auto;padding:20px 14px;border-right:1px solid var(--ph-line);margin:0;scrollbar-width:thin}
+.paysum-shell > .paysum-help-nav details{background:transparent}
+.paysum-shell > .paysum-help-nav > details > summary{display:none}
+.paysum-shell .paysum-help-nav a,.paysum-shell .paysum-help-nav summary{color:var(--ph-muted)}
+.paysum-shell .paysum-help-nav a:hover,.paysum-shell .paysum-help-nav summary:hover{color:var(--ph-text);background:var(--ph-panel)}
+.paysum-shell .paysum-help-nav [aria-current=page]{color:var(--ph-blue)}
+.paysum-shell .csh-article > aside{display:none}
+.paysum-shell .csh-article .csh-article-content{float:none;width:100%;max-width:780px;margin:0 auto;background:transparent;color:inherit}
+.paysum-shell .csh-article-content-wrap{padding:0!important}
+.paysum-shell .csh-article-content-header,.paysum-shell .csh-article-content-text,.paysum-shell .csh-article-content-updated{color:inherit}
+.paysum-shell .csh-article-content-text a,.paysum-shell .csh-article-content-header a{color:var(--ph-blue)}
+.paysum-shell .csh-home{padding:0;color:inherit}
+.paysum-shell .csh-home > :not(.paysum-help-index):not(.paysum-home-top){display:none}
+.paysum-home-top{display:grid;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--ph-line)}
+.paysum-home-title{margin:0;font:700 clamp(32px,5vw,55px)/1.07 system-ui,sans-serif;letter-spacing:-.045em}
+.paysum-home-top p{margin:9px 0 0;color:var(--ph-muted);font-size:16px}
+.paysum-home-top h2{margin:0 0 12px;font:650 19px/1.3 system-ui,sans-serif}
+.paysum-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.paysum-topic-grid a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--ph-line);border-radius:9px;background:var(--ph-panel);font-size:14px;font-weight:650;color:var(--ph-text);text-decoration:none}
+.paysum-topic-grid a:hover,.paysum-topic-grid a:focus-visible{border-color:var(--ph-blue);color:var(--ph-blue)}
+.paysum-topic-grid img{width:30px;height:30px;object-fit:contain;flex:none}
+.paysum-theme .paysum-help-index{--directory-line:var(--ph-line);--directory-accent:var(--ph-blue);scroll-margin-top:calc(var(--ph-header,70px) + 16px)}
+.paysum-theme .paysum-directory-header p,.paysum-theme .paysum-help-index-status{color:var(--ph-muted);opacity:1}
+.paysum-theme > footer,.paysum-theme > footer .csh-theme-background-color-default{background:#111b2a!important;color:var(--ph-text)}
+.paysum-browse-toggle{display:none}
+@media(max-width:1050px){.paysum-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.paysum-theme > .paysum-shell{display:block}.paysum-shell > .paysum-help-nav{display:none;position:static;max-height:55dvh;border:0;border-bottom:1px solid var(--ph-line)}.paysum-shell > .paysum-help-nav.is-open{display:block}.paysum-browse-toggle{display:block;color:var(--ph-text);background:var(--ph-panel);border:1px solid var(--ph-line);border-radius:7px;padding:8px;font:inherit;cursor:pointer}}
+@media(max-width:480px){.paysum-theme > header > .csh-wrapper{flex-wrap:wrap}.paysum-theme .csh-header-search{flex-basis:100%}.paysum-topic-grid{grid-template-columns:1fr}}
+</style>
+<script>
+/* paysum-help-navigation */
+(() => {
+  const sections = [
+    ['Orders and checkout', '/en/category/buyer-help-l3qumh/'],
+    ['Store setup', '/en/category/store-setup-1833rsp/'],
+    ['Payments and refunds', '/en/category/payments-162toop/'],
+    ['Discord', '/en/category/discord-12vxic1/'],
+    ['Developer tools', '/en/category/developer-tools-npbvn2/'],
+    ['Accounts and access', '/en/category/accounts-kkqjcd/']
+  ];
+  const pending = new Map();
+  function articles(path) {
+    if (!pending.has(path)) pending.set(path, fetch(path).then(response => {
+      if (!response.ok) throw Error('Category unavailable');
+      return response.text();
+    }).then(html => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const items = new Map();
+      for (const link of doc.querySelectorAll('a[href^="/en/article/"]')) {
+        const heading = link.querySelector('.csh-category-item-title');
+        if (heading) items.set(link.getAttribute('href'), heading.textContent.trim());
+      }
+      return items;
+    }).catch(error => { pending.delete(path); throw error; }));
+    return pending.get(path);
+  }
+  function link(label, href) {
+    const item = document.createElement('a');
+    item.textContent = label;
+    item.href = href;
+    if (href === location.pathname) item.setAttribute('aria-current', 'page');
+    return item;
+  }
+  function navigation(current, mobile) {
+    const nav = document.createElement('nav');
+    nav.className = 'paysum-help-nav paysum-help-nav-' + (mobile ? 'mobile' : 'desktop');
+    nav.setAttribute('aria-label', 'Browse Paysum Help');
+    const browse = document.createElement('details');
+    browse.open = !mobile;
+    const label = document.createElement('summary');
+    label.textContent = 'Browse Help Center';
+    const all = link('All articles', '/en/#all-articles');
+    all.className = 'paysum-help-index-link';
+    const home = link('Help Center home', '/en/');
+    home.className = all.className;
+    browse.append(label, home, all);
+    for (const [title, path] of sections) {
+      const group = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = title;
+      const list = document.createElement('ul');
+      function append(title, href) {
+        const row = document.createElement('li');
+        row.append(link(title, href));
+        list.append(row);
+      }
+      append('View category', path);
+      group.append(summary, list);
+      group.addEventListener('toggle', async () => {
+        if (!group.open || list.dataset.loaded) return;
+        try {
+          const items = await articles(path);
+          if (list.dataset.loaded) return;
+          for (const [href, title] of items) append(title, href);
+          list.dataset.loaded = 'true';
+        } catch { /* The category link is always available. */ }
+      });
+      browse.append(group);
+      if (current === path) group.open = true;
+    }
+    nav.append(browse);
+    return nav;
+  }
+  function mountIndex(home) {
+    if (home.querySelector('#all-articles')) return;
+    const index = document.createElement('section');
+    index.id = 'all-articles';
+    index.className = 'paysum-help-index';
+    index.setAttribute('aria-labelledby', 'paysum-help-index-title');
+    index.innerHTML = `
+      <header class="paysum-directory-header">
+        <h2 id="paysum-help-index-title">All articles</h2>
+        <p>Browse Paysum tutorials or search by title.</p>
+      </header>
+      <div class="paysum-directory-layout">
+        <nav class="paysum-directory-categories" aria-label="Article categories"></nav>
+        <div class="paysum-directory-content">
+          <label class="paysum-directory-search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input class="paysum-help-index-filter" type="search" aria-label="Search article titles" placeholder="Search article titles…">
+          </label>
+          <p class="paysum-help-index-status" role="status">Loading articles…</p>
+          <div class="paysum-help-index-list"></div>
+        </div>
+      </div>`;
+    const list = index.querySelector('.paysum-help-index-list');
+    const status = index.querySelector('[role=status]');
+    const filter = index.querySelector('input');
+    const categories = index.querySelector('.paysum-directory-categories');
+    home.append(index);
+
+    Promise.allSettled(sections.map(([, path]) => articles(path))).then(results => {
+      let selected = -1;
+      const tabs = [];
+      function addCategory(title, id, count) {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.append(title);
+        if (count !== null) {
+          const badge = document.createElement('span');
+          badge.className = 'paysum-directory-count';
+          badge.textContent = count;
+          tab.append(badge);
+        }
+        tab.addEventListener('click', () => { selected = id; update(); });
+        categories.append(tab);
+        tabs.push(tab);
+      }
+      const total = results.reduce((count, result) => count + (result.value?.size ?? 0), 0);
+      addCategory('All categories', -1, total);
+      results.forEach((result, i) => {
+        const [title, path] = sections[i];
+        addCategory(title, i, result.value?.size ?? null);
+        const section = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.append(link(title, path));
+        const items = document.createElement('ul');
+        if (result.status === 'fulfilled') for (const [href, title] of result.value) {
+          const row = document.createElement('li');
+          row.append(link(title, href));
+          items.append(row);
+        }
+        section.append(heading, items);
+        list.append(section);
+      });
+      const sectionsLoaded = results.every(result => result.status === 'fulfilled');
+      const groups = [...list.children];
+      function update() {
+        const terms = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let count = 0;
+        tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i - 1 === selected)));
+        groups.forEach((group, i) => {
+          const matchesCategory = selected === -1 || selected === i;
+          let matches = 0;
+          for (const row of group.querySelectorAll('li')) {
+            const title = row.textContent.toLowerCase();
+            row.hidden = !matchesCategory || !terms.every(term => title.includes(term));
+            if (!row.hidden) matches++;
+          }
+          group.hidden = !matchesCategory || (terms.length > 0 && !matches);
+          count += matches;
+        });
+        status.textContent = (count ? count + (count === 1 ? ' article' : ' articles') : 'No matching articles') +
+          (sectionsLoaded ? '' : '. Some categories could not load. Use the category links to browse them.');
+      }
+      filter.addEventListener('input', () => {
+        selected = -1;
+        update();
+      });
+      update();
+      if (location.hash === '#all-articles') index.scrollIntoView();
+    });
+  }
+  function mountHome(home) {
+    const top = document.createElement('div');
+    top.className = 'paysum-home-top';
+    top.innerHTML = '<div><h1 class="paysum-home-title">Paysum Help Center</h1><p>Find help with purchases, checkout, and running your store.</p></div><section aria-labelledby="paysum-topics-title"><h2 id="paysum-topics-title">Browse by topic</h2><div class="paysum-topic-grid"></div></section>';
+    const grid = top.querySelector('.paysum-topic-grid');
+    const icons = ['buyer-help', 'store-setup', 'payments', 'discord', 'developer-tools', 'accounts'];
+    sections.forEach(([title, path], index) => {
+      const card = link(title, path);
+      const image = document.createElement('img');
+      image.alt = '';
+      image.width = image.height = 30;
+      image.src = 'https://raw.githubusercontent.com/Paysum/help/95ff18c/images/categories/' + icons[index] + '.png';
+      card.prepend(image);
+      grid.append(card);
+    });
+    home.prepend(top);
+    mountIndex(home);
+  }
+  function mount() {
+    const home = document.querySelector('.csh-home');
+    const article = document.querySelector('.csh-article');
+    const category = document.querySelector('.csh-category, .csh-category-items, .csh-category-list');
+    const wrapper = (home || article || category)?.closest('.csh-wrapper');
+    const header = document.querySelector('body > header');
+    const search = header?.querySelector('.csh-header-search input');
+    if (!wrapper || !header || !search || document.body.classList.contains('paysum-theme')) return;
+    const current = article?.querySelector('.csh-aside a[href^="/en/category/"]')?.getAttribute('href') || location.pathname;
+    const nav = navigation(current, false);
+    nav.id = 'paysum-help-sidebar';
+    wrapper.before(nav);
+    wrapper.parentElement.classList.add('paysum-shell');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = 'Browse';
+    toggle.className = 'paysum-browse-toggle';
+    toggle.setAttribute('aria-controls', nav.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(nav.classList.toggle('is-open'))));
+    search.closest('form').before(toggle);
+    document.body.classList.add('paysum-theme');
+    const setHeaderHeight = () => document.body.style.setProperty('--ph-header', header.offsetHeight + 'px');
+    setHeaderHeight();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(setHeaderHeight).observe(header);
+    if (home) mountHome(home);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
+  else mount();
+})();
+</script>
