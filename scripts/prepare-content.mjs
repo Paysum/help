@@ -8,7 +8,7 @@ const articles = (await readdir('help')).filter((file) => file.endsWith('.mdx'))
 
 await mkdir('content/help', { recursive: true })
 await mkdir('public', { recursive: true })
-for (const path of ['logo', 'images', 'icons', 'legacy-links.js']) {
+for (const path of ['logo', 'images', 'icons']) {
   await cp(path, `public/${path}`, { recursive: true })
 }
 
@@ -19,6 +19,16 @@ for (const file of articles) {
   titles.set(file.slice(0, -4), title)
   await writeFile(`content/help/${file}`, source)
 }
+
+// Older links use an article slug as the URL fragment.
+await writeFile('public/legacy-links.js', `
+const legacyHelpSlugs = new Set(${JSON.stringify([...titles.keys()])})
+
+if (location.pathname === '/' || /^\\/help\\/?$/.test(location.pathname)) {
+  const slug = location.hash.slice(1)
+  if (legacyHelpSlugs.has(slug)) location.replace('/help/' + slug + location.search)
+}
+`)
 
 function addGroup({ group, pages }) {
   const entries = pages.filter((page) => typeof page === 'string' && page.startsWith('help/'))
