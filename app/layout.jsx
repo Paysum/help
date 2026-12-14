@@ -38,10 +38,7 @@ export default async function RootLayout({ children }) {
         >
           {children}
         </Layout>
-        <Script id="paysum-crisp-config" strategy="beforeInteractive">
-          {"window.$crisp = window.$crisp || []; window.CRISP_WEBSITE_ID = 'e4e4a31b-1d51-41d9-b06f-7281dfe1c392';"}
-        </Script>
-        <Script src="https://client.crisp.chat/l.js" strategy="lazyOnload" />
+        <Script src="https://monolithlabs.tech/api/v1/widget.js" data-workspace="paysum" data-mode="support" data-accent="#2563eb" strategy="afterInteractive" />
         <Script src="/legacy-links.js" strategy="afterInteractive" />
       </body>
     </html>
