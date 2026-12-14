@@ -24,10 +24,11 @@ export default async function RootLayout({ children }) {
             <img className="help-logo-dark" src="/logo/dark.svg" width="112" height="24" alt="Paysum" />
             Help Center
           </span>}>
+            <a className="help-nav-link" href="https://feedback.paysum.io/?support=1">Support ↗</a>
             <a className="help-nav-link" href="https://dashboard.paysum.io">Dashboard</a>
           </Navbar>}
           pageMap={await getPageMap()}
-          nextThemes={{ defaultTheme: 'dark' }}
+          nextThemes={{ defaultTheme: 'light' }}
           copyPageButton={false}
           sidebar={{ defaultMenuCollapseLevel: 2 }}
           toc={{ title: 'On this page' }}

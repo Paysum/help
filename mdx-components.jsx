@@ -22,7 +22,8 @@ export function useMDXComponents(components) {
     Note,
     Card,
     CardGroup: ({ children }) => <div className="help-card-grid">{children}</div>,
-    HelpSearch: () => <div className="help-home-search" data-pagefind-ignore><Search placeholder="Search tutorials and troubleshooting…" /></div>,
+    SupportLinks: () => <div className="help-contact"><a href="https://feedback.paysum.io/?support=1">Message support ↗</a><a href="https://status.paysum.io/">Service status ↗</a></div>,
+    HelpSearch: () => <div className="help-home-search" data-pagefind-ignore><Search placeholder="Search orders, payments, stores…" /></div>,
     ...components,
   }
 }
