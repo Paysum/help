@@ -1,4 +1,7 @@
 .help-brand { display: inline-flex; gap: .65rem; align-items: center; white-space: nowrap; font-weight: 650; }
+.help-brand img { width: clamp(86px, 24vw, 112px); height: auto; }
+.help-brand .help-logo-dark, .dark .help-brand .help-logo-light { display: none; }
+.dark .help-brand .help-logo-dark { display: block; }
 .tutorial-frame { overflow: hidden; border: 1px solid #8794ab55; border-radius: .85rem; margin-block: 1.25rem; background: #101725; }
 .tutorial-frame img { display: block; width: 100%; height: auto; margin: 0; }
 .tutorial-frame img.hidden { display: none; }

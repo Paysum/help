@@ -10,6 +10,7 @@ export const metadata = {
   title: { default: 'Paysum Help Center', template: '%s | Paysum Help' },
   description: 'Tutorials and troubleshooting for Paysum buyers and sellers.',
   icons: '/logo/favicon.png',
+  openGraph: { images: [{ url: 'https://paysum.io/banner-image.png', width: 1200, height: 630 }] },
 }
 
 export default async function RootLayout({ children }) {
@@ -18,7 +19,11 @@ export default async function RootLayout({ children }) {
       <Head color={{ hue: 215, saturation: 88 }}><meta name="application-name" content="Paysum Help Center" /></Head>
       <body>
         <Layout
-          navbar={<Navbar logo={<span className="help-brand"><img src="/logo/favicon.png" width="28" height="28" alt="" />Paysum Help Center</span>}>
+          navbar={<Navbar logo={<span className="help-brand">
+            <img className="help-logo-light" src="/logo/light.svg" width="112" height="24" alt="Paysum" />
+            <img className="help-logo-dark" src="/logo/dark.svg" width="112" height="24" alt="Paysum" />
+            Help Center
+          </span>}>
             <a className="help-nav-link" href="https://dashboard.paysum.io">Dashboard</a>
           </Navbar>}
           pageMap={await getPageMap()}
