@@ -1,18 +1,24 @@
 ---
-title: "Move from another platform"
-description: "Bring products over from Shoppex, SellAuth, Sell.app and others."
+title: "Import a store without losing existing products"
+description: "Choose a destination, check delivery and decide which catalog items to keep."
 icon: "/icons/Download.svg"
 ---
 
-## Steps
+Open [Store imports](https://dashboard.paysum.io/import-store) in the store that should receive the products. Check the store name before you enter a key.
 
-1. Open Settings → Import store.
-2. Pick the platform you’re leaving and paste the API key it gives you.
-3. Check the list of products it found, then import them.
+## Keep or replace the current catalog
 
-<Frame>
-  <img className="block dark:hidden" src="/images/dashboard/settings/import-store.webp" alt="Importing products from another platform" loading="lazy" width="1600" height="1025" />
-  <img className="hidden dark:block" src="/images/dashboard/settings/import-store.dark.webp" alt="Importing products from another platform" loading="lazy" width="1600" height="1025" />
-</Frame>
+A standard import adds products and updates matches. Leave **Replace catalog data** off if you want to keep unrelated listings.
 
-[Open Import store](https://paysum.io/dashboard/import-store)
+For a fresh catalog, the store owner can select **Replace catalog data**. Products are preselected. Coupons are separate and unavailable for Shopify. Back up your catalog first. After confirmation and a successful import, unmatched items in the selected groups are permanently removed. Orders and customers stay.
+
+If the option is disabled, verify that you own the destination store. If you see a migration warning, contact support. A new store has no existing catalog to replace.
+
+## Check the result
+
+1. Select the platform and enter its credentials. If you have several source stores, specify the store ID where available.
+2. Run the import and read any warnings before publishing.
+3. Open a product with multiple variants. Compare each price, the category, the description and the delivery settings against the source.
+4. Test delivery before switching your storefront links.
+
+[Check Komerza stock and delivery](/help/komerza-stock) · [Connect Shopify sync](/help/shopify-sync)

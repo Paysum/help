@@ -1,0 +1,18 @@
+---
+title: "Check Komerza stock after an import"
+description: "Find out why a variant has a price but no available keys."
+---
+
+Open **Products**, choose the imported item and check **Delivery** for each variant. Two variants can have different inventory even when they share a product page.
+
+## The keys are missing
+
+Check that the Komerza key has `user.view`, `stores.view` and `stores.products.view`. Pause sales at the source while importing. A sale during a paginated read can change the number of keys between pages.
+
+If the import reports an inventory error, compare the available count in Komerza and retry once stock is stable. Existing key pools are protected against accidental refills. Reconcile unsold keys manually if you have already sold from this pool.
+
+## The product needs delivery setup
+
+For files and dynamic delivery, configure the file or endpoint in Paysum and test the result. A stock count alone cannot deliver a file.
+
+If the product has no category, grant `stores.categories.view` and [repeat the import](/help/import) with replacement off.

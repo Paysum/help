@@ -4,7 +4,9 @@ import { useMDXComponents } from '../../mdx-components'
 export const generateStaticParams = generateStaticParamsFor('mdxPath')
 
 export async function generateMetadata({ params }) {
-  return (await importPage((await params).mdxPath)).metadata
+  const { mdxPath = [] } = await params
+  const { metadata } = await importPage(mdxPath)
+  return { ...metadata, alternates: { canonical: '/' + mdxPath.join('/') } }
 }
 
 const { wrapper: Wrapper } = useMDXComponents()

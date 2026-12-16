@@ -110,3 +110,26 @@ article:has(.help-home-search) li a:hover { color: var(--help-focus); }
   .help-card-grid { grid-template-columns: 1fr; }
   .help-card-grid .tutorial-card { padding: 16px; gap: 6px; }
 }
+
+article:has(.help-home-search) ul {
+  border: 1px solid var(--help-edge);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--help-card);
+}
+article:has(.help-home-search) li:last-child { border-bottom: 0; }
+article:has(.help-home-search) li a {
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  gap: 16px;
+  line-height: 1.5;
+}
+article:has(.help-home-search) li a:is(:hover,:focus-visible) {
+  background: color-mix(in srgb, var(--help-focus) 7%, transparent);
+  outline-offset: -3px;
+}
+.help-article-heading p { max-width: 62ch; text-wrap: pretty; }
+article:not(:has(.help-home-search)) h2 { letter-spacing: -.025em; padding-top: .5rem; }
+article:not(:has(.help-home-search)) ol > li { padding-inline-start: .4rem; margin-block: .65rem; }
+article:not(:has(.help-home-search)) ol > li::marker { color: var(--help-focus); font-weight: 600; }

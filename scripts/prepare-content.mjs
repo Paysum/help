@@ -53,3 +53,12 @@ await writeFile('content/help/index.mdx', [
     ? `- [${value.replaceAll('[', '\\[').replaceAll(']', '\\]')}](/help/${key})`
     : `\n## ${value.title}\n`),
 ].join('\n'))
+
+const routes = ['', 'help', ...Array.from(titles.keys(), slug => 'help/' + slug)]
+await writeFile('public/sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map(route => `<url><loc>https://help.paysum.io/${route}</loc></url>`),
+  '</urlset>',
+].join('\n'))
+await writeFile('public/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://help.paysum.io/sitemap.xml\n')
