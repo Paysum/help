@@ -1,7 +1,9 @@
 import Script from 'next/script'
 import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
-import { Footer, Layout, Navbar } from 'nextra-theme-docs'
+import GuideLayout from './GuideLayout'
+import { navigation } from './navigation'
+import { Footer, Navbar } from 'nextra-theme-docs'
 import 'nextra-theme-docs/style.css'
 import './theme.css'
 
@@ -18,7 +20,7 @@ export default async function RootLayout({ children }) {
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <Head color={{ hue: 215, saturation: 88 }}><meta name="application-name" content="Paysum Help Center" /></Head>
       <body>
-        <Layout
+        <GuideLayout
           navbar={<Navbar logo={<span className="help-brand">
             <img className="help-logo-light" src="/logo/light.svg" width="112" height="24" alt="Paysum" />
             <img className="help-logo-dark" src="/logo/dark.svg" width="112" height="24" alt="Paysum" />
@@ -27,7 +29,7 @@ export default async function RootLayout({ children }) {
             <a className="help-nav-link" href="https://feedback.paysum.io/?support=1">Support ↗</a>
             <a className="help-nav-link" href="https://dashboard.paysum.io">Dashboard</a>
           </Navbar>}
-          pageMap={await getPageMap()}
+          pages={navigation(await getPageMap())}
           nextThemes={{ defaultTheme: 'light' }}
           copyPageButton={false}
           sidebar={{ defaultMenuCollapseLevel: 1 }}
@@ -37,7 +39,7 @@ export default async function RootLayout({ children }) {
           footer={<Footer><a href="/help">All articles</a><a href="https://docs.paysum.io">Developer docs</a></Footer>}
         >
           {children}
-        </Layout>
+        </GuideLayout>
         <Script src="/legacy-links.js" strategy="afterInteractive" />
       </body>
     </html>

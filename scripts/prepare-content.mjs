@@ -45,7 +45,7 @@ function addGroup({ group, pages }) {
 for (const group of config.navigation.groups) addGroup(group)
 for (const [slug, title] of titles) if (!listed.has(slug)) meta[slug] = title
 await writeFile('content/help/_meta.js', `export default ${JSON.stringify(meta, null, 2)}\n`)
-await writeFile('content/_meta.js', 'export default { index: { title: "Home", theme: { sidebar: false, toc: false, pagination: false, breadcrumb: false } }, help: "All articles" }\n')
+await writeFile('content/_meta.js', 'export default { index: "Home", help: "All articles" }\n')
 await writeFile('content/index.mdx', await readFile('index.mdx', 'utf8'))
 await writeFile('content/help/index.mdx', [
   '---', 'title: All articles', '---', '', '<HelpSearch />', '',
