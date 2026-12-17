@@ -48,9 +48,9 @@ article li a:hover { text-decoration: underline; }
 .nextra-sidebar { border:1px solid var(--help-edge); border-left:none; border-radius:0 32px 32px 0; }
 .nextra-sidebar :is(a,button), .nextra-mobile-nav :is(a,button) {
   border-radius: 6px;
-  min-height: 36px;
+  min-height: 32px;
   align-items: center;
-  font-size: .88rem;
+  font-size: .875rem;
 }
 .nextra-sidebar a[aria-current], .nextra-mobile-nav a[aria-current] {
   background: color-mix(in srgb,var(--help-focus) 10%,transparent);
@@ -109,8 +109,8 @@ body, input, button { font-family:Geist,system-ui,sans-serif; }
 .dashboard-link { display:inline-flex; align-items:center; gap:6px; background:#155dfc; color:white; padding:9px 14px; border-radius:9px; }
 .dashboard-link:hover { background:#134fd4; color:white; }
 .nextra-sidebar { background:var(--help-card); border-radius:0 24px 24px 0; }
-.nextra-sidebar :is(a,button) { color:var(--help-muted); padding-block:8px; line-height:1.35; }
-.nextra-sidebar li > button { color:var(--help-text); font-weight:560; margin-top:5px; }
+.nextra-sidebar :is(a,button) { color:var(--help-muted); padding:5px 11px; line-height:1.4; border-radius:16px; }
+.nextra-sidebar li > button { color:var(--help-text); font-weight:500; margin-top:0; }
 .nextra-sidebar a:hover, .nextra-sidebar li > button:hover { color:var(--help-focus); }
 .nextra-toc p { font-weight:550; padding-top:2.5rem; }
 .nextra-toc ul li { margin-block:0; }
@@ -139,3 +139,9 @@ body, input, button { font-family:Geist,system-ui,sans-serif; }
 .tutorial-frame > a.hidden, .dark .tutorial-frame > a[class~="dark:hidden"] { display:none; }
 .dark .tutorial-frame > a[class~="dark:block"] { display:block; }
 .tutorial-frame > a:focus-visible { outline:3px solid var(--help-focus); outline-offset:-3px; }
+
+.nextra-sidebar li > ul { margin-inline-start:12px; padding-inline-start:12px; border-inline-start:1px solid var(--help-edge); }
+.nextra-sidebar li > a[aria-current] { color:var(--help-focus); font-weight:550; }
+@media (pointer:coarse) {
+  .nextra-sidebar li > :is(a,button) { min-height:44px; }
+}

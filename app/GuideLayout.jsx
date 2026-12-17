@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { Layout } from 'nextra-theme-docs'
 
-// The published URLs are flat. Expand the current article's topic without
+// The published URLs are flat. Keep all topics open by default without
 // moving existing links or putting the entire catalog in one menu.
 function withActiveTopic(items, path) {
   const data = {}
@@ -12,7 +12,7 @@ function withActiveTopic(items, path) {
     if (!item.children) return item
     const children = withActiveTopic(item.children, path)
     const active = children.some(child => child.route === path || child.active)
-    data[item.name] = { theme: { collapsed: !active && !(path === '/' && item.initial) } }
+    data[item.name] = { theme: { collapsed: false } }
     return { ...item, active, children }
   })
   return Object.keys(data).length ? [{ data }, ...pages] : pages

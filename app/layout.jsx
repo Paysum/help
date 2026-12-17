@@ -36,7 +36,7 @@ export default async function RootLayout({ children }) {
           pages={navigation(await getPageMap())}
           nextThemes={{ defaultTheme: 'light' }}
           copyPageButton={false}
-          sidebar={{ defaultMenuCollapseLevel: 1 }}
+          sidebar={{ defaultMenuCollapseLevel: 10, autoCollapse: false }}
           toc={{ title: 'On this page' }}
           editLink={null}
           feedback={{ content: null }}
