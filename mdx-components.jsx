@@ -1,3 +1,4 @@
+import { Children, isValidElement } from 'react'
 import {
   PackageSearch, Store, Layers, CreditCard, Plug, UserRound, Import, MessagesSquare,
   Wallet, Globe, Ticket, ShoppingBag, FileText,
@@ -9,7 +10,14 @@ import { useMDXComponents as getThemeComponents } from 'nextra-theme-docs'
 const themeComponents = getThemeComponents()
 
 function Frame({ caption, children }) {
-  return <figure className="tutorial-frame">{children}{caption && <figcaption>{caption}</figcaption>}</figure>
+  return <figure className="tutorial-frame">
+    {Children.map(children, child => {
+      if (!isValidElement(child) || !child.props.src?.startsWith('/images/dashboard/')) return child
+      return <a className={child.props.className} href={child.props.src} target="_blank" rel="noopener noreferrer"
+        aria-label={`Open full-size screenshot in a new tab. ${child.props.alt}`}>{child}</a>
+    })}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
 }
 
 function Note({ children }) {

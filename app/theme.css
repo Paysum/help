@@ -135,3 +135,7 @@ body, input, button { font-family:Geist,system-ui,sans-serif; }
   .site-end a { min-height:44px; }
   .help-nav-link { display:none; }
 }
+.tutorial-frame > a { display:block; cursor:zoom-in; }
+.tutorial-frame > a.hidden, .dark .tutorial-frame > a[class~="dark:hidden"] { display:none; }
+.dark .tutorial-frame > a[class~="dark:block"] { display:block; }
+.tutorial-frame > a:focus-visible { outline:3px solid var(--help-focus); outline-offset:-3px; }
