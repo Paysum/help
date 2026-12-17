@@ -38,7 +38,6 @@ export default async function RootLayout({ children }) {
         >
           {children}
         </Layout>
-        <Script src="https://monolithlabs.tech/api/v1/widget.js" data-workspace="paysum" data-mode="support" data-accent="#2563eb" strategy="afterInteractive" />
         <Script src="/legacy-links.js" strategy="afterInteractive" />
       </body>
     </html>
