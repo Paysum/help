@@ -43,7 +43,8 @@
       {
         "group": "For buyers",
         "pages": [
-          "help/find-my-order"
+          "help/find-my-order",
+          "help/request-refund"
         ],
         "icon": "/icons/Box.svg"
       },
@@ -86,6 +87,80 @@
           "help/api-key"
         ],
         "icon": "/icons/Plug.svg"
+      },
+      {
+        "group": "Storefront",
+        "pages": [
+          "help/builder",
+          "help/visual-builder",
+          "help/custom-pages",
+          "help/blog",
+          "help/seo",
+          "help/settings",
+          "help/checkout",
+          "help/legal"
+        ]
+      },
+      {
+        "group": "Orders and inventory",
+        "pages": [
+          "help/orders",
+          "help/analytics",
+          "help/shipping",
+          "help/categories",
+          "help/bundles",
+          "help/groups",
+          "help/giftcards",
+          "help/addons",
+          "help/warranties",
+          "help/stock-alerts",
+          "help/reseller-marketplace",
+          "help/suppliers"
+        ]
+      },
+      {
+        "group": "Customers and marketing",
+        "pages": [
+          "help/customers",
+          "help/support-tickets",
+          "help/reviews",
+          "help/feedback-management",
+          "help/product-reports",
+          "help/resellers",
+          "help/referral-codes",
+          "help/store-popups",
+          "help/email-editor",
+          "help/email",
+          "help/email-audience",
+          "help/email-recovery",
+          "help/email-settings"
+        ]
+      },
+      {
+        "group": "Integrations and automation",
+        "pages": [
+          "help/discord-bots",
+          "help/automations",
+          "help/automations-runs",
+          "help/automations-templates",
+          "help/external-services",
+          "help/payment-plugins",
+          "help/oauth-apps",
+          "help/webhooks",
+          "help/webhook-logs"
+        ]
+      },
+      {
+        "group": "Account and activity",
+        "pages": [
+          "help/overview",
+          "help/notifications",
+          "help/iphone-app",
+          "help/fraud-shield",
+          "help/audit-logs",
+          "help/account",
+          "help/premium"
+        ]
       },
       {
         "group": "Troubleshooting",
