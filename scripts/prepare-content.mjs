@@ -8,7 +8,7 @@ const articles = (await readdir('help')).filter((file) => file.endsWith('.mdx'))
 
 await mkdir('content/help', { recursive: true })
 await mkdir('public', { recursive: true })
-for (const path of ['logo', 'images', 'icons']) {
+for (const path of ['logo', 'images', 'icons', 'fonts']) {
   await cp(path, `public/${path}`, { recursive: true })
 }
 

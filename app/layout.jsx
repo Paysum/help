@@ -3,7 +3,10 @@ import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import GuideLayout from './GuideLayout'
 import { navigation } from './navigation'
-import { Footer, Navbar } from 'nextra-theme-docs'
+import HelpFooter from './HelpFooter'
+import { Search } from 'nextra/components'
+import { ArrowUpRight } from 'lucide-react'
+import { Navbar } from 'nextra-theme-docs'
 import 'nextra-theme-docs/style.css'
 import './theme.css'
 
@@ -26,9 +29,10 @@ export default async function RootLayout({ children }) {
             <img className="help-logo-dark" src="/logo/dark.svg" width="112" height="24" alt="Paysum" />
             Help Center
           </span>}>
-            <a className="help-nav-link" href="https://feedback.paysum.io/?support=1">Support ↗</a>
-            <a className="help-nav-link" href="https://dashboard.paysum.io">Dashboard</a>
+            <a className="help-nav-link" href="https://feedback.paysum.io/?support=1">Support</a>
+            <a className="help-nav-link dashboard-link" href="https://dashboard.paysum.io">Dashboard <ArrowUpRight size={15} aria-hidden="true"/></a>
           </Navbar>}
+          search={<Search placeholder="Search Help…" />}
           pages={navigation(await getPageMap())}
           nextThemes={{ defaultTheme: 'light' }}
           copyPageButton={false}
@@ -36,7 +40,7 @@ export default async function RootLayout({ children }) {
           toc={{ title: 'On this page' }}
           editLink={null}
           feedback={{ content: null }}
-          footer={<Footer><a href="/help">All articles</a><a href="https://docs.paysum.io">Developer docs</a></Footer>}
+          footer={<HelpFooter />}
         >
           {children}
         </GuideLayout>
