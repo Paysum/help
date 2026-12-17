@@ -23,7 +23,6 @@ export default function HelpFooter() {
     </div>
     <div className="end-row">
       <span>© {new Date().getFullYear()} Nelson Cybersecurity LLC</span>
-      <a href="https://paysum.io/legal/subprocessors">Hosted in the EU</a>
       <a href="https://discord.paysum.io">Discord</a>
       <a href="https://github.com/Paysum">GitHub</a>
       <a href="https://x.com/paysumhq">X</a>
