@@ -6,4 +6,10 @@ title: "Send order events to Discord or a server"
 2. Choose **Order created** to see a checkout order before payment is confirmed. Use the paid or completed event for confirmed purchases. Never fulfill an order from creation alone.
 3. Save and check [webhook logs](/help/webhook-logs) after a matching event. Keep your webhook URL private.
 
+## Get a Discord alert for a store visit
+
+Choose **Discord** and **New webhook**. Paste your Discord URL here and select **Storefront visit**. Clear **Order paid** if you only want visit alerts. In the [code editor](/help/builder), add `await window.Paysum?.notifyVisit()` to `assets/script.js`, enable **Load on storefront** and publish the theme.
+
+The live store sends the store name and visit time when a visitor allows all optional cookies. **Test script** simulates the alert. Reloading the live page won't send another alert for the same visitor within 30 minutes. Each store can send up to 30 visit alerts per minute.
+
 [Open in dashboard](https://dashboard.paysum.io/webhooks)

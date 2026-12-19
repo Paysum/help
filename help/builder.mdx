@@ -2,8 +2,14 @@
 title: "Edit your theme code"
 ---
 
-1. Choose the theme you want to work on. Keep a copy of the current file before editing.
+1. Open **Checkpoints** to save a copy in this browser before editing. Use **Export** for a downloadable backup.
 2. Change one template at a time. Preview a product with a long title and a product without an image.
-3. Check the cart on a phone before publishing. Restore the saved copy if a section disappears.
+3. Choose **Save** to keep a draft. Check the cart at phone width, then choose **Deploy** to review and publish. Changes to `config/content.json` have their own **Apply to live store** action.
+
+## Test a script before publishing
+
+Open **Add storefront script** or **Open script.js**. Choose **Test script** and **Run test** to check your code against a copy of the draft page. You'll see errors and console messages. This test blocks network requests and simulates visit alerts.
+
+Turn on **Load on storefront** to include the script when you publish. Custom scripts run on the live store after visitors allow all optional cookies. Keep webhook URLs and API keys out of this public file. To get [Discord visit alerts](/help/webhooks), save the URL in Webhooks.
 
 [Open in dashboard](https://dashboard.paysum.io/builder)

@@ -1,18 +1,18 @@
 ---
 title: "Webhook signature doesn’t match (on your server)"
-description: "Your code checked an Paysum webhook and the signature didn’t verify."
+description: "Your code checked a Paysum webhook and the signature didn’t verify."
 icon: "/icons/Code.svg"
 ---
 
 ## What this means
 
-Your code checked an Paysum webhook and the signature didn’t verify.
+Your code checked a Paysum webhook and the signature didn’t verify.
 
 ## What to do
 
 1. Verify against the raw request body, before any JSON parsing.
-2. Use the signing secret from Integrations → Webhooks for that endpoint, not an API key.
-3. Make sure your server clock is right; signatures older than a few minutes are rejected.
+2. For a custom endpoint, use the secret you set in **Developers → Webhooks**. For store-level signatures, open **Developers → API keys → Webhook signing secret**.
+3. If your verifier checks timestamps, check your server clock and the allowed time window.
 
 <Frame>
   <img className="block dark:hidden" src="/images/dashboard/integrations/api-keys.webp" alt="API keys in the dashboard" loading="lazy" width="1600" height="1025" />
