@@ -122,6 +122,7 @@
         "group": "Customers and marketing",
         "pages": [
           "help/customers",
+          "help/google-login",
           "help/support-tickets",
           "help/reviews",
           "help/feedback-management",
