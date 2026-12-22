@@ -1,7 +1,9 @@
 'use client'
 
+import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { Layout } from 'nextra-theme-docs'
+import { useFSRoute } from 'nextra/hooks'
 
 // The published URLs are flat. Open the current topic without
 // moving existing links or putting the entire catalog in one menu.
@@ -22,6 +24,10 @@ function withActiveTopic(items, path) {
 }
 
 export default function GuideLayout({ pages, ...props }) {
-  const path = usePathname()
+  const pathname = usePathname()
+  const path = useFSRoute()
+  useEffect(() => {
+    window.dispatchEvent(new Event('paysum:language-route'))
+  }, [pathname])
   return <Layout {...props} pageMap={withActiveTopic(pages, path)} />
 }

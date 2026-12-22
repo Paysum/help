@@ -5,6 +5,7 @@ import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import GuideLayout from './GuideLayout'
 import { navigation } from './navigation'
+import PaysumWordmark from './PaysumWordmark'
 import HelpFooter from './HelpFooter'
 import { Search } from 'nextra/components'
 import { ArrowUpRight } from 'lucide-react'
@@ -30,8 +31,7 @@ export default async function RootLayout({ children }) {
       <body>
         <GuideLayout
           navbar={<Navbar logo={<span className="help-brand">
-            <img className="help-logo-light" src="/logo/light.svg" width="112" height="24" alt="Paysum" />
-            <img className="help-logo-dark" src="/logo/dark.svg" width="112" height="24" alt="Paysum" />
+            <PaysumWordmark />
             Help Center
           </span>}>
             <a className="help-nav-link" href="https://feedback.paysum.io/?support=1">Support</a>
