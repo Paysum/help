@@ -1,20 +1,20 @@
 ---
 title: "A buyer says they didn’t get their order"
-description: "Find out why in under a minute."
+description: "Match a payment to the right order and check delivery before asking the buyer to retry."
 icon: "/icons/Box.svg"
 ---
 
 ## Steps
 
-1. Open Sales → Orders and search for the buyer’s email.
-2. No order at all: they never finished paying. Ask them to try again.
-3. Order is pending: the payment hasn’t been confirmed yet. Crypto needs network confirmations, which can take a while.
-4. Order is held: Fraud Shield paused it. Open Fraud shield and choose Approve and deliver if it looks fine.
-5. Order is completed: it was delivered. Ask them to check spam, or to look it up on your store’s order status page.
+1. Open [Sales → Orders](https://dashboard.paysum.io/orders). Check the store and date range. Search by email or invoice reference.
+2. **No match** — Check for a different checkout email and look up the payment in your provider account. If the buyer was charged, keep the transaction reference and contact support before asking them to pay again.
+3. **Pending** — Check whether the provider confirmed the payment. For a manual method, match the amount, currency and payment note to a transaction in your own account. A screenshot alone does not confirm payment.
+4. **Held** — Review the reason in Fraud Shield before deciding whether to approve delivery.
+5. **Completed** — Check the delivery record. Ask the buyer to check spam and [find their purchase](/help/find-my-order) before sending another copy.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/dashboard/ops/orders.webp" alt="The Orders page with each order’s status" loading="lazy" width="1600" height="1025" />
-  <img className="hidden dark:block" src="/images/dashboard/ops/orders.dark.webp" alt="The Orders page with each order’s status" loading="lazy" width="1600" height="1025" />
+  <img className="block dark:hidden" src="/images/dashboard/ops/orders.webp" alt="The Orders page with each order’s status" loading="lazy" width="2400" height="1538" />
+  <img className="hidden dark:block" src="/images/dashboard/ops/orders.dark.webp" alt="The Orders page with each order’s status" loading="lazy" width="2400" height="1538" />
 </Frame>
 
 [Open Orders](https://paysum.io/dashboard/orders)

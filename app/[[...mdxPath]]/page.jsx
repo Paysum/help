@@ -27,10 +27,10 @@ export default async function Page({ params }) {
           <a href={`/help#${topic.id}`}>{topic.title}</a>
         </nav>
       )}
-      <header className="help-article-heading">
+      {path && <header className="help-article-heading">
         <h1>{metadata.title}</h1>
         {metadata.description && toc[0]?.id !== 'what-this-means' && <p>{metadata.description}</p>}
-      </header>
+      </header>}
       <Content params={resolvedParams} />
     </Wrapper>
   )

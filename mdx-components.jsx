@@ -1,3 +1,5 @@
+import GuideImage from './app/GuideImage'
+import HelpHome from './app/HelpHome'
 import { Children, isValidElement } from 'react'
 import {
   PackageSearch, Store, Layers, CreditCard, Plug, UserRound, Import, MessagesSquare,
@@ -13,8 +15,7 @@ function Frame({ caption, children }) {
   return <figure className="tutorial-frame">
     {Children.map(children, child => {
       if (!isValidElement(child) || !child.props.src?.startsWith('/images/dashboard/')) return child
-      return <a className={child.props.className} href={child.props.src} target="_blank" rel="noopener noreferrer"
-        aria-label={`Open full-size screenshot in a new tab. ${child.props.alt}`}>{child}</a>
+      return <GuideImage className={child.props.className} src={child.props.src} alt={child.props.alt}>{child}</GuideImage>
     })}
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
@@ -45,12 +46,9 @@ export function useMDXComponents(components) {
     Note,
     Card,
     CardGroup: ({ children }) => <div className="help-card-grid">{children}</div>,
-    GuideLink: ({ icon, href, children }) => (
-      <a className="guide-link" href={href}><GuideIcon name={icon} />{children}</a>
-    ),
-    GuideLinks: ({ children }) => <div className="guide-links">{children}</div>,
     SupportLinks: () => <div className="help-contact"><a href="https://feedback.paysum.io/?support=1">Message support ↗</a><a href="https://status.paysum.io/">Service status ↗</a></div>,
     HelpSearch,
+    HelpHome,
     ...components,
   }
 }

@@ -20,10 +20,10 @@ export default function HelpSearch() {
         if (cancelled) return
         const { results } = await index.search(term)
         if (cancelled) return
-        const pages = await Promise.all(results.slice(0, 6).map(result => result.data()))
+        const pages = await Promise.all(results.slice(0, 10).map(result => result.data()))
         if (cancelled) return
         const hits = pages.filter(page => page.url.startsWith('/help/'))
-          .map(page => ({
+          .slice(0, 8).map(page => ({
             url: page.url.replace(/\.html$/, ''),
             title: (page.meta?.title || page.url).replace(/ \| Paysum Help$/, ''),
           }))
@@ -60,7 +60,7 @@ export default function HelpSearch() {
     }
   }}>
     <Search size={19} aria-hidden="true" />
-    <input type="search" ref={input} placeholder="Search orders, payments, stores…" aria-label="Search Help articles"
+    <input type="search" ref={input} placeholder="Search guides or paste an error…" aria-label="Search Help articles"
       aria-controls={term ? listId : undefined}
       aria-describedby={term ? listId + '-status' : undefined}
       value={query} onChange={event => {

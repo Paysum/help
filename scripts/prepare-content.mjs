@@ -12,6 +12,7 @@ for (const path of ['logo', 'images', 'icons', 'fonts']) {
   await cp(path, `public/${path}`, { recursive: true })
 }
 
+await cp('fe0b128064554768baf833a6f5acd3fd.txt', 'public/fe0b128064554768baf833a6f5acd3fd.txt')
 await cp('scripts/paysum-languages.js', 'public/paysum-languages.js')
 
 for (const file of articles) {
