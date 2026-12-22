@@ -1,5 +1,5 @@
 const groups = {
-  Product: { Storefront:'/features/storefront', Payments:'/features/payments', Delivery:'/features/delivery', Solutions:'/solutions', Pricing:'/pricing', Feedback:'https://feedback.paysum.io/?from=paysum', Roadmap:'https://feedback.paysum.io/roadmap?from=paysum' },
+  Product: { 'Paysum Dashboard':'/merchant', Storefront:'/features/storefront', Payments:'/features/payments', Delivery:'/features/delivery', Solutions:'/solutions', Pricing:'/pricing', Feedback:'https://feedback.paysum.io/?from=paysum', Roadmap:'https://feedback.paysum.io/roadmap?from=paysum' },
   Developers: { Docs:'https://docs.paysum.io', API:'https://docs.paysum.io/api', Changelog:'/changelog', GitHub:'https://github.com/Paysum' },
   Company: { About:'/about', Blog:'/blog', Help:'https://help.paysum.io', Contact:'/contact', Discord:'https://discord.paysum.io' },
   Legal: { Terms:'/legal/terms', Privacy:'/legal/privacy', Refunds:'/legal/refund', 'Acceptable use':'/legal/acceptable-use', 'All policies':'/legal', 'Report abuse':'/report-abuse' },
@@ -23,6 +23,7 @@ export default function HelpFooter() {
     </div>
     <div className="end-row">
       <span>© {new Date().getFullYear()} Nelson Cybersecurity LLC</span>
+      <button type="button" data-language-button="" aria-haspopup="dialog">Language</button>
       <a href="https://discord.paysum.io">Discord</a>
       <a href="https://github.com/Paysum">GitHub</a>
       <a href="https://x.com/paysumhq">X</a>

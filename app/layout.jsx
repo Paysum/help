@@ -44,6 +44,7 @@ export default async function RootLayout({ children }) {
         >
           {children}
         </GuideLayout>
+        <Script src="/paysum-languages.js" strategy="afterInteractive" />
         <Script src="/legacy-links.js" strategy="afterInteractive" />
       </body>
     </html>

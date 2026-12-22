@@ -12,6 +12,8 @@ for (const path of ['logo', 'images', 'icons', 'fonts']) {
   await cp(path, `public/${path}`, { recursive: true })
 }
 
+await cp('scripts/paysum-languages.js', 'public/paysum-languages.js')
+
 for (const file of articles) {
   const source = await readFile(`help/${file}`, 'utf8')
   const title = source.match(/^title: "(.+)"$/m)?.[1]
