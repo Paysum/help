@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 
 const config = JSON.parse(await readFile('docs.json', 'utf8'))
@@ -20,7 +21,14 @@ for (const file of articles) {
   const title = source.match(/^title: "(.+)"$/m)?.[1]
   if (!title) throw new Error(`Missing title in ${file}`)
   titles.set(file.slice(0, -4), title)
-  await writeFile(`content/help/${file}`, source)
+  // The CDN caches screenshots separately from the article that links to them.
+  let article = source
+  for (const image of new Set(source.match(/\/images\/dashboard\/[\w/-]+(?:\.dark)?\.webp/g))) {
+    const bytes = await readFile('.' + image)
+    const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12)
+    article = article.replaceAll(image, image + '?v=' + version)
+  }
+  await writeFile(`content/help/${file}`, article)
 }
 
 // Older links use an article slug as the URL fragment.
