@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
+import { articles, locales } from '../app/content.mjs'
+import { messages } from '../app/messages.mjs'
+import { context, escape, prefix } from '../app/render.mjs'
+import { allGuides, guide, landing, notFound } from '../app/pages.mjs'
+import { renderPage } from '../app/shell.mjs'
+import { sprite } from '../app/icons.mjs'
+
+const assets = { icons: '/sprite.svg', style: '/help.css', index: '/search.json', script: '/help.js', boot: '' }
+const languages = Object.keys(locales)
+const sample = articles.get('add-product')
+
+test('each language has a complete catalog and its own searchable copy of every guide', () => {
+  assert.equal(languages.length, 24)
+  for (const code of languages) {
+    const ctx = context(code, assets)
+    const index = ctx.index()
+    assert.equal(index.length, articles.size)
+    assert.equal(new Set(index.map(([url]) => url)).size, articles.size)
+    for (const [path, title, section, description, body] of index) {
+      assert.ok(path.startsWith(prefix(code) + '/help/'), path)
+      assert.ok(title && section && description && body, path)
+    }
+    for (const source of messages) {
+      const value = ctx.get(source)
+      assert.ok(!/\{\{\s*\d+\s*\}\}/.test(value), code + ' ' + source)
+      if (code !== 'en' && /[A-Za-z]+\s+[A-Za-z]+/.test(source))
+        assert.notEqual(value, source, code + ' ' + source)
+    }
+  }
+})
+
+test('localized HTML and navigation work before any client JavaScript runs', () => {
+  const ctx = context('sv', assets)
+  const html = renderPage(ctx, guide(ctx, sample))
+  assert.match(html, /<html lang="sv" dir="ltr">/)
+  assert.match(html, /<h1>Lägg till en produkt/)
+  assert.match(html, /Gör så här/)
+  assert.match(html, /Ny produkt/)
+  assert.match(html, /href="https:\/\/dashboard\.paysum\.io\/sv\/products/)
+  assert.match(html, /data-country="se"/)
+  assert.ok(!html.includes('Open Products') && !html.includes('Sell license keys, accounts'))
+  assert.match(renderPage(ctx, notFound(ctx)), /name="robots" content="noindex"/)
+  assert.ok(!renderPage(ctx, notFound(ctx)).includes('rel="alternate"'))
+  assert.throws(() => context('constructor', assets), /Unsupported language/)
+  assert.throws(() => ctx.t('Unregistered text'), /Unlisted text/)
+})
+
+test('language choices keep the page, use packaged flags and point to real alternate URLs', () => {
+  const ctx = context('ar', assets)
+  const html = renderPage(ctx, guide(ctx, sample))
+  assert.match(html, /<html lang="ar" dir="rtl">/)
+  const choices = [...html.matchAll(/<a lang="([^"]+)" hreflang="[^"]+" href="([^"]+)"[^>]*>\s*<img [^>]+data-country="([^"]+)"/g)]
+  assert.deepEqual(choices.map(([, code]) => code), languages)
+  for (const [, code, path, flag] of choices) {
+    assert.equal(path, prefix(code) + '/help/add-product')
+    assert.ok(html.includes('hreflang="' + code + '" href="https://help.paysum.io' + path + '"'))
+    assert.match(flag, /^[a-z]{2}$/)
+  }
+  assert.ok(html.includes('src="/icons/flags/languages-v1.webp"'))
+  assert.equal(readFileSync('icons/flags/languages-v1.webp').toString('ascii', 8, 12), 'WEBP')
+  assert.equal(new Set(choices.map(m => m[3])).size, languages.length)
+})
+
+test('guides preserve each link, code snippet and screenshot, with no untranslated headings', () => {
+  for (const code of languages) {
+    const ctx = context(code, assets)
+    for (const item of articles.values()) {
+      const { body } = guide(ctx, item)
+      for (const block of item.blocks) {
+        for (const link of block.links ?? []) assert.ok(body.includes('href="' + ctx.url(link) + '"'), link)
+        for (const [, value] of block.text.matchAll(/`([^`]+)`/g)) {
+          assert.ok(ctx.get(block.text).includes('`' + value + '`'), item.slug)
+        }
+        const media = block.kind === 'image' ? block : block.image
+        if (media) {
+          assert.ok(body.includes(media.src) && body.includes(media.dark), item.slug)
+          assert.ok(body.includes('alt="' + ctx.t(media.text) + '"'), item.slug)
+        }
+      }
+      if (item.blocks.some(b => b.text === item.description)) {
+        const header = body.split('<header>')[1].split('</header>')[0]
+        assert.ok(!header.includes('<p>'), item.slug)
+      }
+    }
+  }
+})
+
+test('every shell icon exists and untrusted markup stays text', () => {
+  const ctx = context('en', assets)
+  const ids = new Set([...sprite().matchAll(/<symbol id="([^"]+)"/g)].map(m => m[1]))
+  for (const page of [landing(ctx), allGuides(ctx), guide(ctx, sample), notFound(ctx)]) {
+    const html = renderPage(ctx, page)
+    for (const [, id] of html.matchAll(/<use href="[^"]+#([^"]+)"/g)) assert.ok(ids.has(id), id)
+  }
+  assert.equal(escape('<link a="b">&'), '&lt;link a=&quot;b&quot;&gt;&amp;')
+  assert.throws(() => ctx.url('javascript:alert(1)'), /Invalid protocol/)
+  assert.throws(() => ctx.url('//example.org/'))
+})

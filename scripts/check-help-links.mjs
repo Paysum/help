@@ -1,50 +1,93 @@
 import { parse } from 'parse5'
-import { readFile, stat } from 'node:fs/promises'
+import { readFileSync, statSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
+import { articles, locales } from '../app/content.mjs'
+import { address, prefix } from '../app/render.mjs'
 
-const origin = 'https://help.paysum.io'
-const out = resolve('out')
-const sitemap = await readFile(resolve(out, 'sitemap.xml'), 'utf8')
+const read = file => readFileSync(resolve('out', file), 'utf8')
+const langs = Object.keys(locales)
+const paths = ['/', '/help', ...Array.from(articles.keys(), slug => '/help/' + slug)]
 const pages = new Map()
-const edges = []
 const assets = new Set()
+const anchors = new Map()
+const out = resolve('out')
+let total = 0
 
-function inspect(node, page, ids) {
-  const attrs = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
-  if (attrs.id) ids.add(attrs.id)
-  const target = node.tagName === 'a' ? attrs.href : node.tagName === 'img' ? attrs.src : null
-  if (target) {
-    const url = new URL(target, page)
-    if (url.origin === origin) edges.push({ page, url })
+function checkAsset(path) {
+  if (assets.has(path)) return
+  const file = resolve(out, decodeURIComponent(path.slice(1)))
+  if (!file.startsWith(out + sep) || !statSync(file, { throwIfNoEntry: false })?.isFile())
+    throw new Error('Missing local asset ' + path)
+  assets.add(path)
+}
+
+for (const [file, languages] of [['sitemap.xml', ['en']], ['sitemap-languages.xml', langs.slice(1)]]) {
+  const expected = new Set(languages.flatMap(code => paths.map(path => prefix(code) + path)))
+  for (const [, href] of read(file).matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const { pathname } = new URL(href)
+    if (href !== address + pathname || !expected.delete(pathname)) throw new Error('Invalid sitemap URL ' + href)
+    pages.set(pathname, new Set())
   }
-  for (const child of node.childNodes ?? []) inspect(child, page, ids)
+  if (expected.size) throw new Error(file + ' missing ' + [...expected][0])
 }
 
-for (const [, link] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
-  const url = new URL(link)
-  const file = resolve(out, (url.pathname.slice(1) || 'index') + '.html')
-  if (url.origin !== origin || !file.startsWith(out + sep) || pages.has(url.pathname))
-    throw new Error('Invalid or duplicate Help sitemap entry ' + link)
-  const ids = new Set()
-  inspect(parse(await readFile(file, 'utf8')), link, ids)
-  pages.set(url.pathname, ids)
-}
-if (!pages.has('/') || !pages.has('/help')) throw new Error('Missing Help directory')
-
-const errors = []
-for (const { page, url } of edges) {
-  const ids = pages.get(url.pathname)
-  if (ids) {
-    if (url.hash && !ids.has(decodeURIComponent(url.hash.slice(1)))) errors.push([page, url.href])
-    continue
+const parsedURLs = new Map()
+function checkPage(code, route) {
+  const pathname = prefix(code) + route
+  const html = read(pathname.slice(1) + (route === '/' ? 'index' : '') + '.html')
+  const ids = pages.get(pathname)
+  const alternates = new Set([...langs, 'x-default'])
+  let canonical, language, title, description, headings = 0
+  function fail(reason) { throw new Error(pathname + ' — ' + reason) }
+  function check(href, switcher) {
+    if (!href) return
+    let url = parsedURLs.get(href)
+    if (!url) {
+      url = new URL(href, address + pathname)
+      if (href.startsWith('/') || href.startsWith('https://')) parsedURLs.set(href, url)
+    }
+    if (url.protocol !== 'https:') fail('Unexpected link protocol ' + href)
+    if (url.origin !== address) return
+    total++
+    if (!pages.has(url.pathname)) { checkAsset(url.pathname); return }
+    if (!switcher && !url.pathname.startsWith(prefix(code) + '/')) fail('Locale switch in ' + href)
+    if (switcher && url.pathname !== prefix(switcher) + route) fail('Language link changed pages ' + href)
+    if (url.hash) anchors.set(url.pathname + url.hash, [url, pathname])
   }
-  if (assets.has(url.pathname)) continue
-  const path = resolve(out, decodeURIComponent(url.pathname.slice(1)))
-  if (!path.startsWith(out + sep) || !(await stat(path).catch(() => null))?.isFile())
-    errors.push([page, url.href])
-  else assets.add(url.pathname)
+  function inspect(node) {
+    const tag = node.tagName
+    if (tag) {
+      const a = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]))
+      if (a.id) {
+        if (ids.has(a.id)) fail('Duplicate id ' + a.id)
+        ids.add(a.id)
+      }
+      if (tag === 'html') language = a.lang
+      if (tag === 'title' && node.namespaceURI.endsWith('xhtml')) title = node.childNodes[0]?.value
+      if (tag === 'meta' && a.name === 'description') description = a.content
+      if (tag === 'h1') headings++
+      if (tag === 'link' && a.rel === 'canonical') canonical = a.href
+      else if (tag === 'link' && a.rel === 'alternate') {
+        const lang = a.hreflang
+        if (!alternates.delete(lang) || a.href !== address + prefix(lang === 'x-default' ? 'en' : lang) + route)
+          fail('Invalid hreflang link ' + a.href)
+      } else if (tag === 'a' || tag === 'link' || tag === 'use') check(a.href, a.hreflang)
+      if (tag === 'source') check(a.srcset)
+      check(a.src)
+      check(a['data-dark'])
+      check(a['data-index'])
+    }
+    for (const child of node.childNodes ?? []) inspect(child)
+  }
+  inspect(parse(html))
+  if (canonical !== address + pathname || alternates.size || language !== code ||
+      !title || !description || headings !== 1) fail('Incomplete page metadata or outline')
 }
 
-if (errors.length) throw new Error(`${errors.length} broken Help links\n` +
-  errors.slice(0, 10).map(pair => pair.join(' → ')).join('\n'))
-console.log(`Verified ${edges.length} internal links and images across ${pages.size} Help pages`)
+for (const code of langs) for (const route of paths) checkPage(code, route)
+for (const [url, page] of anchors.values()) {
+  if (!pages.get(url.pathname)?.has(decodeURIComponent(url.hash.slice(1)))) {
+    throw new Error('Missing section ' + url.href + ' linked from ' + page)
+  }
+}
+console.log(`Verified ${total} links and assets across ${pages.size} Help pages in ${langs.length} languages`)
