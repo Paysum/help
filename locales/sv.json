@@ -777,7 +777,7 @@
   "Stripe says the key is wrong, deleted or was rolled.": "Enligt Stripe är nyckeln felaktig, borttagen eller ersatt med en ny.",
   "Copy the key again from Stripe; a missing character is the usual cause.": "Kopiera nyckeln från Stripe igen. Ofta saknas ett tecken.",
   "If you rolled the key in Stripe, the old one stops working. Paste the new one.": "När du byter nyckel i Stripe slutar den gamla att fungera. Klistra in den nya nyckeln.",
-  "Webhook signing secrets start with whsec_.": "Signeringshemligheter för webhookar börjar med whsec_.",
+  "Webhook signing secrets start with whsec_.": "Signeringsnycklar för webhookar börjar med whsec_.",
   "The webhook secret field got something else, such as the API key.": "Något annat har klistrats in i fältet för signeringshemligheten, till exempel API-nyckeln.",
   "In Stripe, open Developers → Webhooks and select the endpoint for Paysum.": "Gå till Developers → Webhooks i Stripe och välj mottagaradressen för Paysum.",
   "Reveal the Signing secret (starts with whsec_) and paste that.": "Visa fältet Signing secret och klistra in värdet som börjar med whsec_.",

@@ -26,6 +26,8 @@ test('each language has a complete catalog and its own searchable copy of every 
     for (const source of messages) {
       const value = ctx.get(source)
       assert.ok(!/\{\{\s*\d+\s*\}\}/.test(value), code + ' ' + source)
+      for (const token of source.match(/Authorization: Bearer sk_…|\b[A-Za-z0-9]+_[A-Za-z0-9_]*\b/g) ?? [])
+        assert.ok(value.includes(token), code + ' changed ' + token + ' in ' + source)
       if (code !== 'en' && /[A-Za-z]+\s+[A-Za-z]+/.test(source))
         assert.notEqual(value, source, code + ' ' + source)
     }
