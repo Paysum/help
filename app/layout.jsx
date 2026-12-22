@@ -15,6 +15,7 @@ import './theme.css'
 const languageVersion = createHash('sha256').update(readFileSync('scripts/paysum-languages.js')).digest('hex').slice(0, 12)
 
 export const metadata = {
+  verification: { google: 'wwzxoGx7oUU2KAQJ7HD2ys4OWHA2sZEEngN0BNJtfwk', other: { 'msvalidate.01': '2C127B89DE3B15C48CEFA0B5152D33B9' } },
   metadataBase: new URL('https://help.paysum.io'),
   title: { default: 'Paysum Help Center', template: '%s | Paysum Help' },
   description: 'Tutorials and troubleshooting for Paysum buyers and sellers.',
