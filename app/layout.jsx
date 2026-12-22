@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import Script from 'next/script'
 import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
@@ -9,6 +11,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { Navbar } from 'nextra-theme-docs'
 import 'nextra-theme-docs/style.css'
 import './theme.css'
+
+const languageVersion = createHash('sha256').update(readFileSync('scripts/paysum-languages.js')).digest('hex').slice(0, 12)
 
 export const metadata = {
   metadataBase: new URL('https://help.paysum.io'),
@@ -44,7 +48,7 @@ export default async function RootLayout({ children }) {
         >
           {children}
         </GuideLayout>
-        <Script src="/paysum-languages.js" strategy="afterInteractive" />
+        <Script src={`/paysum-languages.js?v=${languageVersion}`} strategy="afterInteractive" />
         <Script src="/legacy-links.js" strategy="afterInteractive" />
       </body>
     </html>
