@@ -53,19 +53,55 @@ article li a:hover { text-decoration: underline; }
 .help-hits a { display:flex; align-items:center; min-height:44px; font-size:.95rem; color:var(--help-text); text-decoration:none; }
 .help-hits a + a { margin-top:.125rem; }
 .help-hits a:is(:hover,:focus-visible) { color:var(--help-focus); }
-.nextra-sidebar { border:1px solid var(--help-edge); border-left:none; border-radius:0 32px 32px 0; }
+.nextra-sidebar {
+  background:var(--help-card);
+  border-inline-end:1px solid var(--help-edge);
+}
+.nextra-sidebar > .nextra-scrollbar {
+  min-height:0;
+  overflow-x:hidden;
+  mask-image:none;
+  padding:1rem .75rem;
+  scroll-padding-block:1rem;
+}
+.nextra-sidebar > .nextra-sidebar-footer {
+  position:static;
+  flex:none;
+  margin:0;
+  padding:.625rem .75rem;
+  background:inherit;
+  border-top:1px solid var(--help-edge);
+}
 .nextra-sidebar :is(a,button), .nextra-mobile-nav :is(a,button) {
-  border-radius: 6px;
-  min-height: 32px;
-  align-items: center;
-  font-size: .875rem;
+  min-height:34px;
+  padding:.4rem .625rem;
+  border-radius:7px;
+  color:var(--help-muted);
+  font-size:.875rem;
+  line-height:1.45;
+  align-items:center;
+  text-align:start;
+  overflow-wrap:anywhere;
 }
-.nextra-sidebar a[aria-current], .nextra-mobile-nav a[aria-current] {
-  background: color-mix(in srgb,var(--help-focus) 10%,transparent);
+.nextra-sidebar-footer button { min-width:36px; justify-content:center; }
+.nextra-sidebar-footer button[aria-haspopup][class~="x:grow"] { justify-content:flex-start; }
+.nextra-sidebar li > button { color:var(--help-text); font-weight:550; }
+:is(.nextra-sidebar,.nextra-mobile-nav) :is(a,button):hover {
+  color:var(--help-text);
+  background:color-mix(in srgb,var(--help-text) 6%,transparent);
+}
+:is(.nextra-sidebar,.nextra-mobile-nav) :is(a,button):focus-visible {
+  outline:2px solid var(--help-focus);
+  outline-offset:-2px;
+}
+:is(.nextra-sidebar,.nextra-mobile-nav) :is(li.active > a,a[aria-current="page"]) {
   color:var(--help-focus);
-  font-weight: 600;
+  background:color-mix(in srgb,var(--help-focus) 12%,transparent);
+  font-weight:600;
 }
-.nextra-sidebar li > button { color:var(--help-text); font-weight: 550; }
+.nextra-sidebar:has(> .nextra-sidebar-footer button[aria-controls][aria-expanded="false"]) {
+  width:4rem;
+}
 .nextra-navbar .nextra-search input, .help-home-search input { background:var(--help-card); border:1px solid var(--help-edge); }
 .help-home-search input { width:100%; min-height:48px; border-radius:24px; padding: 0 1rem 0 2.85rem; font-size:16px; }
 .help-home-search { position:relative; margin-block: 1rem; }
@@ -75,7 +111,7 @@ article li a:hover { text-decoration: underline; }
 .help-contact { margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--help-edge); font-size:.9rem; }
 .help-contact { display:flex; flex-wrap:wrap; gap:1.25rem; }
 @media (min-width: 1280px) {
-  .nextra-sidebar { width:clamp(248px,19vw,286px); }
+  .nextra-sidebar[class~="x:w-64"] { width:clamp(248px,19vw,286px); }
   .help-article-heading { margin-top: 2.75rem; }
 }
 @media (max-width: 767px) {
@@ -92,10 +128,6 @@ body, input, button { font-family:Geist,system-ui,sans-serif; }
 .nextra-navbar .nextra-search input { border-radius:10px; min-height:38px; }
 .dashboard-link { display:inline-flex; align-items:center; gap:6px; background:#155dfc; color:white; padding:9px 14px; border-radius:9px; }
 .dashboard-link:hover { background:#134fd4; color:white; }
-.nextra-sidebar { background:var(--help-card); border-radius:0 24px 24px 0; }
-.nextra-sidebar :is(a,button) { color:var(--help-muted); padding:5px 11px; line-height:1.4; border-radius:16px; }
-.nextra-sidebar li > button { color:var(--help-text); font-weight:500; margin-top:0; }
-.nextra-sidebar a:hover, .nextra-sidebar li > button:hover { color:var(--help-focus); }
 .nextra-toc p { font-weight:550; padding-top:2.5rem; }
 .nextra-toc ul li { margin-block:0; }
 .nextra-toc ul a { color:var(--help-muted); font-weight:420; font-size:14px; border-left:2px solid var(--help-edge); padding:7px 0 7px 15px; }
@@ -158,7 +190,7 @@ body, input, button { font-family:Geist,system-ui,sans-serif; }
 .tutorial-frame > a:focus-visible { outline:3px solid var(--help-focus); outline-offset:-3px; }
 
 .nextra-sidebar li > ul { margin-inline-start:12px; padding-inline-start:12px; border-inline-start:1px solid var(--help-edge); }
-.nextra-sidebar li > a[aria-current] { color:var(--help-focus); font-weight:550; }
+
 @media (pointer:coarse) {
   .nextra-sidebar li > :is(a,button) { min-height:44px; }
 }
