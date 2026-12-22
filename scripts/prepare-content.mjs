@@ -48,7 +48,7 @@ await writeFile('content/help/_meta.js', `export default ${JSON.stringify(meta, 
 await writeFile('content/_meta.js', 'export default { index: "Home", help: "All articles" }\n')
 await writeFile('content/index.mdx', await readFile('index.mdx', 'utf8'))
 await writeFile('content/help/index.mdx', [
-  '---', 'title: All articles', '---', '', '<HelpSearch />', '',
+  '---', 'title: All articles', 'description: "Browse Paysum guides for buyers and sellers, from finding an order to managing products, payments and delivery."', '---', '', '<HelpSearch />', '',
   ...Object.entries(meta).map(([key, value]) => typeof value === 'string'
     ? `- [${value.replaceAll('[', '\\[').replaceAll(']', '\\]')}](/help/${key})`
     : `\n## ${value.title}\n`),
