@@ -2045,12 +2045,233 @@
     "Додати товар"
   ]
 }
+  const labels = {
+    "en": ["Connect #", "Payment methods", "Manual payment methods", "The buyer checkout flow", "Crypto payments and wallets", "Customer balance", "Connect any processor", "Guides", "Resellers", "Developers", "Resources", "Getting Started", "On this page", "Copy page", "Search full documentation…", "Search...", "Dashboard", "Apply", "Cancel", "Plans and limits", "What the API covers", "Add method", "Create a store, sell your first product, and build integrations with Paysum.", "Search Help…", "All articles", "Features", "Open menu", "Close menu", "Bitcoin, Litecoin, Ethereum, Solana and USDC/USDT", "Cash App and Venmo", "Stores", "Store name, logo, and colors", "Themes and customization", "Import a SellAuth theme", "Connect a custom domain", "Custom pages", "Status page", "Search and link previews", "Store policies", "Product variants", "How delivery works", "Serials and license keys", "Files and download links", "Organize your catalog", "Sell digital products.", "Automate delivery.", "Accept cards, PayPal and crypto in your own store. Paysum delivers files, license keys and Discord roles after payment is confirmed.", "Explore features", "Search dashboard", "Add product", "New product", "Custom domains", "API keys", "Gift cards", "Coupons", "Settings", "Search guides or paste an error…", "Find my order", "Sign-in help", "Seller guides", "Store setup", "Account & team", "Contact support"],
+    "sv": ["Koppla #", "Betalningssätt", "Manuella betalningssätt", "Så går köpet till", "Kryptobetalningar och plånböcker", "Kundsaldo", "Koppla en annan betaltjänst", "Guider", "Återförsäljare", "Utvecklare", "Resurser", "Kom igång", "På den här sidan", "Kopiera sidan", "Sök i hela dokumentationen…", "Sök…", "Kontrollpanel", "Använd", "Avbryt", "Abonnemang och gränser", "Vad kan du göra med API:et?", "Lägg till betalningssätt", "Skapa en butik, sälj din första produkt och bygg integrationer med Paysum.", "Sök i hjälpen…", "Alla artiklar", "Funktioner", "Öppna menyn", "Stäng menyn", "Bitcoin, Litecoin, Ethereum, Solana och USDC/USDT", "Cash App och Venmo", "Butiker", "Butikens namn, logotyp och färger", "Teman och anpassning", "Importera ett tema från SellAuth", "Koppla en egen domän", "Egna sidor", "Statussida", "Förhandsvisningar i sökresultat och länkar", "Butiksvillkor", "Produktvarianter", "Så fungerar leveransen", "Serienummer och licensnycklar", "Filer och nedladdningslänkar", "Ordna produkterna i butiken", "Sälj digitala produkter.", "Låt leveransen sköta sig själv.", "Ta emot kort, PayPal och kryptovaluta i din egen butik. När betalningen är bekräftad levererar Paysum filer, licensnycklar och Discord-roller.", "Utforska funktionerna", "Sök i kontrollpanelen", "Lägg till produkt", "Ny produkt", "Egna domäner", "API-nycklar", "Presentkort", "Rabattkoder", "Inställningar", "Sök i guiderna eller klistra in ett felmeddelande…", "Hitta min beställning", "Hjälp med inloggning", "Guider för säljare", "Butiksinställningar", "Konto och team", "Kontakta supporten"],
+    "es": ["Conectar #", "Métodos de pago", "Métodos de pago manuales", "Cómo paga el cliente", "Pagos con criptomonedas y monederos", "Saldo del cliente", "Conectar otro procesador de pagos", "Guías", "Distribuidores", "Desarrolladores", "Recursos", "Primeros pasos", "En esta página", "Copiar página", "Buscar en toda la documentación…", "Buscar…", "Panel de control", "Aplicar", "Cancelar", "Planes y límites", "Qué permite hacer la API", "Añadir método de pago", "Crea una tienda, vende tu primer producto y desarrolla integraciones con Paysum.", "Buscar en la ayuda…", "Todos los artículos", "Funciones", "Abrir menú", "Cerrar menú", "Bitcoin, Litecoin, Ethereum, Solana y USDC/USDT", "Cash App y Venmo", "Tiendas", "Nombre, logotipo y colores de la tienda", "Temas y personalización", "Importar un tema de SellAuth", "Conectar un dominio propio", "Páginas personalizadas", "Página de estado", "Vistas previas en buscadores y enlaces", "Políticas de la tienda", "Variantes de productos", "Cómo funciona la entrega", "Números de serie y claves de licencia", "Archivos y enlaces de descarga", "Organizar el catálogo", "Vende productos digitales.", "Automatiza las entregas.", "Acepta pagos con tarjeta, PayPal y criptomonedas en tu tienda. Una vez confirmado el pago, Paysum entrega archivos, claves de licencia y roles de Discord.", "Explorar funciones", "Buscar en el panel", "Añadir producto", "Nuevo producto", "Dominios propios", "Claves de API", "Tarjetas regalo", "Cupones", "Ajustes", "Busca en las guías o pega un mensaje de error…", "Encontrar mi pedido", "Ayuda para iniciar sesión", "Guías para vendedores", "Configuración de la tienda", "Cuenta y equipo", "Contactar con soporte"],
+    "fr": ["Connecter #", "Moyens de paiement", "Moyens de paiement manuels", "Parcours de paiement du client", "Paiements en cryptomonnaies et portefeuilles", "Solde du client", "Connecter un autre prestataire de paiement", "Guides", "Revendeurs", "Développeurs", "Ressources", "Premiers pas", "Sur cette page", "Copier la page", "Rechercher dans toute la documentation…", "Rechercher…", "Tableau de bord", "Appliquer", "Annuler", "Offres et limites", "Fonctionnalités de l’API", "Ajouter un moyen de paiement", "Créez une boutique, vendez votre premier produit et développez des intégrations avec Paysum.", "Rechercher dans l’aide…", "Tous les articles", "Fonctionnalités", "Ouvrir le menu", "Fermer le menu", "Bitcoin, Litecoin, Ethereum, Solana et USDC/USDT", "Cash App et Venmo", "Boutiques", "Nom, logo et couleurs de la boutique", "Thèmes et personnalisation", "Importer un thème SellAuth", "Associer un nom de domaine", "Pages personnalisées", "Page de statut", "Aperçu des résultats de recherche et des liens", "Conditions de vente", "Variantes de produits", "Fonctionnement de la livraison", "Numéros de série et clés de licence", "Fichiers et liens de téléchargement", "Organiser le catalogue", "Vendez des produits numériques.", "Automatisez la livraison.", "Acceptez les paiements par carte, PayPal et cryptomonnaie dans votre boutique. Dès que le paiement est confirmé, Paysum envoie les fichiers et les clés de licence et attribue les rôles Discord.", "Découvrir les fonctionnalités", "Rechercher dans le tableau de bord", "Ajouter un produit", "Nouveau produit", "Domaines personnalisés", "Clés API", "Cartes cadeaux", "Codes promo", "Paramètres", "Recherchez un guide ou collez un message d’erreur…", "Retrouver ma commande", "Aide à la connexion", "Guides pour les vendeurs", "Configuration de la boutique", "Compte et équipe", "Contacter l’assistance"],
+    "de": ["# anbinden", "Zahlungsarten", "Manuelle Zahlungsarten", "So läuft der Kauf ab", "Kryptozahlungen und Wallets", "Kundenguthaben", "Anderen Zahlungsanbieter anbinden", "Anleitungen", "Wiederverkäufer", "Entwicklung", "Ressourcen", "Erste Schritte", "Auf dieser Seite", "Seite kopieren", "Gesamte Dokumentation durchsuchen…", "Suchen…", "Dashboard", "Übernehmen", "Abbrechen", "Tarife und Limits", "Funktionen der API", "Zahlungsart hinzufügen", "Erstelle deinen Shop, verkaufe dein erstes Produkt und entwickle Integrationen mit Paysum.", "Hilfe durchsuchen…", "Alle Artikel", "Funktionen", "Menü öffnen", "Menü schließen", "Bitcoin, Litecoin, Ethereum, Solana und USDC/USDT", "Cash App und Venmo", "Shops", "Name, Logo und Farben des Shops", "Designs und Anpassung", "SellAuth-Design importieren", "Eigene Domain verbinden", "Eigene Seiten", "Statusseite", "Vorschau für Suchergebnisse und Links", "Shop-Richtlinien", "Produktvarianten", "So funktioniert die Lieferung", "Seriennummern und Lizenzschlüssel", "Dateien und Downloadlinks", "Katalog organisieren", "Verkaufe digitale Produkte.", "Automatisiere die Lieferung.", "Akzeptiere Karten, PayPal und Kryptowährungen in deinem Shop. Nach der Zahlungsbestätigung versendet Paysum Dateien und Lizenzschlüssel und vergibt Discord-Rollen.", "Funktionen entdecken", "Dashboard durchsuchen", "Produkt hinzufügen", "Neues Produkt", "Eigene Domains", "API-Schlüssel", "Geschenkkarten", "Rabattcodes", "Einstellungen", "Anleitungen durchsuchen oder Fehlermeldung einfügen…", "Bestellung finden", "Hilfe bei der Anmeldung", "Anleitungen für Verkäufer", "Shop einrichten", "Konto und Team", "Support kontaktieren"],
+    "it": ["Collega #", "Metodi di pagamento", "Metodi di pagamento manuali", "Come paga il cliente", "Pagamenti in criptovalute e wallet", "Saldo del cliente", "Collega un altro gestore dei pagamenti", "Guide", "Rivenditori", "Sviluppatori", "Risorse", "Primi passi", "In questa pagina", "Copia pagina", "Cerca in tutta la documentazione…", "Cerca…", "Pannello di controllo", "Applica", "Annulla", "Piani e limiti", "Cosa puoi fare con l’API", "Aggiungi metodo di pagamento", "Crea un negozio, vendi il tuo primo prodotto e sviluppa integrazioni con Paysum.", "Cerca nella guida…", "Tutti gli articoli", "Funzionalità", "Apri menu", "Chiudi menu", "Bitcoin, Litecoin, Ethereum, Solana e USDC/USDT", "Cash App e Venmo", "Negozi", "Nome, logo e colori del negozio", "Temi e personalizzazione", "Importa un tema da SellAuth", "Collega un dominio personalizzato", "Pagine personalizzate", "Pagina di stato", "Anteprime dei risultati di ricerca e dei link", "Condizioni del negozio", "Varianti di prodotto", "Come funziona la consegna", "Numeri di serie e chiavi di licenza", "File e link per il download", "Organizza il catalogo", "Vendi prodotti digitali.", "Automatizza la consegna.", "Accetta carte, PayPal e criptovalute nel tuo negozio. Alla conferma del pagamento, Paysum invia i file e le chiavi di licenza e assegna i ruoli Discord.", "Scopri le funzionalità", "Cerca nel pannello", "Aggiungi prodotto", "Nuovo prodotto", "Domini personalizzati", "Chiavi API", "Buoni regalo", "Codici sconto", "Impostazioni", "Cerca nelle guide o incolla un errore…", "Trova il mio ordine", "Assistenza per l’accesso", "Guide per chi vende", "Configurazione del negozio", "Account e team", "Contatta l’assistenza"],
+    "pt-BR": ["Conectar #", "Formas de pagamento", "Formas de pagamento manuais", "Como o cliente finaliza a compra", "Pagamentos em criptomoedas e carteiras", "Saldo do cliente", "Conectar outro processador de pagamentos", "Guias", "Revendedores", "Desenvolvedores", "Recursos", "Primeiros passos", "Nesta página", "Copiar página", "Pesquisar em toda a documentação…", "Pesquisar…", "Painel", "Aplicar", "Cancelar", "Planos e limites", "O que você pode fazer com a API", "Adicionar forma de pagamento", "Crie sua loja, venda seu primeiro produto e desenvolva integrações com a Paysum.", "Pesquisar na ajuda…", "Todos os artigos", "Funcionalidades", "Abrir menu", "Fechar menu", "Bitcoin, Litecoin, Ethereum, Solana e USDC/USDT", "Cash App e Venmo", "Lojas", "Nome, logotipo e cores da loja", "Temas e personalização", "Importar um tema da SellAuth", "Conectar um domínio próprio", "Páginas personalizadas", "Página de status", "Prévia de resultados de pesquisa e links", "Políticas da loja", "Variações de produto", "Como funciona a entrega", "Números de série e chaves de licença", "Arquivos e links para download", "Organizar o catálogo", "Venda produtos digitais.", "Automatize a entrega.", "Aceite cartões, PayPal e criptomoedas na sua loja. Assim que o pagamento é confirmado, a Paysum envia os arquivos e as chaves de licença e atribui os cargos no Discord.", "Conheça os recursos", "Pesquisar no painel", "Adicionar produto", "Novo produto", "Domínios próprios", "Chaves de API", "Vales-presente", "Cupons", "Configurações", "Pesquise nos guias ou cole uma mensagem de erro…", "Encontrar meu pedido", "Ajuda para entrar", "Guias para vendedores", "Configuração da loja", "Conta e equipe", "Falar com o suporte"],
+    "nl": ["# koppelen", "Betaalmethoden", "Handmatige betaalmethoden", "Zo rekent de klant af", "Cryptobetalingen en wallets", "Klanttegoed", "Een andere betaalprovider koppelen", "Handleidingen", "Wederverkopers", "Ontwikkelaars", "Bronnen", "Aan de slag", "Op deze pagina", "Pagina kopiëren", "Alle documentatie doorzoeken…", "Zoeken…", "Dashboard", "Toepassen", "Annuleren", "Abonnementen en limieten", "Mogelijkheden van de API", "Betaalmethode toevoegen", "Maak een winkel, verkoop je eerste product en bouw integraties met Paysum.", "Zoeken in de helpartikelen…", "Alle artikelen", "Functies", "Menu openen", "Menu sluiten", "Bitcoin, Litecoin, Ethereum, Solana en USDC/USDT", "Cash App en Venmo", "Winkels", "Winkelnaam, logo en kleuren", "Thema’s en opmaak", "Een SellAuth-thema importeren", "Eigen domein koppelen", "Eigen pagina’s", "Statuspagina", "Voorbeelden van zoekresultaten en links", "Winkelvoorwaarden", "Productvarianten", "Zo werkt de levering", "Serienummers en licentiesleutels", "Bestanden en downloadlinks", "Je catalogus indelen", "Verkoop digitale producten.", "Automatiseer de levering.", "Accepteer kaartbetalingen, PayPal en crypto in je eigen winkel. Na bevestiging van de betaling verstuurt Paysum bestanden en licentiesleutels en kent het Discord-rollen toe.", "Functies bekijken", "Dashboard doorzoeken", "Product toevoegen", "Nieuw product", "Eigen domeinen", "API-sleutels", "Cadeaubonnen", "Kortingscodes", "Instellingen", "Zoek in de handleidingen of plak een foutmelding…", "Mijn bestelling vinden", "Hulp bij inloggen", "Handleidingen voor verkopers", "Winkel instellen", "Account en team", "Contact opnemen met support"],
+    "da": ["Tilknyt #", "Betalingsmetoder", "Manuelle betalingsmetoder", "Sådan betaler kunden", "Kryptobetalinger og wallets", "Kundesaldo", "Tilknyt en anden betalingsudbyder", "Vejledninger", "Forhandlere", "Udviklere", "Ressourcer", "Kom godt i gang", "På denne side", "Kopiér siden", "Søg i hele dokumentationen…", "Søg…", "Kontrolpanel", "Anvend", "Annuller", "Abonnementer og grænser", "Det kan du med API’et", "Tilføj betalingsmetode", "Opret en butik, sælg dit første produkt, og byg integrationer med Paysum.", "Søg i hjælpen…", "Alle artikler", "Funktioner", "Åbn menuen", "Luk menuen", "Bitcoin, Litecoin, Ethereum, Solana og USDC/USDT", "Cash App og Venmo", "Butikker", "Butikkens navn, logo og farver", "Temaer og tilpasning", "Importér et tema fra SellAuth", "Tilknyt dit eget domæne", "Egne sider", "Statusside", "Forhåndsvisning af søgeresultater og links", "Butiksbetingelser", "Produktvarianter", "Sådan fungerer levering", "Serienumre og licensnøgler", "Filer og downloadlinks", "Organiser dit katalog", "Sælg digitale produkter.", "Automatiser leveringen.", "Tag imod kortbetalinger, PayPal og kryptovaluta i din egen butik. Når betalingen er bekræftet, sender Paysum filer og licensnøgler og tildeler Discord-roller.", "Se funktionerne", "Søg i kontrolpanelet", "Tilføj produkt", "Nyt produkt", "Egne domæner", "API-nøgler", "Gavekort", "Rabatkoder", "Indstillinger", "Søg i vejledninger, eller indsæt en fejlmeddelelse…", "Find min ordre", "Hjælp til login", "Vejledninger til sælgere", "Opsætning af butik", "Konto og team", "Kontakt support"],
+    "nb": ["Koble til #", "Betalingsmåter", "Manuelle betalingsmåter", "Slik betaler kunden", "Kryptobetalinger og lommebøker", "Kundesaldo", "Koble til en annen betalingsleverandør", "Veiledninger", "Forhandlere", "Utviklere", "Ressurser", "Kom i gang", "På denne siden", "Kopier siden", "Søk i hele dokumentasjonen…", "Søk…", "Kontrollpanel", "Bruk", "Avbryt", "Abonnementer og grenser", "Dette kan du gjøre med API-et", "Legg til betalingsmåte", "Opprett en butikk, selg ditt første produkt og bygg integrasjoner med Paysum.", "Søk i hjelpen…", "Alle artikler", "Funksjoner", "Åpne menyen", "Lukk menyen", "Bitcoin, Litecoin, Ethereum, Solana og USDC/USDT", "Cash App og Venmo", "Butikker", "Butikkens navn, logo og farger", "Temaer og tilpasning", "Importer et tema fra SellAuth", "Koble til eget domene", "Egne sider", "Statusside", "Forhåndsvisning av søkeresultater og lenker", "Butikkvilkår", "Produktvarianter", "Slik fungerer levering", "Serienumre og lisensnøkler", "Filer og nedlastingslenker", "Organiser katalogen", "Selg digitale produkter.", "Automatiser leveringen.", "Ta imot kortbetalinger, PayPal og kryptovaluta i din egen butikk. Når betalingen er bekreftet, sender Paysum filer og lisensnøkler og tildeler Discord-roller.", "Utforsk funksjonene", "Søk i kontrollpanelet", "Legg til produkt", "Nytt produkt", "Egne domener", "API-nøkler", "Gavekort", "Rabattkoder", "Innstillinger", "Søk i veiledninger eller lim inn en feilmelding…", "Finn bestillingen min", "Hjelp med innlogging", "Veiledninger for selgere", "Butikkoppsett", "Konto og team", "Kontakt kundestøtte"],
+    "fi": ["Yhdistä #", "Maksutavat", "Manuaaliset maksutavat", "Näin asiakas maksaa", "Kryptomaksut ja lompakot", "Asiakkaan saldo", "Yhdistä muu maksupalvelu", "Oppaat", "Jälleenmyyjät", "Kehittäjät", "Resurssit", "Aloittaminen", "Tällä sivulla", "Kopioi sivu", "Hae koko dokumentaatiosta…", "Hae…", "Hallintapaneeli", "Käytä", "Peruuta", "Tilaukset ja rajoitukset", "Mitä rajapinnalla voi tehdä?", "Lisää maksutapa", "Perusta kauppa, myy ensimmäinen tuotteesi ja rakenna integraatioita Paysumin avulla.", "Hae ohjeista…", "Kaikki artikkelit", "Ominaisuudet", "Avaa valikko", "Sulje valikko", "Bitcoin, Litecoin, Ethereum, Solana ja USDC/USDT", "Cash App ja Venmo", "Kaupat", "Kaupan nimi, logo ja värit", "Teemat ja mukauttaminen", "Tuo teema SellAuthista", "Yhdistä oma verkkotunnus", "Omat sivut", "Tilasivu", "Hakutulosten ja linkkien esikatselu", "Kaupan ehdot", "Tuoteversiot", "Näin toimitus toimii", "Sarjanumerot ja lisenssiavaimet", "Tiedostot ja latauslinkit", "Järjestä tuoteluettelo", "Myy digitaalisia tuotteita.", "Automatisoi toimitus.", "Hyväksy kaupassasi kortti-, PayPal- ja kryptomaksuja. Kun maksu on vahvistettu, Paysum lähettää tiedostot ja lisenssiavaimet sekä määrittää Discord-roolit.", "Tutustu ominaisuuksiin", "Hae hallintapaneelista", "Lisää tuote", "Uusi tuote", "Omat verkkotunnukset", "API-avaimet", "Lahjakortit", "Alennuskoodit", "Asetukset", "Hae oppaista tai liitä virheilmoitus…", "Etsi tilaukseni", "Kirjautumisohjeet", "Myyjän oppaat", "Kaupan asetukset", "Tili ja tiimi", "Ota yhteyttä tukeen"],
+    "pl": ["Połącz z #", "Metody płatności", "Ręczne metody płatności", "Jak klient finalizuje zakup", "Płatności w kryptowalutach i portfele", "Saldo klienta", "Połącz z innym operatorem płatności", "Poradniki", "Sprzedawcy partnerscy", "Deweloperzy", "Materiały", "Pierwsze kroki", "Na tej stronie", "Kopiuj stronę", "Przeszukaj całą dokumentację…", "Szukaj…", "Panel sterowania", "Zastosuj", "Anuluj", "Plany i limity", "Możliwości API", "Dodaj metodę płatności", "Załóż sklep, sprzedaj pierwszy produkt i twórz integracje z Paysum.", "Szukaj w pomocy…", "Wszystkie artykuły", "Funkcje", "Otwórz menu", "Zamknij menu", "Bitcoin, Litecoin, Ethereum, Solana i USDC/USDT", "Cash App i Venmo", "Sklepy", "Nazwa, logo i kolory sklepu", "Motywy i personalizacja", "Import motywu z SellAuth", "Podłącz własną domenę", "Własne strony", "Strona stanu usług", "Podgląd wyników wyszukiwania i linków", "Regulamin sklepu", "Warianty produktów", "Jak działa dostawa", "Numery seryjne i klucze licencyjne", "Pliki i linki do pobrania", "Uporządkuj katalog", "Sprzedawaj produkty cyfrowe.", "Zautomatyzuj dostawę.", "Przyjmuj w swoim sklepie płatności kartą, przez PayPal i w kryptowalutach. Po potwierdzeniu płatności Paysum wysyła pliki i klucze licencyjne oraz przydziela role na Discordzie.", "Poznaj funkcje", "Szukaj w panelu", "Dodaj produkt", "Nowy produkt", "Własne domeny", "Klucze API", "Karty podarunkowe", "Kupony", "Ustawienia", "Przeszukaj poradniki lub wklej komunikat o błędzie…", "Znajdź moje zamówienie", "Pomoc z logowaniem", "Poradniki dla sprzedawców", "Konfiguracja sklepu", "Konto i zespół", "Kontakt z pomocą techniczną"],
+    "tr": ["# bağlantısını kur", "Ödeme yöntemleri", "Manuel ödeme yöntemleri", "Müşteri nasıl ödeme yapar?", "Kripto ödemeleri ve cüzdanlar", "Müşteri bakiyesi", "Başka bir ödeme sağlayıcısı bağla", "Kılavuzlar", "Bayiler", "Geliştiriciler", "Kaynaklar", "Başlarken", "Bu sayfada", "Sayfayı kopyala", "Tüm belgelerde ara…", "Ara…", "Yönetim paneli", "Uygula", "İptal", "Planlar ve sınırlar", "API ile neler yapılabilir?", "Ödeme yöntemi ekle", "Paysum ile mağazanızı açın, ilk ürününüzü satın ve entegrasyonlar geliştirin.", "Yardım merkezinde ara…", "Tüm makaleler", "Özellikler", "Menüyü aç", "Menüyü kapat", "Bitcoin, Litecoin, Ethereum, Solana ve USDC/USDT", "Cash App ve Venmo", "Mağazalar", "Mağaza adı, logosu ve renkleri", "Temalar ve özelleştirme", "SellAuth temasını içe aktarma", "Özel alan adı bağlama", "Özel sayfalar", "Durum sayfası", "Arama sonuçları ve bağlantı önizlemeleri", "Mağaza politikaları", "Ürün seçenekleri", "Teslimat nasıl çalışır?", "Seri numaraları ve lisans anahtarları", "Dosyalar ve indirme bağlantıları", "Kataloğunuzu düzenleyin", "Dijital ürünler satın.", "Teslimatı otomatikleştirin.", "Mağazanızda kart, PayPal ve kripto para ile ödeme alın. Ödeme onaylandığında Paysum dosyaları ve lisans anahtarlarını gönderir, Discord rollerini atar.", "Özellikleri keşfedin", "Panelde ara", "Ürün ekle", "Yeni ürün", "Özel alan adları", "API anahtarları", "Hediye kartları", "Kuponlar", "Ayarlar", "Kılavuzlarda arayın veya hata mesajını yapıştırın…", "Siparişimi bul", "Giriş yardımı", "Satıcı kılavuzları", "Mağaza kurulumu", "Hesap ve ekip", "Destek ekibiyle iletişime geçin"],
+    "id": ["Hubungkan #", "Metode pembayaran", "Metode pembayaran manual", "Cara pembeli menyelesaikan pesanan", "Pembayaran dan dompet kripto", "Saldo pelanggan", "Hubungkan penyedia pembayaran lain", "Panduan", "Penjual kembali", "Pengembang", "Sumber daya", "Memulai", "Di halaman ini", "Salin halaman", "Cari di seluruh dokumentasi…", "Cari…", "Dasbor", "Terapkan", "Batal", "Paket dan batasan", "Fungsi API", "Tambahkan metode pembayaran", "Buat toko, jual produk pertama Anda, dan kembangkan integrasi dengan Paysum.", "Cari di pusat bantuan…", "Semua artikel", "Fitur", "Buka menu", "Tutup menu", "Bitcoin, Litecoin, Ethereum, Solana, dan USDC/USDT", "Cash App dan Venmo", "Toko", "Nama, logo, dan warna toko", "Tema dan penyesuaian", "Impor tema SellAuth", "Hubungkan domain sendiri", "Halaman khusus", "Halaman status", "Pratinjau hasil pencarian dan tautan", "Kebijakan toko", "Varian produk", "Cara kerja pengiriman", "Nomor seri dan kunci lisensi", "File dan tautan unduhan", "Atur katalog", "Jual produk digital.", "Otomatiskan pengiriman.", "Terima pembayaran kartu, PayPal, dan kripto di toko Anda. Setelah pembayaran dikonfirmasi, Paysum mengirimkan file dan kunci lisensi serta memberikan peran Discord.", "Jelajahi fitur", "Cari di dasbor", "Tambah produk", "Produk baru", "Domain khusus", "Kunci API", "Kartu hadiah", "Kupon", "Pengaturan", "Cari panduan atau tempel pesan kesalahan…", "Temukan pesanan saya", "Bantuan masuk", "Panduan penjual", "Pengaturan toko", "Akun dan tim", "Hubungi dukungan"],
+    "th": ["เชื่อมต่อ #", "วิธีชำระเงิน", "วิธีชำระเงินที่ตรวจสอบเอง", "ขั้นตอนการชำระเงินของผู้ซื้อ", "การชำระเงินและกระเป๋าคริปโต", "ยอดคงเหลือของลูกค้า", "เชื่อมต่อผู้ให้บริการชำระเงินรายอื่น", "คู่มือ", "ตัวแทนจำหน่าย", "นักพัฒนา", "แหล่งข้อมูล", "เริ่มต้นใช้งาน", "ในหน้านี้", "คัดลอกหน้านี้", "ค้นหาในเอกสารทั้งหมด…", "ค้นหา…", "แดชบอร์ด", "นำไปใช้", "ยกเลิก", "แพ็กเกจและข้อจำกัด", "สิ่งที่ทำได้ด้วย API", "เพิ่มวิธีชำระเงิน", "เปิดร้าน ขายสินค้าชิ้นแรก และเชื่อมต่อระบบต่าง ๆ ด้วย Paysum", "ค้นหาในศูนย์ช่วยเหลือ…", "บทความทั้งหมด", "ฟีเจอร์", "เปิดเมนู", "ปิดเมนู", "Bitcoin, Litecoin, Ethereum, Solana และ USDC/USDT", "Cash App และ Venmo", "ร้านค้า", "ชื่อ โลโก้ และสีของร้าน", "ธีมและการปรับแต่ง", "นำเข้าธีมจาก SellAuth", "เชื่อมต่อโดเมนของคุณ", "หน้าที่กำหนดเอง", "หน้าสถานะ", "ตัวอย่างผลการค้นหาและลิงก์", "นโยบายร้านค้า", "ตัวเลือกสินค้า", "วิธีจัดส่งสินค้า", "หมายเลขซีเรียลและคีย์ใบอนุญาต", "ไฟล์และลิงก์ดาวน์โหลด", "จัดระเบียบแค็ตตาล็อก", "ขายสินค้าดิจิทัล", "จัดส่งสินค้าอัตโนมัติ", "รับชำระเงินผ่านบัตร PayPal และคริปโตในร้านของคุณ เมื่อยืนยันการชำระเงินแล้ว Paysum จะส่งไฟล์ คีย์ใบอนุญาต และมอบบทบาทบน Discord ให้ลูกค้า", "ดูฟีเจอร์", "ค้นหาในแดชบอร์ด", "เพิ่มสินค้า", "สินค้าใหม่", "โดเมนที่กำหนดเอง", "คีย์ API", "บัตรของขวัญ", "คูปอง", "การตั้งค่า", "ค้นหาคู่มือหรือวางข้อความแสดงข้อผิดพลาด…", "ค้นหาคำสั่งซื้อของฉัน", "ความช่วยเหลือในการเข้าสู่ระบบ", "คู่มือผู้ขาย", "ตั้งค่าร้านค้า", "บัญชีและทีม", "ติดต่อฝ่ายสนับสนุน"],
+    "vi": ["Kết nối #", "Phương thức thanh toán", "Phương thức thanh toán thủ công", "Quy trình thanh toán của người mua", "Thanh toán và ví tiền mã hóa", "Số dư của khách hàng", "Kết nối nhà cung cấp thanh toán khác", "Hướng dẫn", "Đại lý", "Nhà phát triển", "Tài nguyên", "Bắt đầu", "Trên trang này", "Sao chép trang", "Tìm trong toàn bộ tài liệu…", "Tìm kiếm…", "Bảng điều khiển", "Áp dụng", "Hủy", "Gói dịch vụ và giới hạn", "Các chức năng của API", "Thêm phương thức thanh toán", "Tạo cửa hàng, bán sản phẩm đầu tiên và xây dựng các tiện ích tích hợp với Paysum.", "Tìm trong trung tâm trợ giúp…", "Tất cả bài viết", "Tính năng", "Mở menu", "Đóng menu", "Bitcoin, Litecoin, Ethereum, Solana và USDC/USDT", "Cash App và Venmo", "Cửa hàng", "Tên, logo và màu sắc cửa hàng", "Giao diện và tùy chỉnh", "Nhập giao diện từ SellAuth", "Kết nối tên miền riêng", "Trang tùy chỉnh", "Trang trạng thái", "Xem trước kết quả tìm kiếm và liên kết", "Chính sách cửa hàng", "Biến thể sản phẩm", "Quy trình giao hàng", "Số sê-ri và khóa bản quyền", "Tệp và liên kết tải xuống", "Sắp xếp danh mục", "Bán sản phẩm số.", "Tự động giao hàng.", "Nhận thanh toán bằng thẻ, PayPal và tiền mã hóa tại cửa hàng của bạn. Sau khi xác nhận thanh toán, Paysum gửi tệp, khóa bản quyền và cấp vai trò trên Discord.", "Khám phá tính năng", "Tìm trong bảng điều khiển", "Thêm sản phẩm", "Sản phẩm mới", "Tên miền riêng", "Khóa API", "Thẻ quà tặng", "Mã giảm giá", "Cài đặt", "Tìm hướng dẫn hoặc dán thông báo lỗi…", "Tìm đơn hàng của tôi", "Trợ giúp đăng nhập", "Hướng dẫn cho người bán", "Thiết lập cửa hàng", "Tài khoản và nhóm", "Liên hệ hỗ trợ"],
+    "ja": ["# と連携する", "お支払い方法", "手動で確認する支払い方法", "購入者の決済の流れ", "暗号資産決済とウォレット", "顧客の残高", "その他の決済サービスと連携する", "ガイド", "再販事業者向け", "開発者向け", "関連資料", "はじめに", "このページの内容", "ページをコピー", "ドキュメント全体を検索…", "検索…", "管理画面", "適用", "キャンセル", "プランと利用上限", "API でできること", "支払い方法を追加", "Paysum でショップを開設し、最初の商品を販売して、外部サービスとの連携を構築しましょう。", "ヘルプを検索…", "すべての記事", "機能", "メニューを開く", "メニューを閉じる", "Bitcoin、Litecoin、Ethereum、Solana、USDC/USDT", "Cash App と Venmo", "ショップ", "ショップ名、ロゴ、カラー", "テーマとカスタマイズ", "SellAuth のテーマを取り込む", "独自ドメインを接続する", "カスタムページ", "ステータスページ", "検索結果とリンクのプレビュー", "ショップポリシー", "商品のバリエーション", "納品の仕組み", "シリアル番号とライセンスキー", "ファイルとダウンロードリンク", "商品カタログの整理", "デジタル商品を販売。", "納品は自動で。", "ご自身のショップでカード、PayPal、暗号資産による決済を受け付けられます。入金確認後、Paysum がファイルやライセンスキーを送信し、Discord のロールを付与します。", "機能を見る", "管理画面を検索", "商品を追加", "新しい商品", "独自ドメイン", "API キー", "ギフトカード", "クーポン", "設定", "ガイドを検索するか、エラーメッセージを貼り付けてください…", "注文を探す", "ログインに関するヘルプ", "販売者向けガイド", "ショップの設定", "アカウントとチーム", "サポートに問い合わせる"],
+    "ko": ["# 연결", "결제 수단", "수동 결제 수단", "구매자의 결제 과정", "암호화폐 결제 및 지갑", "고객 잔액", "다른 결제 서비스 연결", "가이드", "리셀러", "개발자", "자료실", "시작하기", "이 페이지의 내용", "페이지 복사", "전체 문서 검색…", "검색…", "대시보드", "적용", "취소", "요금제 및 한도", "API로 할 수 있는 작업", "결제 수단 추가", "Paysum으로 스토어를 열고 첫 상품을 판매한 다음 외부 서비스와 연동해 보세요.", "도움말 검색…", "모든 문서", "기능", "메뉴 열기", "메뉴 닫기", "Bitcoin, Litecoin, Ethereum, Solana 및 USDC/USDT", "Cash App 및 Venmo", "스토어", "스토어 이름, 로고 및 색상", "테마 및 맞춤 설정", "SellAuth 테마 가져오기", "맞춤 도메인 연결", "맞춤 페이지", "상태 페이지", "검색 결과 및 링크 미리보기", "스토어 정책", "상품 옵션", "상품 전달 방식", "일련번호 및 라이선스 키", "파일 및 다운로드 링크", "카탈로그 정리", "디지털 상품을 판매하세요.", "상품 전달은 자동으로 처리됩니다.", "내 스토어에서 카드, PayPal, 암호화폐로 결제를 받으세요. 결제가 확인되면 Paysum이 파일과 라이선스 키를 보내고 Discord 역할을 부여합니다.", "기능 살펴보기", "대시보드 검색", "상품 추가", "새 상품", "맞춤 도메인", "API 키", "기프트 카드", "쿠폰", "설정", "가이드를 검색하거나 오류 메시지를 붙여넣으세요…", "내 주문 찾기", "로그인 도움말", "판매자 가이드", "스토어 설정", "계정 및 팀", "고객 지원 문의"],
+    "zh-Hans": ["接入 #", "支付方式", "手动确认付款", "买家结账流程", "加密货币支付和钱包", "客户余额", "接入其他支付服务商", "指南", "经销商", "开发者", "资源", "快速入门", "本页内容", "复制页面", "搜索全部文档…", "搜索…", "控制台", "应用", "取消", "套餐与使用限制", "API 功能", "添加支付方式", "使用 Paysum 开设店铺，卖出第一件商品，并与其他系统集成。", "搜索帮助中心…", "全部文章", "功能", "打开菜单", "关闭菜单", "比特币、莱特币、以太坊、Solana 和 USDC/USDT", "Cash App 和 Venmo", "店铺", "店铺名称、标志和配色", "主题与自定义设置", "导入 SellAuth 主题", "绑定自定义域名", "自定义页面", "状态页", "搜索结果和链接预览", "店铺政策", "商品规格", "发货流程", "序列号和许可证密钥", "文件和下载链接", "整理商品目录", "销售数字商品。", "自动发货。", "在自己的店铺中接受银行卡、PayPal 和加密货币付款。确认收款后，Paysum 会自动发送文件和许可证密钥，并分配 Discord 身份组。", "了解功能", "搜索控制台", "添加商品", "新建商品", "自定义域名", "API 密钥", "礼品卡", "优惠券", "设置", "搜索指南或粘贴错误信息…", "查询我的订单", "登录帮助", "卖家指南", "店铺设置", "账户与团队", "联系支持团队"],
+    "zh-Hant": ["串接 #", "付款方式", "手動確認付款", "買家結帳流程", "加密貨幣付款與錢包", "顧客餘額", "串接其他金流服務商", "使用指南", "經銷商", "開發人員", "資源", "快速入門", "本頁內容", "複製頁面", "搜尋所有文件…", "搜尋…", "管理後台", "套用", "取消", "方案與使用限制", "API 功能", "新增付款方式", "使用 Paysum 開設商店、售出第一件商品，並與其他系統整合。", "搜尋說明中心…", "所有文章", "功能", "開啟選單", "關閉選單", "比特幣、萊特幣、以太坊、Solana 和 USDC/USDT", "Cash App 和 Venmo", "商店", "商店名稱、標誌和配色", "佈景主題與自訂設定", "匯入 SellAuth 佈景主題", "綁定自訂網域", "自訂頁面", "狀態頁面", "搜尋結果與連結預覽", "商店政策", "商品規格", "出貨流程", "序號與授權金鑰", "檔案與下載連結", "整理商品目錄", "販售數位商品。", "自動出貨。", "在自己的商店接受信用卡、PayPal 和加密貨幣付款。確認收款後，Paysum 會寄送檔案和授權金鑰，並指派 Discord 身分組。", "探索功能", "搜尋管理後台", "新增商品", "新商品", "自訂網域", "API 金鑰", "禮物卡", "優惠券", "設定", "搜尋指南或貼上錯誤訊息…", "查詢我的訂單", "登入協助", "賣家指南", "商店設定", "帳號與團隊", "聯絡客服"],
+    "ar": ["ربط #", "طرق الدفع", "طرق الدفع اليدوية", "خطوات إتمام الشراء", "الدفع بالعملات المشفّرة والمحافظ", "رصيد العميل", "ربط مزوّد دفع آخر", "الأدلة", "الموزّعون", "المطوّرون", "الموارد", "بدء الاستخدام", "في هذه الصفحة", "نسخ الصفحة", "ابحث في جميع المستندات…", "بحث…", "لوحة التحكم", "تطبيق", "إلغاء", "الخطط وحدود الاستخدام", "إمكانات واجهة البرمجة", "إضافة طريقة دفع", "أنشئ متجرك وبِع منتجك الأول واربط خدماتك بمنصة Paysum.", "ابحث في مركز المساعدة…", "جميع المقالات", "الميزات", "فتح القائمة", "إغلاق القائمة", "بيتكوين ولايتكوين وإيثيريوم وسولانا وUSDC/USDT", "Cash App وVenmo", "المتاجر", "اسم المتجر وشعاره وألوانه", "القوالب والتخصيص", "استيراد قالب من SellAuth", "ربط نطاق مخصّص", "صفحات مخصّصة", "صفحة الحالة", "معاينة نتائج البحث والروابط", "سياسات المتجر", "خيارات المنتج", "آلية التسليم", "الأرقام التسلسلية ومفاتيح الترخيص", "الملفات وروابط التنزيل", "تنظيم كتالوج المنتجات", "بِع منتجاتك الرقمية.", "واترك التسليم التلقائي لنا.", "اقبل الدفع بالبطاقات وPayPal والعملات المشفّرة في متجرك. بعد تأكيد الدفع، يرسل Paysum الملفات ومفاتيح الترخيص ويمنح العملاء رتب Discord.", "استكشف الميزات", "ابحث في لوحة التحكم", "إضافة منتج", "منتج جديد", "النطاقات المخصّصة", "مفاتيح API", "بطاقات الهدايا", "قسائم الخصم", "الإعدادات", "ابحث في الأدلة أو الصق رسالة الخطأ…", "العثور على طلبي", "المساعدة في تسجيل الدخول", "أدلة البائعين", "إعداد المتجر", "الحساب والفريق", "تواصل مع الدعم"],
+    "hi": ["# कनेक्ट करें", "भुगतान के तरीके", "मैन्युअल भुगतान के तरीके", "खरीदार भुगतान कैसे करते हैं", "क्रिप्टो भुगतान और वॉलेट", "ग्राहक की शेष राशि", "कोई अन्य भुगतान सेवा जोड़ें", "गाइड", "रीसेलर", "डेवलपर", "संसाधन", "शुरुआत करें", "इस पेज पर", "पेज कॉपी करें", "सभी दस्तावेज़ों में खोजें…", "खोजें…", "डैशबोर्ड", "लागू करें", "रद्द करें", "प्लान और सीमाएँ", "API से क्या कर सकते हैं", "भुगतान का तरीका जोड़ें", "Paysum पर स्टोर बनाएँ, अपना पहला उत्पाद बेचें और दूसरी सेवाओं को अपने स्टोर से जोड़ें।", "सहायता केंद्र में खोजें…", "सभी लेख", "सुविधाएँ", "मेन्यू खोलें", "मेन्यू बंद करें", "Bitcoin, Litecoin, Ethereum, Solana और USDC/USDT", "Cash App और Venmo", "स्टोर", "स्टोर का नाम, लोगो और रंग", "थीम और कस्टमाइज़ेशन", "SellAuth की थीम इंपोर्ट करें", "अपना डोमेन जोड़ें", "कस्टम पेज", "स्थिति पेज", "खोज नतीजों और लिंक की झलक", "स्टोर की नीतियाँ", "उत्पाद के विकल्प", "डिलीवरी कैसे होती है", "सीरियल नंबर और लाइसेंस कुंजियाँ", "फ़ाइलें और डाउनलोड लिंक", "कैटलॉग व्यवस्थित करें", "डिजिटल उत्पाद बेचें।", "डिलीवरी अपने आप होने दें।", "अपने स्टोर में कार्ड, PayPal और क्रिप्टो से भुगतान लें। भुगतान की पुष्टि होते ही Paysum फ़ाइलें और लाइसेंस कुंजियाँ भेजता है और Discord पर भूमिकाएँ देता है।", "सुविधाएँ देखें", "डैशबोर्ड में खोजें", "उत्पाद जोड़ें", "नया उत्पाद", "कस्टम डोमेन", "API कुंजियाँ", "गिफ़्ट कार्ड", "कूपन", "सेटिंग", "गाइड में खोजें या गड़बड़ी का मैसेज चिपकाएँ…", "मेरा ऑर्डर खोजें", "साइन इन करने में मदद", "विक्रेताओं के लिए गाइड", "स्टोर सेटअप", "खाता और टीम", "सहायता टीम से संपर्क करें"],
+    "ru": ["Подключить #", "Способы оплаты", "Способы оплаты с ручным подтверждением", "Как покупатель оформляет заказ", "Криптоплатежи и кошельки", "Баланс покупателя", "Подключить другую платёжную систему", "Руководства", "Реселлерам", "Разработчикам", "Материалы", "Начало работы", "На этой странице", "Скопировать страницу", "Поиск по всей документации…", "Поиск…", "Панель управления", "Применить", "Отмена", "Тарифы и ограничения", "Возможности API", "Добавить способ оплаты", "Создайте магазин, продайте первый товар и настройте интеграции с Paysum.", "Поиск по справке…", "Все статьи", "Возможности", "Открыть меню", "Закрыть меню", "Bitcoin, Litecoin, Ethereum, Solana и USDC/USDT", "Cash App и Venmo", "Магазины", "Название, логотип и цвета магазина", "Темы и оформление", "Импорт темы из SellAuth", "Подключение своего домена", "Свои страницы", "Страница статуса", "Предпросмотр ссылок и результатов поиска", "Правила магазина", "Варианты товара", "Как работает доставка", "Серийные номера и лицензионные ключи", "Файлы и ссылки для скачивания", "Организация каталога", "Продавайте цифровые товары.", "Автоматизируйте доставку.", "Принимайте оплату картами, через PayPal и в криптовалюте. После подтверждения платежа Paysum отправляет файлы и лицензионные ключи и назначает роли в Discord.", "Изучить возможности", "Поиск по панели управления", "Добавить товар", "Новый товар", "Свои домены", "Ключи API", "Подарочные карты", "Купоны", "Настройки", "Найдите руководство или вставьте сообщение об ошибке…", "Найти мой заказ", "Помощь со входом", "Руководства для продавцов", "Настройка магазина", "Аккаунт и команда", "Связаться с поддержкой"],
+    "uk": ["Підключити #", "Способи оплати", "Способи оплати з ручним підтвердженням", "Як покупець оформлює замовлення", "Криптоплатежі та гаманці", "Баланс покупця", "Підключити іншу платіжну систему", "Посібники", "Для реселерів", "Для розробників", "Ресурси", "Початок роботи", "На цій сторінці", "Копіювати сторінку", "Пошук у всій документації…", "Пошук…", "Панель керування", "Застосувати", "Скасувати", "Тарифи й обмеження", "Можливості API", "Додати спосіб оплати", "Створіть магазин, продайте перший товар і налаштуйте інтеграції з Paysum.", "Пошук у довідці…", "Усі статті", "Можливості", "Відкрити меню", "Закрити меню", "Bitcoin, Litecoin, Ethereum, Solana та USDC/USDT", "Cash App і Venmo", "Магазини", "Назва, логотип і кольори магазину", "Теми й оформлення", "Імпорт теми із SellAuth", "Підключення власного домену", "Власні сторінки", "Сторінка стану", "Попередній перегляд результатів пошуку й посилань", "Правила магазину", "Варіанти товару", "Як працює доставка", "Серійні номери й ліцензійні ключі", "Файли та посилання для завантаження", "Упорядкування каталогу", "Продавайте цифрові товари.", "Автоматизуйте доставку.", "Приймайте оплату картками, через PayPal і в криптовалюті. Після підтвердження платежу Paysum надсилає файли й ліцензійні ключі та призначає ролі в Discord.", "Переглянути можливості", "Пошук на панелі керування", "Додати товар", "Новий товар", "Власні домени", "Ключі API", "Подарункові картки", "Купони", "Налаштування", "Знайдіть посібник або вставте повідомлення про помилку…", "Знайти моє замовлення", "Допомога зі входом", "Посібники для продавців", "Налаштування магазину", "Обліковий запис і команда", "Зв’язатися з підтримкою"]
+  }
+  const swedish = {
+    "Paysum": "Paysum",
+    "Create your first store": "Skapa din första butik",
+    "Import a store": "Importera en butik",
+    "Storefront": "Butik",
+    "Connect a custom domain": "Koppla en egen domän",
+    "Custom pages": "Egna sidor",
+    "Status page": "Statussida",
+    "Products": "Produkter",
+    "Payments": "Betalningar",
+    "Payment methods": "Betalningssätt",
+    "Customer balance": "Kundsaldo",
+    "Sale alerts": "Säljnotiser",
+    "Fraud Shield": "Bedrägeriskydd",
+    "Gift cards": "Presentkort",
+    "Email campaigns": "E-postkampanjer",
+    "Automations": "Automatiseringar",
+    "Integrations": "Integrationer",
+    "App store": "Appbutik",
+    "Analytics": "Statistik",
+    "Marketing": "Marknadsföring",
+    "Reviews": "Omdömen",
+    "Dashboard": "Kontrollpanel",
+    "Resellers": "Återförsäljare",
+    "Developers": "Utvecklare",
+    "Resources": "Resurser",
+    "Main": "Huvudmeny",
+    "API reference": "API-referens",
+    "MoneyMotion": "MoneyMotion",
+    "Open": "Öppna",
+    "Webhooks": "Webhookar",
+    "Custom processor": "Egen betalningslösning",
+    "Crypto payments": "Kryptobetalningar",
+    "Contact support": "Kontakta supporten",
+    "Products and delivery": "Produkter och leverans",
+    "Select": "Välj",
+    "Search…": "Sök…",
+    "Search": "Sök",
+    "Copy": "Kopiera",
+    "Copied": "Kopierat",
+    "Copied!": "Kopierat!",
+    "Menu": "Meny",
+    "Close menu": "Stäng menyn",
+    "Documentation": "Dokumentation",
+    "On this device": "På den här enheten",
+    "Show the original page.": "Visa originalsidan.",
+    "Language": "Språk",
+    "Switch to dark mode": "Byt till mörkt läge",
+    "Switch to light mode": "Byt till ljust läge",
+    "Paysum Help Center | Paysum Help": "Paysums hjälpcenter",
+    "Find an order, request a refund or get help selling on Paysum. Browse setup, checkout, payment and delivery guides.": "Hitta en beställning, begär återbetalning eller få hjälp att sälja på Paysum. Läs guider om butiksinställningar, kassan, betalningar och leverans.",
+    "Skip to Content": "Hoppa till innehållet",
+    "Home page": "Startsida",
+    "Help Center": "Hjälpcenter",
+    "Search Help…": "Sök i hjälpen…",
+    "Support": "Support",
+    "Home": "Startsida",
+    "All articles": "Alla artiklar",
+    "For buyers": "För köpare",
+    "Find a purchase": "Hitta ett köp",
+    "Request a refund": "Begär återbetalning",
+    "Set up your store": "Kom igång med butiken",
+    "Create a store": "Skapa en butik",
+    "Add a product": "Lägg till en produkt",
+    "Sell a file": "Sälj en fil",
+    "Komerza stock": "Lagersaldo i Komerza",
+    "Shopify sync": "Synkronisering med Shopify",
+    "Themes and design": "Teman och design",
+    "Custom domains": "Egna domäner",
+    "Announcement bar": "Meddelandefält",
+    "Team access": "Teamets åtkomst",
+    "Sell and get paid": "Sälj och ta betalt",
+    "Manual payments": "Manuella betalningar",
+    "Withdraw funds": "Ta ut pengar",
+    "Missing orders": "Saknade beställningar",
+    "Refund a buyer": "Återbetala ett köp",
+    "Coupons": "Rabattkoder",
+    "Connect your tools": "Koppla dina verktyg",
+    "Discord roles": "Discord-roller",
+    "Checkout embeds": "Inbäddade kassor",
+    "API keys": "API-nycklar",
+    "Code editor": "Kodredigerare",
+    "Visual editor": "Visuell redigerare",
+    "Blog posts": "Blogginlägg",
+    "Search visibility": "Synlighet i sökmotorer",
+    "Store details": "Butiksuppgifter",
+    "Checkout design": "Kassans utseende",
+    "Policies": "Villkor",
+    "Orders and inventory": "Beställningar och lager",
+    "Pending orders": "Väntande beställningar",
+    "Shipping": "Frakt",
+    "Categories": "Kategorier",
+    "Bundles": "Paket",
+    "Product groups": "Produktgrupper",
+    "Add-ons": "Tillägg",
+    "Warranties": "Garantier",
+    "Stock alerts": "Lagernotiser",
+    "Reseller marketplace": "Marknadsplats för återförsäljare",
+    "Suppliers": "Leverantörer",
+    "Customers and marketing": "Kunder och marknadsföring",
+    "Customers": "Kunder",
+    "Let customers sign in with Google": "Låt kunder logga in med Google",
+    "Support tickets": "Supportärenden",
+    "Feedback": "Synpunkter",
+    "Product reports": "Produktrapporter",
+    "Referral codes": "Värvningskoder",
+    "Popups": "Popupfönster",
+    "Order emails": "Ordermejl",
+    "Audience": "Mottagare",
+    "Cart recovery": "Övergivna varukorgar",
+    "Sender settings": "Avsändarinställningar",
+    "Integrations and automation": "Integrationer och automatisering",
+    "Discord bots": "Discord-bottar",
+    "Run history": "Körningshistorik",
+    "Templates": "Mallar",
+    "Storefront apps": "Butiksappar",
+    "Worker add-ons": "Worker-tillägg",
+    "OAuth apps": "OAuth-appar",
+    "Webhook logs": "Webhookloggar",
+    "Account and activity": "Konto och aktivitet",
+    "Inbox": "Inkorg",
+    "Phone notifications": "Mobilnotiser",
+    "Audit logs": "Granskningsloggar",
+    "Account access": "Kontoåtkomst",
+    "Premium": "Premium",
+    "Troubleshooting": "Felsökning",
+    "Checkout": "Kassa",
+    "Change theme": "Byt tema",
+    "Light": "Ljust",
+    "Collapse sidebar": "Fäll ihop sidomenyn",
+    "table of contents": "Innehåll",
+    "How can we help?": "Vad behöver du hjälp med?",
+    "Search guides or paste an error…": "Sök i guiderna eller klistra in ett felmeddelande…",
+    "Search Help articles": "Sök i hjälpartiklarna",
+    "Find my order": "Hitta min beställning",
+    "Sign-in help": "Hjälp med inloggning",
+    "Seller guides": "Guider för säljare",
+    "All": "Alla",
+    "articles": "artiklar",
+    "Store setup": "Butiksinställningar",
+    "Import an existing catalog": "Importera en befintlig produktkatalog",
+    "Products & delivery": "Produkter och leverans",
+    "Deliver a download": "Leverera en nedladdningsbar fil",
+    "Assign Discord roles": "Tilldela Discord-roller",
+    "Connect a payment method": "Koppla ett betalningssätt",
+    "Accept crypto": "Ta emot kryptobetalningar",
+    "Orders": "Beställningar",
+    "Review pending orders": "Granska väntande beställningar",
+    "Trace a missing delivery": "Spåra en utebliven leverans",
+    "Connect a storefront app": "Koppla en butiksapp",
+    "Sync with Shopify": "Synkronisera med Shopify",
+    "Create an API key": "Skapa en API-nyckel",
+    "Account & team": "Konto och team",
+    "Manage account access": "Hantera kontoåtkomst",
+    "Invite a teammate": "Bjud in en teammedlem",
+    "Manage Premium": "Hantera Premium",
+    "Troubleshoot checkout": "Felsök kassan",
+    "Service status": "Driftstatus",
+    "Hosted storefronts for license keys, digital downloads and Discord roles.": "Skapa en butik för licensnycklar, digitala nedladdningar och Discord-roller.",
+    "Product": "Produkt",
+    "Paysum Dashboard": "Paysums kontrollpanel",
+    "Delivery": "Leverans",
+    "Solutions": "Lösningar",
+    "Pricing": "Priser",
+    "Roadmap": "Planerade funktioner",
+    "Developer documentation": "Utvecklardokumentation",
+    "API": "API",
+    "Paysum Relaunched": "Nylanseringen av Paysum",
+    "Changelog": "Ändringslogg",
+    "GitHub": "GitHub",
+    "Company": "Företag",
+    "About": "Om oss",
+    "Blog": "Blogg",
+    "Contact": "Kontakt",
+    "Legal": "Juridik",
+    "Terms": "Villkor",
+    "Privacy": "Integritet",
+    "Refunds": "Återbetalningar",
+    "Acceptable use": "Tillåten användning",
+    "All policies": "Alla villkor och policyer",
+    "Report abuse": "Anmäl missbruk",
+    "System status": "Driftstatus",
+    "All articles | Paysum Help": "Alla artiklar – Paysums hjälpcenter",
+    "Browse Paysum guides for buyers and sellers, from finding an order to managing products, payments and delivery.": "Läs Paysums guider för köpare och säljare. Hitta en beställning eller få hjälp med produkter, betalningar och leverans.",
+    "Scroll to top": "Till sidans början",
+    "Permalink for this section": "Direktlänk till avsnittet",
+    "Find your order or download": "Hitta en beställning eller nedladdning",
+    "Request a refund from a store": "Begär återbetalning från en butik",
+    "Create your store": "Skapa din butik",
+    "Add a product and its stock": "Lägg till en produkt och ange lagersaldo",
+    "Sell a file or a download": "Sälj en fil eller en nedladdning",
+    "Import a store without losing existing products": "Importera en butik utan att förlora befintliga produkter",
+    "Check Komerza stock after an import": "Kontrollera lagersaldot i Komerza efter import"
+  }
+  const providers = ["Stripe", "Square", "Shopify", "NMI", "Authorize.net", "Mollie", "MoneyMotion", "Payop", "SumUp", "Pandabase", "Paddle", "Lemon Squeezy", "Whop", "NOWPayments", "Heleket", "Cryptomus", "Coinbase", "PayPal", "Skinloop", "OVGC", "Rewarble", "Lava.top"]
   const key = 'paysum.language.v1'
   const words = new Map()
   const originals = new WeakMap()
   const cache = new Map()
   let translator, active = 'en', revision = 0, pending, choice, message, dialog, auto
-  const skip = 'script,style,svg,noscript,pre,code,kbd,samp,var,textarea,select,option,output,[contenteditable],[translate=no],.notranslate,[data-no-translate],[data-language-button],.account-menu-email,.auth-story a,td,[role=cell],.monaco-editor'
+  const skip = 'script,style,svg,noscript,pre,code,kbd,samp,var,textarea,select,option,output,[contenteditable]:not([contenteditable="false"]),[translate=no],.notranslate,[data-no-translate],[data-language-button],.account-menu-email,.auth-story a,.monaco-editor'
   const ui = 'button,a,nav,header,aside,footer,h1,h2,h3,h4,label,summary,th,[role=button],[role=menuitem],[role=tab],.auth-page'
   const available = !!window.Translator?.create && !!window.Translator?.availability
   function language(value) {
@@ -2121,15 +2342,16 @@
     const phrase = source.trim()
     if (!phrase || phrase.length > 2000) return
     const common = element.closest(ui)
-    if (element.closest('[role=dialog]') && !common && !attr) return
     if (old?.text === current && translator && old.original !== current) return
-    const literal = common || attr ? words.get(phrase) : undefined
+    const normalized = phrase.replace(/\s+/g, ' ')
+    const literal = words.get(normalized)
     const translated = literal || cache.get(phrase)
     const replace = value => {
       const result = source.replace(phrase, () => value)
       if (current !== result) write(node, attr, result, source)
     }
     if (translated || !translator) return replace(translated || phrase)
+    if (element.closest('[role=dialog]') && !common) return
     if (attr || (old?.text === current && old.original !== current)) return
     if (!/[a-zA-Z]{2}/.test(phrase) || /[@{}]|https?:|www\.|[\d]{4,}|(?:^|\s)[A-Za-z0-9_-]{32,}/.test(phrase)) return
     if (!common && !attr && !element.closest('main,article,section,[role=main],.landing-root')) return
@@ -2169,7 +2391,7 @@
     let node = root
     do {
       if (node.nodeType === 3) visit(node)
-      else for (const attr of ['aria-label','placeholder','title']) if (node.hasAttribute(attr)) visit(node, attr)
+      else for (const attr of ['aria-label','placeholder','title','alt']) if (node.hasAttribute(attr)) visit(node, attr)
     } while ((node = tree.nextNode()))
   }
   const observer = new MutationObserver(records => {
@@ -2187,11 +2409,35 @@
     pending = new Set()
     cache.clear()
     words.clear()
-    if (active !== 'en') scan(document.body)
+    if (active !== 'en') {
+      scan(document.body)
+      const title = document.head.querySelector('title')
+      if (title) scan(title)
+    }
     active = code
     translator = engine
     const row = catalog[active]
-    if (row && code !== 'en') catalog.en.slice(1).forEach((value,i) => words.set(value,row[i + 1]))
+    if (row && code !== 'en') {
+      catalog.en.slice(1).forEach((value,i) => words.set(value,row[i + 1]))
+      labels.en.forEach((value,i) => words.set(value,labels[code][i]))
+      if (words.has('API reference')) words.set('API Reference',words.get('API reference'))
+      words.set('Search…',words.get('Search...'))
+      words.set('Search in the docs…',words.get('Search full documentation…'))
+      words.set('Add a product', words.get('Add product'))
+      words.set('Products & delivery', words.get('Products and delivery') || words.get('Products'))
+      if (code === 'sv') for (const [source, text] of Object.entries(swedish)) words.set(source,text)
+      for (const brand of providers) {
+        const label = labels[code][0].replace('#', brand)
+        words.set('Connect ' + brand, label)
+        words.set('Connect ' + brand + ' - Paysum', label + ' – Paysum')
+      }
+    }
+    if (dialog) {
+      dialog.querySelector('h2').textContent = words.get('Language') || 'Language'
+      const [cancel, submit] = dialog.querySelectorAll('button')
+      cancel.textContent = words.get('Cancel') || 'Cancel'
+      submit.textContent = words.get('Apply') || 'Apply'
+    }
     document.querySelectorAll('[data-language-button]').forEach(button => {
       button.setAttribute('lang',code)
       const label = Array.from(button.childNodes).find(n => n.nodeType === 3 && n.data.trim())
@@ -2204,8 +2450,10 @@
     }
     if (code === 'en') return
     scan(document.body)
+    const title = document.head.querySelector('title')
+    if (title) { scan(title); observer.observe(title,{childList:true,subtree:true,characterData:true}) }
     observer.observe(document.body, { childList: true, subtree: true, characterData: true,
-      attributes: true, attributeFilter: ['placeholder','aria-label','title'] })
+      attributes: true, attributeFilter: ['placeholder','aria-label','title','alt'] })
   }
   function picker() {
     if (!dialog) {
@@ -2216,7 +2464,7 @@
       const heading = document.createElement('h2')
       heading.id = 'ps-lang-heading'
       heading.style.cssText = 'margin:0 0 16px;font:bold 20px/1.3 system-ui'
-      heading.textContent = 'Language'
+      heading.textContent = words.get('Language') || 'Language'
       choice = document.createElement('select')
       choice.style.cssText = 'display:block;width:100%;height:44px;background:Canvas;color:CanvasText;border:1px solid #8888;border-radius:9px;padding:0 10px;font:inherit'
       choice.setAttribute('aria-labelledby',heading.id)
@@ -2262,8 +2510,8 @@
       }
       submit.style.background='#155dfc'
       submit.style.color='#fff'
-      submit.textContent='Apply'
-      cancel.textContent='Cancel'
+      submit.textContent=words.get('Apply') || 'Apply'
+      cancel.textContent=words.get('Cancel') || 'Cancel'
       const describe = () => {
         const extra = !catalog[choice.value]
         const row = catalog[choice.value] || catalog.en
@@ -2280,6 +2528,7 @@
           (extra ? '' : 'Common controls are translated. ') + (canTranslate ?
             'Optional machine translation runs locally and may download a language pack. Check important details in the original.' :
             'For remaining text, try Translate in your browser’s page menu.')
+        if (choice.value === 'sv') message.textContent = choice.value === 'en' ? 'Visa originalsidan.' : canTranslate ? 'Du kan även översätta text lokalt på enheten. Ett språkpaket kan behöva hämtas.' : 'Vissa texter finns fortfarande bara på engelska.'
       }
       choice.onchange=describe
       cancel.onclick=()=>dialog.close()
