@@ -26,6 +26,14 @@ const labels = {
   'webhook-logs': 'Webhook logs', webhooks: 'Webhooks', 'external-services': 'Storefront apps',
 }
 
+export function articleTopic(path, groups = config.navigation.groups) {
+  for (const { group, pages } of groups) {
+    if (pages.includes(path)) return { title: group, id: group.toLowerCase().replace(/[^a-z]+/g, '-') }
+    const match = articleTopic(path, pages.filter(page => typeof page === 'object'))
+    if (match) return match
+  }
+}
+
 export function navigation(pageMap) {
   const home = pageMap.find(item => item.route === '/')
   const help = pageMap.find(item => item.name === 'help')

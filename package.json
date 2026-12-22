@@ -5,7 +5,7 @@
     "prepare:content": "node scripts/patch-nextra.mjs && node scripts/prepare-content.mjs",
     "dev": "npm run prepare:content && next dev --webpack",
     "build": "npm run prepare:content && next build --webpack",
-    "postbuild": "pagefind --site out --output-path out/_pagefind --root-selector article --exclude-selectors '.nextra-breadcrumb,.nextra-toc,.nextra-navigation'"
+    "postbuild": "node scripts/check-help-links.mjs && pagefind --site out --output-path out/_pagefind --root-selector article --exclude-selectors '.nextra-breadcrumb,.nextra-toc,.nextra-navigation'"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -16,7 +16,8 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "pagefind": "^1.4.0"
+    "pagefind": "^1.4.0",
+    "parse5": "8.1.1"
   },
   "overrides": {
     "zod@4": "^4.6.7",

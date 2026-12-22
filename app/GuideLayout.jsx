@@ -9,7 +9,10 @@ function withActiveTopic(items, path) {
   const data = {}
   const pages = items.map(item => {
     if (item.route === '/') data[item.name] = { theme: { breadcrumb: false, pagination: false } }
-    if (!item.children) return item
+    if (!item.children) {
+      if (item.route !== '/') data[item.name] = { theme: { breadcrumb: false } }
+      return item
+    }
     const children = withActiveTopic(item.children, path)
     const active = children.some(child => child.route === path || child.active)
     data[item.name] = { theme: { collapsed: false } }
