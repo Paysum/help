@@ -6,13 +6,25 @@ description: "Refresh your catalog on a schedule and choose whether to send comp
 Search the dashboard for **Shopify sync** or open [Shopify sync](https://dashboard.paysum.io/import-store?sync=shopify) as the store owner. The Shopify payment method is a separate setting.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/dashboard/help/sync.webp" alt="Shopify store domain field in Store imports" loading="lazy" width="2400" height="1538" />
-  <img className="hidden dark:block" src="/images/dashboard/help/sync.dark.webp" alt="Shopify store domain field in Store imports" loading="lazy" width="2400" height="1538" />
+  <img className="block dark:hidden" src="/images/dashboard/help/sync.webp" alt="Shopify store domain field in Store imports" loading="lazy" width="1920" height="1380" />
+  <img className="hidden dark:block" src="/images/dashboard/help/sync.dark.webp" alt="Shopify store domain field in Store imports" loading="lazy" width="1920" height="1380" />
 </Frame>
 
-1. Enter your permanent store domain, such as `example.myshopify.com`.
-2. Enter the app client ID and secret, or select **Use an existing Admin API token**.
-3. Enable product and price updates. Leave order export off if another integration already sends those orders.
-4. Connect Shopify and compare a product price in both stores after the first sync.
+1. In Shopify’s Dev Dashboard, create an app in the organization that owns the store. Grant `read_products` for catalog updates. For order export, grant `write_orders` and [enable order access](/help/shopify-sync#enable-order-access).
+2. Release the app version and install it. In Paysum, enter your permanent domain, such as `example.myshopify.com`.
+3. Copy the client ID and secret from the app’s **Settings**. Paysum [renews access automatically](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant). For an older app with a long-lived token, select **Use an existing Admin API token**.
+4. Choose the options you need and select **Connect Shopify**. Catalog checks run about once an hour. Compare a variant price in both stores after the first sync. Stock and delivery settings stay in Paysum.
+
+## Enable order access
+
+[Shopify requires protected customer data access](https://shopify.dev/changelog/posts/new-custom-apps-must-enable-access-to-protected-customer-data) for orders in custom apps created on or after December 10, 2026. Product-only sync works without this permission.
+
+1. Open the [Dev Dashboard](https://dev.shopify.com). Select **Apps → your app → Settings → Access requests**.
+2. Find **Protected customer data access** and choose **Manage**. Select **Level 1** for orders, then **Request access**. If you see **Included by default**, you already have access.
+3. Back in Paysum, choose **Connect Shopify** or **Save settings**. If you previously saw **Access denied**, check **Recent order exports** for the retry. For the [Shopify payment method](https://docs.paysum.io/shopify), use **Test connection**.
+
+Order export covers new live Stripe Checkout and confirmed Paysum Crypto sales in the Shopify store currency. Leave it off if another integration already sends those orders. Check **Recent order exports** before copying a sale manually.
+
+To pause sync, clear both options and choose **Save settings**. To rotate the app secret, choose **Replace credentials** and enter the client ID and new secret.
 
 For a one-time copy, use [Import store](/help/import) instead. Imported Shopify products start as drafts. Set up delivery before publishing.
