@@ -1,3 +1,4 @@
+import { localizedAssets, preview } from '../app/previews.mjs'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
@@ -16,6 +17,12 @@ test('each language has a complete catalog and its own searchable copy of every 
   assert.equal(languages.length, 24)
   for (const code of languages) {
     const ctx = context(code, assets)
+    if (code !== 'en') {
+      for (const key of ['Choose a language', 'Open menu', 'Copy link', 'Enlarge screenshot', 'Help Center', 'Open in dashboard']) {
+        assert.notEqual(ctx.get(key), key, code + ' ' + key)
+      }
+    }
+    if (code === 'uk') assert.equal(ctx.get('Open'), 'Відкрити')
     const index = ctx.index()
     assert.equal(index.length, articles.size)
     assert.equal(new Set(index.map(([url]) => url)).size, articles.size)
@@ -25,6 +32,10 @@ test('each language has a complete catalog and its own searchable copy of every 
     }
     for (const source of messages) {
       const value = ctx.get(source)
+      if (source.includes('Discord') && ['es', 'fr', 'it', 'nl'].includes(code))
+        assert.doesNotMatch(value, /\bDiscord(?:ia|es?|ant(?:e?s?|i)?)\b/i, code + ' ' + source)
+      if (source.includes('Telegram') && ['it', 'de'].includes(code))
+        assert.doesNotMatch(value, /\bTelegramm/i, code + ' ' + source)
       assert.ok(!/\{\{\s*\d+\s*\}\}/.test(value), code + ' ' + source)
       for (const token of source.match(/Authorization: Bearer sk_…|\b[A-Za-z0-9]+_[A-Za-z0-9_]*\b/g) ?? [])
         assert.ok(value.includes(token), code + ' changed ' + token + ' in ' + source)
@@ -78,7 +89,17 @@ test('guides preserve each link, code snippet and screenshot, with no untranslat
         }
         const media = block.kind === 'image' ? block : block.image
         if (media) {
-          assert.ok(body.includes(media.src) && body.includes(media.dark), item.slug)
+          const shot = preview(code, media)
+          assert.ok(body.includes(shot.src) && body.includes(shot.dark), item.slug)
+          if (code !== 'en') {
+            assert.ok(!body.includes(media.src) && !body.includes(media.dark), item.slug)
+            for (const url of [shot.src, shot.dark]) {
+              assert.ok(url.startsWith(prefix(code) + '/_paysum/previews/'), url)
+              assert.ok(localizedAssets.has(url.split('?')[0]), url)
+              assert.match(url, /[?]v=[a-f0-9]{12}$/)
+            }
+            assert.ok(shot.width && shot.height && shot.darkWidth && shot.darkHeight)
+          }
           assert.ok(body.includes('alt="' + ctx.t(media.text) + '"'), item.slug)
         }
       }

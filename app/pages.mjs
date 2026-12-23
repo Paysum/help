@@ -1,3 +1,4 @@
+import { preview } from './previews.mjs'
 import { articles, topics, home, directory } from './content.mjs'
 import { illustration, topicIcons } from './icons.mjs'
 
@@ -86,11 +87,12 @@ export function allGuides(ctx) {
   </article>` }
 }
 
-function screenshot({ t, icon }, image) {
+function screenshot({ t, icon, code }, original) {
+  const image = preview(code, original)
   return `<figure>
     <a class="screenshot" data-image href="${image.src}" data-dark="${image.dark}"
       aria-label="${t('Enlarge screenshot')} · ${t(image.text)}" target="_blank" rel="noopener">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="${image.dark}">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="${image.dark}" width="${image.darkWidth ?? image.width}" height="${image.darkHeight ?? image.height}">
         <img src="${image.src}" alt="${t(image.text)}" loading="lazy" decoding="async" width="${image.width}" height="${image.height}">
       </picture>
       <span>${icon('Expand', 15)}</span>

@@ -1,3 +1,4 @@
+import { localizedAssets } from '../app/previews.mjs'
 import { parse } from 'parse5'
 import { readFileSync, statSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
@@ -49,6 +50,10 @@ function checkPage(code, route) {
     if (url.protocol !== 'https:') fail('Unexpected link protocol ' + href)
     if (url.origin !== address) return
     total++
+    if (localizedAssets.has(url.pathname)) {
+      if (!url.pathname.startsWith(prefix(code) + '/_paysum/previews/')) fail('Wrong language for screenshot ' + href)
+      return
+    }
     if (!pages.has(url.pathname)) { checkAsset(url.pathname); return }
     if (!switcher && !url.pathname.startsWith(prefix(code) + '/')) fail('Locale switch in ' + href)
     if (switcher && url.pathname !== prefix(switcher) + route) fail('Language link changed pages ' + href)
