@@ -7,6 +7,11 @@
     "postbuild": "node scripts/check-help-links.mjs && pagefind --site out --glob '{index,help,help/*}.html' --output-path out/_pagefind --root-selector article",
     "test": "node --test scripts/*.test.mjs"
   },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
     "pagefind": "^1.4.0",
     "parse5": "8.1.1"
