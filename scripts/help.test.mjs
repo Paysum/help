@@ -2,7 +2,7 @@ import { localizedAssets, preview } from '../app/previews.mjs'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
-import { articles, locales } from '../app/content.mjs'
+import { articles, hash, locales } from '../app/content.mjs'
 import { messages } from '../app/messages.mjs'
 import { context, escape, prefix } from '../app/render.mjs'
 import { allGuides, guide, landing, notFound } from '../app/pages.mjs'
@@ -71,8 +71,9 @@ test('language choices keep the page, use packaged flags and point to real alter
     assert.equal(path, prefix(code) + '/help/add-product')
     assert.ok(html.includes('hreflang="' + code + '" href="https://help.paysum.io' + path + '"'))
     assert.match(flag, /^[a-z]{2}$/)
-    assert.ok(html.includes(`src="/icons/flags/${flag}.svg"`))
-    assert.match(readFileSync(`icons/flags/${flag}.svg`, 'utf8'), /^<svg /)
+    const svg = readFileSync(`icons/flags/${flag}.svg`, 'utf8')
+    assert.match(svg, /^<svg /)
+    assert.ok(html.includes(`src="/icons/flags/${flag}.svg?v=${hash(svg)}"`))
   }
   assert.equal(new Set(choices.map(m => m[3])).size, languages.length)
 })

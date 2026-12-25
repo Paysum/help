@@ -20,6 +20,11 @@ function metadata(text) {
 }
 
 const media = new Map()
+export function assetUrl(path) {
+  if (!media.has(path)) media.set(path, path + '?v=' + hash(readFileSync('.' + path)))
+  return media.get(path)
+}
+
 function image(frame) {
   const images = [...frame.matchAll(/<img [^>]+>/g)].map(([tag]) =>
     Object.fromEntries([...tag.matchAll(/(\w+)="([^"]+)"/g)].map(([, k, v]) => [k, v])))
@@ -29,11 +34,7 @@ function image(frame) {
     !/^\d+$/.test(light.width) || !/^\d+$/.test(light.height)) {
     throw new Error('Check light and dark screenshots for ' + light?.src)
   }
-  function url(path) {
-    if (!media.has(path)) media.set(path, path + '?v=' + hash(readFileSync('.' + path)))
-    return media.get(path)
-  }
-  return { kind: 'image', caption: frame.match(/caption="([^"]+)"/u)?.[1], src: url(light.src), dark: url(dark.src), text: light.alt,
+  return { kind: 'image', caption: frame.match(/caption="([^"]+)"/u)?.[1], src: assetUrl(light.src), dark: assetUrl(dark.src), text: light.alt,
     width: light.width, height: light.height }
 }
 

@@ -1,4 +1,4 @@
-import { locales, topics } from './content.mjs'
+import { assetUrl, locales, topics } from './content.mjs'
 import { topicIcons } from './icons.mjs'
 import { groups, socials } from './footer.mjs'
 import { prefix, escape, address } from './render.mjs'
@@ -10,7 +10,7 @@ const flags = {
 function flag(code, lazy = false) {
   const country = flags[code] || code
   return `<img class="flag" width="20" height="15" alt="" data-country="${country}"
-    src="/icons/flags/${country}.svg"${lazy ? ' loading="lazy"' : ''}>`
+    src="${assetUrl('/icons/flags/' + country + '.svg')}"${lazy ? ' loading="lazy"' : ''}>`
 }
 
 const brand = `<span class="brand"><img class="light" src="/logo/light.svg" width="100" height="22" alt="Paysum">
