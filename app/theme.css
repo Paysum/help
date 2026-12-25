@@ -171,7 +171,7 @@ details[open] > summary > .expander { transform: rotate(90deg) }
 .search-button { color: var(--muted); font-weight: 400; flex: 0 1 270px; justify-content: flex-start; padding-inline: 11px 8px; text-align: start }
 .search-button kbd { margin-inline-start: auto }
 .tools { margin-inline-start: auto; display: flex; align-items: center; gap: 5px }
-.flag { flex: none; object-fit: cover; width: 20px; height: 15px; border-radius: 3px; outline: 1px solid rgb(128 128 128 / 18%); outline-offset: -1px }
+.flag { flex: none; object-fit: contain; width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(128 128 128 / 18%) }
 .language { width: auto; gap: 8px; padding: 0 10px; font-weight: 500; border: 1px solid var(--control); background: var(--raised); color: var(--text) }
 .language svg { color: var(--muted) }
 .language-grid span { min-width: 0; overflow-wrap: anywhere; text-align: start; line-height: 1.3 }

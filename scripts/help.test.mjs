@@ -71,9 +71,9 @@ test('language choices keep the page, use packaged flags and point to real alter
     assert.equal(path, prefix(code) + '/help/add-product')
     assert.ok(html.includes('hreflang="' + code + '" href="https://help.paysum.io' + path + '"'))
     assert.match(flag, /^[a-z]{2}$/)
+    assert.ok(html.includes(`src="/icons/flags/${flag}.svg"`))
+    assert.match(readFileSync(`icons/flags/${flag}.svg`, 'utf8'), /^<svg /)
   }
-  assert.ok(html.includes('src="/icons/flags/languages-v1.webp"'))
-  assert.equal(readFileSync('icons/flags/languages-v1.webp').toString('ascii', 8, 12), 'WEBP')
   assert.equal(new Set(choices.map(m => m[3])).size, languages.length)
 })
 

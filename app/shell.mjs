@@ -7,12 +7,10 @@ const flags = {
   en: 'us', sv: 'se', 'pt-BR': 'br', da: 'dk', nb: 'no', vi: 'vn', ja: 'jp', ko: 'kr',
   'zh-Hans': 'cn', 'zh-Hant': 'tw', ar: 'sa', hi: 'in', uk: 'ua',
 }
-const countries = Object.keys(locales).map(code => flags[code] || code).sort()
-function flag(code) {
+function flag(code, lazy = false) {
   const country = flags[code] || code
-  const row = countries.indexOf(country)
   return `<img class="flag" width="20" height="15" alt="" data-country="${country}"
-    src="/icons/flags/languages-v1.webp" style="object-position:center ${100 * row / (countries.length - 1)}%">`
+    src="/icons/flags/${country}.svg"${lazy ? ' loading="lazy"' : ''}>`
 }
 
 const brand = `<span class="brand"><img class="light" src="/logo/light.svg" width="100" height="22" alt="Paysum">
@@ -114,7 +112,7 @@ function controls({ t, icon, code, assets, path, articlePath }, route) {
       <div class="language-grid">
         ${Object.entries(locales).map(([key, name]) =>
           `<a lang="${key}" hreflang="${key}" href="${prefix(key) + route}" ${key === code ? 'aria-current="true"' : ''}>
-            ${flag(key)}<span dir="auto">${escape(name)}</span>${key === code ? icon('Check') : ''}</a>`).join('')}
+            ${flag(key, true)}<span dir="auto">${escape(name)}</span>${key === code ? icon('Check') : ''}</a>`).join('')}
       </div>
     </dialog>
     <dialog id="themes" aria-labelledby="themes-title">
