@@ -34,6 +34,7 @@ for (const [file, languages] of [['sitemap.xml', ['en']], ['sitemap-languages.xm
 
 const parsedURLs = new Map()
 function checkPage(code, route) {
+  const base = prefix(code) + '/'
   const pathname = prefix(code) + route
   const html = read(pathname.slice(1) + (route === '/' ? 'index' : '') + '.html')
   const ids = pages.get(pathname)
@@ -51,18 +52,20 @@ function checkPage(code, route) {
     if (url.origin !== address) return
     total++
     if (localizedAssets.has(url.pathname)) {
-      if (!url.pathname.startsWith(prefix(code) + '/_paysum/previews/')) fail('Wrong language for screenshot ' + href)
+      if (!url.pathname.startsWith(base + '_paysum/previews/')) fail('Wrong language for screenshot ' + href)
       return
     }
     if (!pages.has(url.pathname)) { checkAsset(url.pathname); return }
-    if (!switcher && !url.pathname.startsWith(prefix(code) + '/')) fail('Locale switch in ' + href)
+    if (!switcher && !url.pathname.startsWith(base)) fail('Locale switch in ' + href)
     if (switcher && url.pathname !== prefix(switcher) + route) fail('Language link changed pages ' + href)
     if (url.hash) anchors.set(url.pathname + url.hash, [url, pathname])
   }
   function inspect(node) {
     const tag = node.tagName
     if (tag) {
-      const a = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]))
+      // Avoid allocating an array of pairs for every element on every translated page.
+      const a = Object.create(null)
+      for (const { name, value } of node.attrs) a[name] = value
       if (a.id) {
         if (ids.has(a.id)) fail('Duplicate id ' + a.id)
         ids.add(a.id)
