@@ -135,6 +135,7 @@
   "Find your order or download": "ค้นหาคำสั่งซื้อของคุณหรือดาวน์โหลด",
   "Find your Paysum order link, check payment status, or contact the store.": "ค้นหาลิงก์คำสั่งซื้อ Paysum ของคุณ ตรวจสอบสถานะการชำระเงิน หรือติดต่อร้านค้า",
   "Use the order ID in your confirmation email to [check your order status].": "ใช้รหัสคำสั่งซื้อในอีเมลยืนยันเพื่อ[ตรวจสอบสถานะคำสั่งซื้อ]",
+  "Lost your receipt? [Search your purchases] by store or product. Sign in with the email you used at checkout.": "หาใบเสร็จไม่เจอใช่ไหม [ค้นหาประวัติการซื้อ] ด้วยชื่อร้านค้าหรือสินค้า แล้วเข้าสู่ระบบด้วยอีเมลที่ใช้ตอนชำระเงิน",
   "If you have a store account, sign in and open Downloads. With five or more items, you can search by product name, filename or order ID.": "หากคุณมีบัญชีกับร้านค้า ให้เข้าสู่ระบบแล้วเปิดเมนู “ดาวน์โหลด” หากมีตั้งแต่ 5 รายการขึ้นไป คุณจะค้นหาได้ด้วยชื่อสินค้า ชื่อไฟล์ หรือรหัสคำสั่งซื้อ",
   "If a file has expired or you’ve reached the download limit, select View order to contact the seller.": "หากไฟล์หมดอายุหรือคุณดาวน์โหลดครบจำนวนครั้งที่กำหนดแล้ว ให้เลือก “ดูคำสั่งซื้อ” เพื่อติดต่อผู้ขาย",
   "Open the receipt for the purchase. Check the inbox and spam folder for the email address you used at checkout.": "เปิดใบเสร็จรับเงินสำหรับการซื้อ ตรวจสอบโฟลเดอร์กล่องจดหมายและสแปมสำหรับที่อยู่อีเมลที่คุณใช้เมื่อชำระเงิน",

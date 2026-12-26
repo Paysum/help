@@ -123,3 +123,13 @@ test('every shell icon exists and untrusted markup stays text', () => {
   assert.throws(() => ctx.url('javascript:alert(1)'), /Invalid protocol/)
   assert.throws(() => ctx.url('//example.org/'))
 })
+
+test('buyers without a receipt can open Orders in the language of their help guide', () => {
+  const item = articles.get('find-my-order')
+  for (const code of languages) {
+    const { body } = guide(context(code, assets), item)
+    const target = 'https://customers.paysum.io/orders' + (code === 'en' ? '' : '?lang=' + code.toLowerCase())
+    assert.ok(body.includes('href="' + target + '"'), code)
+    assert.ok(body.includes('href="https://checkout.paysum.io/"'), code)
+  }
+})
