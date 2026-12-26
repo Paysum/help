@@ -148,7 +148,14 @@ function controls({ t, icon, code, assets, path, articlePath }, route) {
     </dialog>`
 }
 
-export function renderPage(ctx, page) {
+// Only the navigation state, article and language links depend on the route.
+export function createPageRenderer(ctx) {
+  const topbar = bar(ctx)
+  const bottom = footer(ctx)
+  return page => renderPage(ctx, page, topbar, bottom)
+}
+
+function renderPage(ctx, page, topbar, bottom) {
   const { code, t, path, assets } = ctx
   const route = page.route
   const title = t(page.title) + (route === '/' ? '' : ' · ' + t('Help Center') + ' | Paysum')
@@ -182,9 +189,9 @@ export function renderPage(ctx, page) {
   <a class="skip" href="#main">${t('Skip to content')}</a>
   <aside id="sidebar" aria-label="${t('Help Center')}">${sidebar(ctx, page)}</aside>
   <div class="workspace">
-    ${bar(ctx)}
+    ${topbar}
     <main id="main" tabindex="-1">${page.body}</main>
-    ${footer(ctx)}
+    ${bottom}
   </div>
   ${controls(ctx, route)}
 </body></html>`

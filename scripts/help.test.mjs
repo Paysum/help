@@ -6,7 +6,7 @@ import { articles, hash, locales } from '../app/content.mjs'
 import { messages } from '../app/messages.mjs'
 import { context, escape, prefix } from '../app/render.mjs'
 import { allGuides, guide, landing, notFound } from '../app/pages.mjs'
-import { renderPage } from '../app/shell.mjs'
+import { createPageRenderer } from '../app/shell.mjs'
 import { sprite } from '../app/icons.mjs'
 
 const assets = { icons: '/sprite.svg', style: '/help.css', index: '/search.json', script: '/help.js', boot: '' }
@@ -47,7 +47,8 @@ test('each language has a complete catalog and its own searchable copy of every 
 
 test('localized HTML and navigation work before any client JavaScript runs', () => {
   const ctx = context('sv', assets)
-  const html = renderPage(ctx, guide(ctx, sample))
+  const renderPage = createPageRenderer(ctx)
+  const html = renderPage(guide(ctx, sample))
   assert.match(html, /<html lang="sv" dir="ltr">/)
   assert.match(html, /<h1>Lägg till en produkt/)
   assert.match(html, /Gör så här/)
@@ -55,15 +56,16 @@ test('localized HTML and navigation work before any client JavaScript runs', () 
   assert.match(html, /href="https:\/\/dashboard\.paysum\.io\/sv\/products/)
   assert.match(html, /data-country="se"/)
   assert.ok(!html.includes('Open Products') && !html.includes('Sell license keys, accounts'))
-  assert.match(renderPage(ctx, notFound(ctx)), /name="robots" content="noindex"/)
-  assert.ok(!renderPage(ctx, notFound(ctx)).includes('rel="alternate"'))
+  assert.match(renderPage(notFound(ctx)), /name="robots" content="noindex"/)
+  assert.ok(!renderPage(notFound(ctx)).includes('rel="alternate"'))
   assert.throws(() => context('constructor', assets), /Unsupported language/)
   assert.throws(() => ctx.t('Unregistered text'), /Unlisted text/)
 })
 
 test('language choices keep the page, use packaged flags and point to real alternate URLs', () => {
   const ctx = context('ar', assets)
-  const html = renderPage(ctx, guide(ctx, sample))
+  const renderPage = createPageRenderer(ctx)
+  const html = renderPage(guide(ctx, sample))
   assert.match(html, /<html lang="ar" dir="rtl">/)
   const choices = [...html.matchAll(/<a lang="([^"]+)" hreflang="[^"]+" href="([^"]+)"[^>]*>\s*<img [^>]+data-country="([^"]+)"/g)]
   assert.deepEqual(choices.map(([, code]) => code), languages)
@@ -114,9 +116,10 @@ test('guides preserve each link, code snippet and screenshot, with no untranslat
 
 test('every shell icon exists and untrusted markup stays text', () => {
   const ctx = context('en', assets)
+  const renderPage = createPageRenderer(ctx)
   const ids = new Set([...sprite().matchAll(/<symbol id="([^"]+)"/g)].map(m => m[1]))
   for (const page of [landing(ctx), allGuides(ctx), guide(ctx, sample), notFound(ctx)]) {
-    const html = renderPage(ctx, page)
+    const html = renderPage(page)
     for (const [, id] of html.matchAll(/<use href="[^"]+#([^"]+)"/g)) assert.ok(ids.has(id), id)
   }
   assert.equal(escape('<link a="b">&'), '&lt;link a=&quot;b&quot;&gt;&amp;')

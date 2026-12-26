@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { articles, locales, sections, hash } from '../app/content.mjs'
 import { address, context, prefix } from '../app/render.mjs'
 import { sprite } from '../app/icons.mjs'
-import { renderPage } from '../app/shell.mjs'
+import { createPageRenderer } from '../app/shell.mjs'
 import { allGuides, featured, guide, landing, notFound } from '../app/pages.mjs'
 
 const source = path => readFileSync(path, 'utf8')
@@ -36,8 +36,9 @@ for (const code of languages) {
   const ranked = new Map(featured.map((slug, index) => [ctx.path('/help/' + slug), index]))
   const items = ctx.index().sort(([a], [b]) => (ranked.get(a) ?? 100) - (ranked.get(b) ?? 100))
   ctx.assets.index = asset('search-' + code.toLowerCase(), 'json', JSON.stringify(items))
+  const renderPage = createPageRenderer(ctx)
   function exportPage(page) {
-    const html = renderPage(ctx, page)
+    const html = renderPage(page)
     writeFileSync(base + (page.route === '/' ? '/index' : page.route) + '.html', html)
   }
   exportPage(landing(ctx))
