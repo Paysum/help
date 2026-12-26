@@ -135,6 +135,8 @@
   "Find your order or download": "注文を探すか、ダウンロードしてください",
   "Find your Paysum order link, check payment status, or contact the store.": "Paysum オーダー リンクを検索するか、支払い状況を確認するか、ストアに連絡してください。",
   "Use the order ID in your confirmation email to [check your order status].": "確認メールに記載されている注文 ID を使って、[注文状況を確認]できます。",
+  "If you have a store account, sign in and open Downloads. With five or more items, you can search by product name, filename or order ID.": "ストアのアカウントをお持ちの場合は、ログインして「ダウンロード」を開いてください。一覧に5件以上ある場合は、商品名、ファイル名、注文IDで検索できます。",
+  "If a file has expired or you’ve reached the download limit, select View order to contact the seller.": "ファイルの有効期限が切れた場合や、ダウンロード回数が上限に達した場合は、「注文を表示」を選択して販売者にご連絡ください。",
   "Open the receipt for the purchase. Check the inbox and spam folder for the email address you used at checkout.": "購入の領収書を開きます。 チェックアウト時に使用したメール アドレスについては、受信トレイとスパム フォルダを確認してください。",
   "Open the order link in the receipt. If the order includes a download or key, look for it on the order page after payment is confirmed.": "領収書で注文リンクを開きます。 注文にダウンロードまたはキーが含まれている場合は、支払いが確認された後、注文ページで探します。",
   "If you cannot find the receipt or the item is missing, contact the store you bought from. Give the store your order ID if you have it, the email you used, and the date of purchase.": "レシートが見つからない場合、またはアイテムが欠落している場合は、購入した店に連絡してください。 注文 ID をお持ちの場合は、ストアに注文 ID、使用したメールアドレス、購入日をお知らせください。",
