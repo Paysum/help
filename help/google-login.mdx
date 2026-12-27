@@ -1,0 +1,31 @@
+---
+title: "Let customers sign in with Google"
+description: "Connect a Google OAuth client to your storefront and checkout."
+icon: "/icons/Key.svg"
+---
+
+Google Login is rolling out to stores. If the Google Login settings are unavailable, customers can continue to sign in with email codes.
+
+Only the store owner can set this up. Each store has its own Google Login settings. Your dashboard sign-in stays the same.
+
+## Connect your store
+
+1. Open **Storefront → Configure → Integrations → Google Login** and choose **Connect**. You can also [open Google Login in the app store](https://dashboard.paysum.io/external-services?modal=integration-google-login).
+2. In [Google Cloud](https://console.cloud.google.com/auth/clients), select your project and configure the app’s branding and audience. Choose **Web application** when you create the OAuth client.
+3. Under **Authorized redirect URIs**, add the exact URL shown in Paysum. Use the same URL for your custom domain and hosted checkout.
+4. Save the client in Google Cloud, then paste its client ID and secret into Paysum. Choose **Enable Google Login**. Keep the secret out of your theme and custom scripts.
+5. In a private browser window, open the storefront, select **Continue with Google**, then try it at checkout. If your Google app is in testing, use a test account added in Google Cloud.
+
+If Google shows `redirect_uri_mismatch`, compare the redirect URI character by character, including the scheme and any trailing slash.
+
+## What customers see
+
+**Continue with Google** opens a separate window. A buyer can sign in before placing their first order with a verified Gmail or Google Workspace address. Returning customers should choose the address they used for purchases. At checkout, Google fills an empty email field and keeps the cart open. Guest checkout and email codes remain available.
+
+Customers who use Google with a third-party email address should sign in to their existing store account by email code first. In **Account → Settings**, choose **Connect Google** and select the Google account with the same email address.
+
+To disconnect, choose **Disconnect Google** in the same settings. The customer stays signed in and can use email codes on their next visit. To reconnect, sign in by email and repeat the connection step.
+
+## Change credentials or turn Google off
+
+In **Google Login → Manage**, enter the client ID and a new secret to update the connection. **Turn off** removes the credentials from this store. It keeps existing sessions, orders and customer accounts intact.
