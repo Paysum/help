@@ -13,6 +13,17 @@ const assets = { icons: '/sprite.svg', style: '/help.css', index: '/search.json'
 const languages = Object.keys(locales)
 const sample = articles.get('add-product')
 
+test('quoted guide titles are decoded once in navigation and headings', () => {
+  const ctx = context('en', assets)
+  const item = articles.get('elements-trace')
+  const title = 'brand: "…" refused (Checkout Elements trace)'
+  assert.equal(item.label, title)
+  assert.equal(item.title, title)
+  const html = createPageRenderer(ctx)(guide(ctx, item))
+  assert.ok(html.includes('<h1>' + escape(title) + '</h1>'))
+  assert.ok(html.includes('href="/help/elements-trace" aria-current="page">' + escape(title) + '</a>'))
+})
+
 test('each language has a complete catalog and its own searchable copy of every guide', () => {
   assert.equal(languages.length, 24)
   for (const code of languages) {
