@@ -214,6 +214,7 @@
               "help/no-keys",
               "help/keyauth-missing",
               "help/order-not-completed",
+              "help/cash-app-pending",
               "help/supplier-out"
             ],
             "icon": "/icons/Box.svg"

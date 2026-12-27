@@ -148,6 +148,25 @@ function controls({ t, icon, code, assets, path, articlePath }, route) {
     </dialog>`
 }
 
+// The three links follow the same translated directory and section as the article.
+function breadcrumb({ path, get }, item, canonical) {
+  if (!item) return ''
+  const directory = address + path('/help')
+  const entries = [
+    [get('All articles'), directory],
+    [get(item.topic.title), directory + '#' + item.topic.id],
+    [get(item.title), canonical],
+  ]
+  const data = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: entries.map(([name, item], index) => ({
+      '@type': 'ListItem', position: index + 1, name, item,
+    })),
+  }).replaceAll('<', '\\u003c')
+  return `<script type="application/ld+json">${data}</script>`
+}
+
 // Only the navigation state, article and language links depend on the route.
 export function createPageRenderer(ctx) {
   const topbar = bar(ctx)
@@ -161,6 +180,9 @@ function renderPage(ctx, page, topbar, bottom) {
   const title = t(page.title) + (route === '/' ? '' : ' · ' + t('Help Center') + ' | Paysum')
   const description = t(page.description)
   const canonical = address + path(route)
+  const locale = code.split('-')[0] + '_' + (flags[code] || code).toUpperCase()
+  const image = address + '/images/sharing/v1/' + code.toLowerCase() + '.png'
+  const imageAlt = t('Paysum Help Center')
   return `<!doctype html>
 <html lang="${code}" dir="${code === 'ar' ? 'rtl' : 'ltr'}">
 <head>
@@ -175,11 +197,17 @@ function renderPage(ctx, page, topbar, bottom) {
     `<link rel="alternate" hreflang="${lang}" href="${address + (lang === 'x-default' ? '' : prefix(lang)) + route}">`).join('')}
   <meta property="og:url" content="${canonical}"><meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}"><meta property="og:site_name" content="Paysum">
-  <meta property="og:image" content="https://paysum.io/banner-image.png">
+  <meta property="og:locale" content="${locale}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${imageAlt}">
   <meta property="og:type" content="${page.item ? 'article' : 'website'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${imageAlt}">
+  ${breadcrumb(ctx, page.item, canonical)}
   <script>${assets.boot}</script>
   <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${assets.style}">

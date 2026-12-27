@@ -136,12 +136,43 @@ test('every shell icon exists and untrusted markup stays text', () => {
   assert.throws(() => ctx.url('//example.org/'))
 })
 
-test('buyers without a receipt can open Orders in the language of their help guide', () => {
-  const item = articles.get('find-my-order')
+test('buyer recovery guides keep order lookup, downloads and seller links in the reader’s language', () => {
   for (const code of languages) {
-    const { body } = guide(context(code, assets), item)
-    const target = 'https://customers.paysum.io/orders' + (code === 'en' ? '' : '?lang=' + code.toLowerCase())
-    assert.ok(body.includes('href="' + target + '"'), code)
-    assert.ok(body.includes('href="https://checkout.paysum.io/"'), code)
+    const ctx = context(code, assets)
+    const suffix = code === 'en' ? '' : '?lang=' + code.toLowerCase()
+    const article = slug => guide(ctx, articles.get(slug)).body.split('<div class="prose">')[1].split('<nav class="pagination"')[0]
+    const find = article('find-my-order')
+    const refund = article('request-refund')
+    const pending = article('order-not-completed')
+    const discord = article('discord-roles')
+    for (const body of [find, refund, pending, discord]) {
+      assert.ok(body.includes('href="https://customers.paysum.io/orders' + suffix + '"'), code)
+    }
+    assert.ok(find.includes('href="https://customers.paysum.io/downloads' + suffix + '"'), code)
+    assert.ok(find.includes('href="https://checkout.paysum.io/' + suffix + '"'), code)
+    assert.ok(find.includes('href="' + prefix(code) + '/help/discord-roles#fix-a-missing-role"'), code)
+    assert.ok(discord.includes('id="fix-a-missing-role"'), code)
+    assert.ok(refund.includes('href="' + prefix(code) + '/help/find-my-order"'), code)
+    assert.ok(pending.includes('href="' + prefix(code) + '/help/find-my-order"'), code)
+    assert.ok(pending.includes('href="https://dashboard.paysum.io' + prefix(code) + '/orders"'), code)
+    assert.ok(pending.includes('href="https://docs.paysum.io' + prefix(code) + '/orders#find-a-delivered-item-inside-an-invoice"'), code)
+  }
+})
+
+test('a pending Cash App order is searchable and links to the correct buyer and seller instructions', () => {
+  for (const code of languages) {
+    const ctx = context(code, assets)
+    const page = articles.get('cash-app-pending')
+    const body = guide(ctx, page).body.split('<div class="prose">')[1].split('<nav class="pagination"')[0]
+    const path = prefix(code) + '/help/' + page.slug
+    const row = ctx.index().find(item => item[0] === path)
+    assert.ok(row && row[1].includes('Cash App') && row[4].includes('$cashtag'), code)
+    assert.ok(body.includes('href="https://customers.paysum.io/orders' + (code === 'en' ? '' : '?lang=' + code.toLowerCase()) + '"'), code)
+    assert.ok(body.includes('href="https://docs.paysum.io' + prefix(code) + '/cash-app-and-venmo"'), code)
+    assert.ok(body.includes('Gmail') && body.includes('Square'), code)
+    for (const source of ['order-not-completed', 'manual-payments']) {
+      const content = guide(ctx, articles.get(source)).body.split('<div class="prose">')[1].split('<nav class="pagination"')[0]
+      assert.ok(content.includes('href="' + path + '"'), source + ' ' + code)
+    }
   }
 })

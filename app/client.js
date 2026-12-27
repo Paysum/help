@@ -14,7 +14,10 @@
   const input = $('#query')
   const buttons = $$('[data-show]')
   const fold = value => value.toLocaleLowerCase(root.lang).normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim()
+    // Match optional Latin accents, Arabic vowel marks and elongation in both search boxes.
+    .replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g, '')
+    .replace(/\bcash[\s-]*app\b/g, 'cash app')
+    .replace(/\s+/g, ' ').trim()
 
   function updateTheme() {
     const mode = root.dataset.mode

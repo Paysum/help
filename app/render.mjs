@@ -36,7 +36,8 @@ export function context(code, assets) {
     }
     if (['paysum.io', 'dashboard.paysum.io', 'docs.paysum.io', 'help.paysum.io'].includes(link.hostname))
       link.pathname = path(link.pathname)
-    if (link.hostname === 'customers.paysum.io' && code !== 'en' && !link.searchParams.has('lang'))
+    const lookup = link.hostname === 'checkout.paysum.io' && link.pathname === '/'
+    if ((link.hostname === 'customers.paysum.io' || lookup) && code !== 'en' && !link.searchParams.has('lang'))
       link.searchParams.set('lang', code.toLowerCase())
     return escape(link.href)
   }
