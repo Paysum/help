@@ -972,5 +972,6 @@
   "Check your own Cash App account. Only confirm a completed transfer if the amount and payment note match the order. A screenshot is not enough.": "请在自己的 Cash App 账户中查看收款记录。只有转账已完成，且金额和转账备注都与订单相符时，才能确认收款。仅凭截图不足以确认收款。",
   "Cash App setup and payment checks": "Cash App 设置与收款核对",
   "If you connected Gmail, Paysum checks new USD orders automatically. Review any unmatched payments in Cash App. No forwarding filter is needed.": "连接 Gmail 后，Paysum 会自动核对新 USD 订单的收款情况。请在 Cash App 中查看未匹配的付款。无需设置邮件转发过滤器。",
-  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "如果 Square 在结账时提供 Cash App Pay 选项，Paysum 会在交付商品前通过 Square 核实付款。"
+  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "如果 Square 在结账时提供 Cash App Pay 选项，Paysum 会在交付商品前通过 Square 核实付款。",
+  "[Connect Ziina] · [Ziina]": "[接入 Ziina] · [Ziina]"
 }

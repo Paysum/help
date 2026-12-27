@@ -972,5 +972,6 @@
   "Check your own Cash App account. Only confirm a completed transfer if the amount and payment note match the order. A screenshot is not enough.": "Tjek din egen Cash App-konto. Bekræft kun overførslen, hvis den er gennemført, og både beløbet og betalingsbeskeden stemmer overens med ordren. Et skærmbillede er ikke nok.",
   "Cash App setup and payment checks": "Opsætning af Cash App og kontrol af betalinger",
   "If you connected Gmail, Paysum checks new USD orders automatically. Review any unmatched payments in Cash App. No forwarding filter is needed.": "Hvis du har tilknyttet Gmail, tjekker Paysum automatisk nye ordrer i USD. Gennemgå betalinger uden match i Cash App. Du behøver ikke et filter til videresendelse.",
-  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Hvis Square tilbyder Cash App Pay ved kassen, verificerer Paysum betalingen hos Square inden levering."
+  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Hvis Square tilbyder Cash App Pay ved kassen, verificerer Paysum betalingen hos Square inden levering.",
+  "[Connect Ziina] · [Ziina]": "[Tilknyt Ziina] · [Ziina]"
 }

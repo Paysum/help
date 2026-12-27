@@ -972,5 +972,6 @@
   "Check your own Cash App account. Only confirm a completed transfer if the amount and payment note match the order. A screenshot is not enough.": "Periksa akun Cash App Anda sendiri. Konfirmasikan pembayaran hanya jika transfer sudah selesai dan jumlah serta catatan pembayaran sesuai dengan pesanan. Tangkapan layar saja tidak cukup.",
   "Cash App setup and payment checks": "Cara menyiapkan Cash App dan memeriksa pembayaran",
   "If you connected Gmail, Paysum checks new USD orders automatically. Review any unmatched payments in Cash App. No forwarding filter is needed.": "Jika Gmail terhubung, Paysum otomatis memeriksa pesanan baru dalam USD. Tinjau pembayaran yang belum cocok di Cash App. Filter penerusan email tidak diperlukan.",
-  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Jika Square menawarkan Cash App Pay saat pembayaran, Paysum memverifikasi pembayaran melalui Square sebelum mengirim pesanan."
+  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Jika Square menawarkan Cash App Pay saat pembayaran, Paysum memverifikasi pembayaran melalui Square sebelum mengirim pesanan.",
+  "[Connect Ziina] · [Ziina]": "[Hubungkan Ziina] · [Ziina]"
 }

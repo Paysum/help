@@ -972,5 +972,6 @@
   "Check your own Cash App account. Only confirm a completed transfer if the amount and payment note match the order. A screenshot is not enough.": "अपने Cash App खाते में ट्रांसफ़र की स्थिति जाँचें। पुष्टि तभी करें जब ट्रांसफ़र पूरा हो चुका हो और रकम व भुगतान का नोट ऑर्डर से मेल खाते हों। सिर्फ़ स्क्रीनशॉट काफ़ी नहीं है।",
   "Cash App setup and payment checks": "Cash App का सेटअप और भुगतान की जाँच",
   "If you connected Gmail, Paysum checks new USD orders automatically. Review any unmatched payments in Cash App. No forwarding filter is needed.": "अगर आपने Gmail जोड़ा है, तो Paysum USD में मिले नए ऑर्डर अपने आप जाँचता है। जिन भुगतानों का मिलान नहीं हुआ, उन्हें Cash App में जाँचें। ईमेल फ़ॉरवर्ड करने के लिए फ़िल्टर की ज़रूरत नहीं है।",
-  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "अगर Square चेकआउट के समय Cash App Pay का विकल्प देता है, तो Paysum डिलीवरी से पहले Square से भुगतान की पुष्टि करता है।"
+  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "अगर Square चेकआउट के समय Cash App Pay का विकल्प देता है, तो Paysum डिलीवरी से पहले Square से भुगतान की पुष्टि करता है।",
+  "[Connect Ziina] · [Ziina]": "[Ziina कनेक्ट करें] · [Ziina]"
 }

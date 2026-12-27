@@ -972,5 +972,6 @@
   "Check your own Cash App account. Only confirm a completed transfer if the amount and payment note match the order. A screenshot is not enough.": "Hãy kiểm tra tài khoản Cash App của chính bạn. Chỉ xác nhận đã nhận tiền khi giao dịch đã hoàn tất và cả số tiền lẫn nội dung chuyển khoản đều khớp với đơn hàng. Chỉ dựa vào ảnh chụp màn hình là chưa đủ.",
   "Cash App setup and payment checks": "Cách thiết lập Cash App và kiểm tra thanh toán",
   "If you connected Gmail, Paysum checks new USD orders automatically. Review any unmatched payments in Cash App. No forwarding filter is needed.": "Nếu bạn đã kết nối Gmail, Paysum sẽ tự động kiểm tra các đơn hàng mới bằng USD. Hãy xem lại các khoản thanh toán chưa khớp trong Cash App. Bạn không cần tạo bộ lọc chuyển tiếp thư.",
-  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Nếu Square cung cấp tùy chọn Cash App Pay khi thanh toán, Paysum sẽ xác minh khoản thanh toán với Square trước khi giao hàng."
+  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Nếu Square cung cấp tùy chọn Cash App Pay khi thanh toán, Paysum sẽ xác minh khoản thanh toán với Square trước khi giao hàng.",
+  "[Connect Ziina] · [Ziina]": "[Kết nối Ziina] · [Ziina]"
 }

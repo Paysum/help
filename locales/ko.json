@@ -972,5 +972,6 @@
   "Check your own Cash App account. Only confirm a completed transfer if the amount and payment note match the order. A screenshot is not enough.": "본인의 Cash App 계정에서 입금 내역을 확인하세요. 송금이 완료되었고 금액과 송금 메모가 주문과 일치할 때만 입금을 확정하세요. 스크린샷만으로는 충분하지 않습니다.",
   "Cash App setup and payment checks": "Cash App 설정 및 입금 확인 방법",
   "If you connected Gmail, Paysum checks new USD orders automatically. Review any unmatched payments in Cash App. No forwarding filter is needed.": "Gmail을 연결하면 Paysum이 새 USD 주문의 입금을 자동으로 확인합니다. 일치하지 않는 결제는 Cash App에서 확인하세요. 메일 전달 필터는 필요하지 않습니다.",
-  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Square에서 결제 시 Cash App Pay를 제공하는 경우 Paysum은 상품을 전달하기 전에 Square를 통해 결제를 확인합니다."
+  "If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.": "Square에서 결제 시 Cash App Pay를 제공하는 경우 Paysum은 상품을 전달하기 전에 Square를 통해 결제를 확인합니다.",
+  "[Connect Ziina] · [Ziina]": "[Ziina 연결] · [Ziina]"
 }
