@@ -4,7 +4,7 @@ description: "Find a failed delivery attempt, review the response and decide whe
 ---
 
 1. Locate the delivery by event time and destination. Compare the event with the invoice.
-2. Check the response code. A 404 usually means a wrong path. For a signature failure, check the [signing secret](/help/webhook-secret).
+2. Check the response code. A 404 usually means a wrong path. For a signature failure, check the [registered endpoint settings](/help/webhook-signature#what-to-do).
 3. Check whether the receiver already processed the event before retrying. Use the event identifier to prevent duplicate work.
 
 [Open in dashboard](https://dashboard.paysum.io/webhook-logs)
