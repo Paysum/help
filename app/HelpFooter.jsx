@@ -14,7 +14,7 @@ export default function HelpFooter() {
           <img className="help-logo-dark" src="/logo/dark.svg" width="128" height="28" alt="Paysum" />
         </a>
         <p>Hosted storefronts for license keys, digital downloads and Discord roles.</p>
-        <address>Nelson Cybersecurity LLC<br/>1317 Edgewater Dr #6111<br/>Orlando, FL 32804<br/>US</address>
+        <address>NELSEC LLC<br/>42 Wooten Cove Rd<br/>Weaverville, NC 28787<br/>US</address>
       </div>
       {Object.entries(groups).map(([title, links]) => <nav key={title} aria-label={title}>
         <strong>{title}</strong>
@@ -22,7 +22,7 @@ export default function HelpFooter() {
       </nav>)}
     </div>
     <div className="end-row">
-      <span>© {new Date().getFullYear()} Nelson Cybersecurity LLC</span>
+      <span>© {new Date().getFullYear()} NELSEC LLC</span>
       <a href="https://discord.paysum.io">Discord</a>
       <a href="https://github.com/Paysum">GitHub</a>
       <a href="https://x.com/paysumhq">X</a>
