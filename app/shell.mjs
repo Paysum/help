@@ -82,7 +82,7 @@ function footer({ t, url, icon, code }) {
     <div class="footer-grid">
       <section><a href="${url('https://paysum.io/')}">${brand}</a>
         <p>${t('Hosted storefronts for license keys, digital downloads and Discord roles.')}</p>
-        <address dir="ltr">NELSEC LLC<br>42 Wooten Cove Rd<br>Weaverville, NC 28787 · US</address>
+        <address dir="ltr"><strong>NELSEC LLC</strong><br>VAT no. 43-2974952<br>42 Wooten Cove Rd<br>Weaverville, NC 28787<br>US</address>
       </section>
       ${Object.entries(groups).map(([name, links]) => `<nav aria-label="${t(name)}">
         <h2>${t(name)}</h2>${Object.entries(links).map(([label, target]) =>

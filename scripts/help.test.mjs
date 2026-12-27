@@ -60,7 +60,7 @@ test('all localized footers use the current company and mailing address', () => 
   for (const code of languages) {
     const ctx = context(code, assets)
     const html = createPageRenderer(ctx)(guide(ctx, sample))
-    assert.ok(html.includes('NELSEC LLC<br>42 Wooten Cove Rd<br>Weaverville, NC 28787 · US'), code)
+    assert.ok(html.includes('<strong>NELSEC LLC</strong><br>VAT no. 43-2974952<br>42 Wooten Cove Rd<br>Weaverville, NC 28787<br>US'), code)
     assert.match(html, /© \d{4} NELSEC LLC/, code)
   }
 })
