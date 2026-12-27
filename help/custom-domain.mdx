@@ -6,19 +6,30 @@ icon: "/icons/Global.svg"
 
 ## Steps
 
-1. Open Storefront → Domain, type the domain you own (for example shop.example.com) and choose Add domain.
-2. Copy the records the page shows into your domain provider (Namecheap, Cloudflare, GoDaddy…). Copy them exactly.
-3. Leave the Domain page open or come back later. It checks the records by itself; new records can take from a few minutes to a few hours to show up.
-4. When the page says the domain is connected, your store works at the new address.
+1. Choose your store and open [Settings → Custom domains](https://dashboard.paysum.io/domain). Select **Add domain** if the form is closed.
+2. Enter the hostname buyers should use, such as `shop.example.com`. Leave out the protocol and any page path. Select **Connect domain**.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/dashboard/custom-domain/add.webp" alt="Adding a custom domain" loading="lazy" width="1600" height="1025" />
-  <img className="hidden dark:block" src="/images/dashboard/custom-domain/add.dark.webp" alt="Adding a custom domain" loading="lazy" width="1600" height="1025" />
+  <img className="block dark:hidden" src="/images/dashboard/custom-domain/add.webp" alt="Adding a custom domain" loading="lazy" width="2400" height="1538" />
+  <img className="hidden dark:block" src="/images/dashboard/custom-domain/add.dark.webp" alt="Adding a custom domain" loading="lazy" width="2400" height="1538" />
 </Frame>
+
+## Add the DNS records
+
+Copy the **Type**, **Name** and **Value** shown for your store. If your DNS provider adds `example.com` automatically, enter only `shop` in the name field for `shop.example.com`. For the root domain, use the root marker shown by the provider. Keep the complete target in the value field.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/dashboard/custom-domain/live.webp" alt="A connected custom domain that is live" loading="lazy" width="1600" height="1025" />
-  <img className="hidden dark:block" src="/images/dashboard/custom-domain/live.dark.webp" alt="A connected custom domain that is live" loading="lazy" width="1600" height="1025" />
+  <img className="block dark:hidden" src="/images/dashboard/custom-domain/pending.webp" alt="DNS setup with the CNAME target highlighted" loading="lazy" width="2400" height="1538" />
+  <img className="hidden dark:block" src="/images/dashboard/custom-domain/pending.dark.webp" alt="DNS setup with the CNAME target highlighted" loading="lazy" width="2400" height="1538" />
 </Frame>
 
-[Open Domain](https://paysum.io/dashboard/domain)
+## Check the connection
+
+Return to **Custom domains** and select **Refresh**. When the domain shows **Live**, open the address in a private window and check that it serves the correct store over HTTPS. If the connection fails, compare the DNS records with the values shown for this store.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/dashboard/custom-domain/live.webp" alt="A connected custom domain that is live" loading="lazy" width="2400" height="1538" />
+  <img className="hidden dark:block" src="/images/dashboard/custom-domain/live.dark.webp" alt="A connected custom domain that is live" loading="lazy" width="2400" height="1538" />
+</Frame>
+
+[Open Domain](https://dashboard.paysum.io/domain)
