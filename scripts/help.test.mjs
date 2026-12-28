@@ -187,3 +187,21 @@ test('a pending Cash App order is searchable and links to the correct buyer and 
     }
   }
 })
+
+test('crypto guides keep all charge currencies searchable and link to local withdrawal instructions', () => {
+  const overview = articles.get('crypto-coins')
+  const payout = articles.get('withdraw')
+  for (const code of languages) {
+    const ctx = context(code, assets)
+    const page = guide(ctx, overview).body
+    const row = ctx.index().find(([url]) => url === ctx.articlePath(overview))
+    for (const ticker of ['BTC', 'LTC', 'ETH', 'SOL', 'USDC', 'USDT', 'DAI', 'PYUSD', 'USDP',
+      'WBTC', 'LINK', 'UNI', 'AAVE', 'GRT', 'SHIB', 'PEPE']) {
+      assert.ok(page.includes(ticker) && row[4].includes(ticker), code + ' ' + ticker)
+    }
+    assert.ok(page.includes('ERC-20') && page.includes('12'), code)
+    assert.ok(page.includes('href="' + ctx.articlePath(payout) + '"'), code)
+    const withdrawals = guide(ctx, payout).body
+    assert.ok(withdrawals.includes('ERC-20') && withdrawals.includes('ETH'), code)
+  }
+})
