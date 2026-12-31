@@ -6,6 +6,14 @@ icon: "/icons/Download.svg"
 
 Open [Store imports](https://dashboard.paysum.io/import-store) in the store that should receive the products. Check the store name before you enter a key.
 
+## Copy Shopify products once
+
+In the Shopify Dev Dashboard, use an app owned by the same organization as the store. Give it `read_products`, release the version and install it.
+
+In **New import → Shopify**, enter the `.myshopify.com` domain and the client ID and secret from the app’s **Settings**. Paysum obtains a token for this import without saving a Shopify connection. Choose **Use an existing Admin API token** if you already have one.
+
+You can copy up to 250 active products, excluding gift cards. Each product needs 1–50 variants with the same shipping requirement. Review the drafts, stock and delivery before publishing. Shopify orders and coupons stay in Shopify. You only need [protected customer data access](/help/shopify-sync#enable-order-access) for order export or Shopify checkout.
+
 ## Keep or replace the current catalog
 
 A standard import adds products and updates matches. Leave **Replace catalog data on Paysum** off if you want to keep unrelated listings.

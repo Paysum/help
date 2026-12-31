@@ -1,3 +1,5 @@
+const operatorName = 'NELSEC LLC'
+
 const groups = {
   Product: { Storefront:'/features/storefront', Payments:'/features/payments', Delivery:'/features/delivery', Solutions:'/solutions', Pricing:'/pricing', Feedback:'https://feedback.paysum.io/?from=paysum', Roadmap:'https://feedback.paysum.io/roadmap?from=paysum' },
   Developers: { Docs:'https://docs.paysum.io', API:'https://docs.paysum.io/api', Changelog:'/changelog', GitHub:'https://github.com/Paysum' },
@@ -14,7 +16,7 @@ export default function HelpFooter() {
           <img className="help-logo-dark" src="/logo/dark.svg" width="128" height="28" alt="Paysum" />
         </a>
         <p>Hosted storefronts for license keys, digital downloads and Discord roles.</p>
-        <address>Nelson Cybersecurity LLC<br/>1317 Edgewater Dr #6111<br/>Orlando, FL 32804<br/>US</address>
+        <address dir="ltr"><strong>{operatorName}</strong><br/>VAT no. 43-2974952<br/>42 Wooten Cove Rd<br/>Weaverville, NC 28787<br/>US</address>
       </div>
       {Object.entries(groups).map(([title, links]) => <nav key={title} aria-label={title}>
         <strong>{title}</strong>
@@ -22,8 +24,10 @@ export default function HelpFooter() {
       </nav>)}
     </div>
     <div className="end-row">
-      <span>© {new Date().getFullYear()} Nelson Cybersecurity LLC</span>
+      <span>© {new Date().getFullYear()} {operatorName}</span>
       <a href="https://discord.paysum.io">Discord</a>
+      <a className="mobile-destination" href="https://dashboard.paysum.io">Dashboard</a>
+      <a className="mobile-destination" href="https://feedback.paysum.io/?support=1">Support</a>
       <a href="https://github.com/Paysum">GitHub</a>
       <a href="https://x.com/paysumhq">X</a>
       <a href="https://status.paysum.io">System status</a>
