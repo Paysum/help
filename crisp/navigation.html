@@ -11,22 +11,25 @@
 .paysum-help-nav li a,.paysum-help-index-link{display:block;padding:5px 7px;border-radius:5px;overflow-wrap:anywhere}
 .paysum-help-nav [aria-current=page]{background:#2469ce1a;font-weight:700}
 .paysum-help-nav-mobile{display:none}
-.paysum-help-index{--directory-line:#8797ae45;--directory-accent:#2267ce;scroll-margin-top:24px;margin:32px 0;line-height:1.55}
+.paysum-help-index{container:paysum-directory / inline-size;min-width:0;overflow-wrap:anywhere;--directory-line:#8797ae45;--directory-accent:#2267ce;scroll-margin-top:24px;margin:32px 0;line-height:1.55}
 .paysum-help-index *{box-sizing:border-box}
 .paysum-directory-header{border-bottom:1px solid var(--directory-line);padding:0 0 22px}
 .paysum-directory-header h2{margin:0 0 4px;font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.035em}
 .paysum-directory-header p{margin:0;opacity:.76}
-.paysum-directory-layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px;padding-top:22px}
-.paysum-directory-categories{align-self:start;position:sticky;top:14px;min-width:0}
-.paysum-directory-categories button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:8px 10px;margin-bottom:3px;border:0;border-radius:6px;color:inherit;background:transparent;font:inherit;font-size:14px;cursor:pointer}
+.paysum-directory-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:22px}
+.paysum-directory-categories{
+  align-self:start;display:flex;gap:4px;padding-bottom:5px;min-width:0;overflow:auto;overscroll-behavior-x:contain;
+}
+.paysum-directory-categories button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.paysum-directory-categories button{display:flex;flex:none;width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:6px 9px;margin:0;border:0;border-radius:6px;color:inherit;background:transparent;font:inherit;font-size:14px;cursor:pointer}
 .paysum-directory-categories button:hover,.paysum-directory-categories button[aria-pressed=true]{background:#2267ce1a}
 .paysum-directory-categories button[aria-pressed=true]{font-weight:650}
-.paysum-directory-count{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.paysum-directory-count{flex:none;font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
 .paysum-directory-content{min-width:0}
 .paysum-directory-search{display:flex;align-items:center;gap:10px;border:1px solid var(--directory-line);border-radius:8px;padding:0 12px}
 .paysum-directory-search:focus-within{outline:2px solid #5999f4;outline-offset:1px}
 .paysum-directory-search svg{flex:none;opacity:.75}
-.paysum-help-index-filter{min-width:0;flex:1;padding:10px 0;border:0;outline:0;color:inherit;background:transparent;font:inherit;font-size:15px}
+.paysum-help-index-filter{scroll-margin-block:calc(var(--ph-header,70px) + 12px) 1rem;min-width:0;flex:1;padding:10px 0;border:0;outline:0;color:inherit;background:transparent;font:inherit;font-size:15px}
 .paysum-help-index-status{margin:8px 0 16px;font-size:13px;opacity:.76}
 .paysum-help-index-list section{margin:0 0 20px}
 .paysum-help-index-list h3{margin:0;font-size:15px;font-weight:650;border-bottom:1px solid var(--directory-line);padding:5px 0 8px}
@@ -39,17 +42,22 @@
 .paysum-directory-link{display:inline-flex;align-items:center;border:1px solid #8797ae55;border-radius:6px;padding:6px 11px;margin:2px 0 18px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
 .paysum-directory-link:hover{background:#2267ce12}
 @media(max-width:900px){.paysum-help-nav-desktop{display:none}.paysum-help-nav-mobile{display:block;border:1px solid #8895aa55;border-radius:8px;padding:4px 8px}}
-@media(max-width:680px){.paysum-directory-layout{grid-template-columns:minmax(0,1fr);gap:12px}.paysum-directory-categories{position:static;display:flex;overflow:auto;gap:4px;padding-bottom:5px}.paysum-directory-categories button{width:auto;flex:none;white-space:nowrap;margin:0;padding:6px 9px}}
+@container paysum-directory (width > 680px){
+  .paysum-directory-layout{grid-template-columns:208px minmax(0,1fr);gap:28px}
+  .paysum-directory-categories{position:sticky;top:calc(var(--ph-header,0px) + 14px);display:block;padding-bottom:0;max-height:calc(100dvh - var(--ph-header,0px) - 28px)}
+  .paysum-directory-categories button{width:100%;margin-bottom:3px;padding:8px 10px}
+}
 body.paysum-theme{--ph-bg:#101722;--ph-panel:#172232;--ph-line:#2b3a50;--ph-text:#edf4ff;--ph-muted:#aabbd1;--ph-blue:#80baff;background:var(--ph-bg);color:var(--ph-text);color-scheme:dark;font-family:system-ui,sans-serif}
 body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;border-bottom:1px solid var(--ph-line)}
 .paysum-theme .csh-header-background{display:none!important}
 .paysum-theme > header > .csh-wrapper{display:flex;align-items:center;gap:14px;width:auto;max-width:none;padding:10px clamp(14px,3vw,40px);margin:0}
 .paysum-theme .csh-header-main{display:contents}
-.paysum-theme .csh-header-main-logo{float:none;margin:0;margin-right:auto;color:var(--ph-text)!important}
+.paysum-theme .csh-header-main-logo{min-width:0;max-width:100%;overflow-wrap:anywhere;float:none;margin:0;margin-right:auto;color:var(--ph-text)!important}
+.paysum-theme .csh-header-main-logo img{max-width:100%;height:auto}
 .paysum-theme .csh-header-main-actions,.paysum-theme .csh-header-main .csh-clear{display:none}
 .paysum-theme .csh-header-search{flex:0 1 340px;min-width:0;margin:0!important;padding:0!important}
 .paysum-theme .csh-header-search-field{background:var(--ph-panel)!important;border:1px solid var(--ph-line);border-radius:8px;color:var(--ph-text)!important}
-.paysum-theme .csh-header-search-field input{color:inherit!important}
+.paysum-theme .csh-header-search-field input{box-sizing:border-box;min-width:0;max-width:100%;color:inherit!important}
 .paysum-theme .csh-header-search-field input::placeholder{color:var(--ph-muted)}
 .paysum-theme > .paysum-shell{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;background:var(--ph-bg)!important;color:var(--ph-text)}
 .paysum-shell > .csh-wrapper{box-sizing:border-box;width:100%;max-width:1180px;min-width:0;margin:0 auto;padding:clamp(22px,4vw,54px)}
@@ -60,27 +68,43 @@ body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;b
 .paysum-shell .paysum-help-nav a:hover,.paysum-shell .paysum-help-nav summary:hover{color:var(--ph-text);background:var(--ph-panel)}
 .paysum-shell .paysum-help-nav [aria-current=page]{color:var(--ph-blue)}
 .paysum-shell .csh-article > aside{display:none}
-.paysum-shell .csh-article .csh-article-content{float:none;width:100%;max-width:780px;margin:0 auto;background:transparent;color:inherit}
-.paysum-shell .csh-article-content-wrap{padding:0!important}
+.paysum-shell .csh-article .csh-article-content{box-sizing:border-box;min-width:0;float:none;width:100%;max-width:780px;margin:0 auto;background:transparent;color:inherit}
+.paysum-shell .csh-article-content-wrap{min-width:0;overflow-wrap:anywhere;padding:0!important}
+.paysum-shell .csh-article-content-text :is(img,video){max-width:100%;height:auto}
+.paysum-shell .csh-article-content-text iframe{max-width:100%}
+.paysum-shell .csh-article-content-text :is(pre,table){display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;box-sizing:border-box}
+.paysum-shell .csh-article-content-text :is(h2,h3,h4)[id]{scroll-margin-top:calc(var(--ph-header,70px) + 16px)}
 .paysum-shell .csh-article-content-header,.paysum-shell .csh-article-content-text,.paysum-shell .csh-article-content-updated{color:inherit}
 .paysum-shell .csh-article-content-text a,.paysum-shell .csh-article-content-header a{color:var(--ph-blue)}
 .paysum-shell .csh-home{padding:0;color:inherit}
 .paysum-shell .csh-home > :not(.paysum-help-index):not(.paysum-home-top){display:none}
-.paysum-home-top{display:grid;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--ph-line)}
+.paysum-home-top{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--ph-line)}
 .paysum-home-title{margin:0;font:700 clamp(32px,5vw,55px)/1.07 system-ui,sans-serif;letter-spacing:-.045em}
 .paysum-home-top p{margin:9px 0 0;color:var(--ph-muted);font-size:16px}
 .paysum-home-top h2{margin:0 0 12px;font:650 19px/1.3 system-ui,sans-serif}
-.paysum-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.paysum-topic-grid a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--ph-line);border-radius:9px;background:var(--ph-panel);font-size:14px;font-weight:650;color:var(--ph-text);text-decoration:none}
+.paysum-topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(12rem,calc((100% - 20px) / 3))),1fr));gap:10px}
+.paysum-topic-grid a{display:flex;min-width:0;overflow-wrap:anywhere;align-items:center;gap:10px;padding:12px;border:1px solid var(--ph-line);border-radius:9px;background:var(--ph-panel);font-size:14px;font-weight:650;color:var(--ph-text);text-decoration:none}
 .paysum-topic-grid a:hover,.paysum-topic-grid a:focus-visible{border-color:var(--ph-blue);color:var(--ph-blue)}
 .paysum-topic-grid img{width:30px;height:30px;object-fit:contain;flex:none}
 .paysum-theme .paysum-help-index{--directory-line:var(--ph-line);--directory-accent:var(--ph-blue);scroll-margin-top:calc(var(--ph-header,70px) + 16px)}
 .paysum-theme .paysum-directory-header p,.paysum-theme .paysum-help-index-status{color:var(--ph-muted);opacity:1}
 .paysum-theme > footer,.paysum-theme > footer .csh-theme-background-color-default{background:#111b2a!important;color:var(--ph-text)}
 .paysum-browse-toggle{display:none}
-@media(max-width:1050px){.paysum-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.paysum-theme > .paysum-shell{display:block}.paysum-shell > .paysum-help-nav{display:none;position:static;max-height:55dvh;border:0;border-bottom:1px solid var(--ph-line)}.paysum-shell > .paysum-help-nav.is-open{display:block}.paysum-browse-toggle{display:block;color:var(--ph-text);background:var(--ph-panel);border:1px solid var(--ph-line);border-radius:7px;padding:8px;font:inherit;cursor:pointer}}
-@media(max-width:480px){.paysum-theme > header > .csh-wrapper{flex-wrap:wrap}.paysum-theme .csh-header-search{flex-basis:100%}.paysum-topic-grid{grid-template-columns:1fr}}
+@media(any-pointer:coarse){
+  .paysum-theme .csh-header-search-field input,.paysum-help-index-filter{font-size:16px}
+  .paysum-help-nav :is(summary,li a,.paysum-help-index-link),.paysum-directory-categories button,.paysum-help-index-list li a,.paysum-browse-toggle{box-sizing:border-box;min-height:44px}
+}
+@media(max-width:900px){
+  .paysum-theme > .paysum-shell{display:block}
+  .paysum-shell > .paysum-help-nav{
+    display:none;position:fixed;inset:var(--ph-header,70px) 0 auto;z-index:19;
+    max-height:min(65dvh,100dvh - var(--ph-header,70px) - env(safe-area-inset-bottom,0px));
+    overscroll-behavior:contain;background:var(--ph-bg);border:0;border-bottom:1px solid var(--ph-line)
+  }
+  .paysum-shell > .paysum-help-nav.is-open{display:block}
+  .paysum-browse-toggle{display:block;flex:none;color:var(--ph-text);background:var(--ph-panel);border:1px solid var(--ph-line);border-radius:7px;padding:8px;font:inherit;cursor:pointer}
+}
+@media(max-width:480px){.paysum-theme > header > .csh-wrapper{flex-wrap:wrap}.paysum-theme .csh-header-search{flex-basis:100%}}
 </style>
 <script>
 /* paysum-help-navigation */
@@ -187,6 +211,20 @@ body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;b
     Promise.allSettled(sections.map(([, path]) => articles(path))).then(results => {
       let selected = -1;
       const tabs = [];
+      function revealCategory() {
+        const tab = tabs[selected + 1];
+        if (!tab) return;
+        const strip = categories.getBoundingClientRect();
+        const item = tab.getBoundingClientRect();
+        const left = strip.left + categories.clientLeft;
+        const top = strip.top + categories.clientTop;
+        const right = left + categories.clientWidth;
+        const bottom = top + categories.clientHeight;
+        if (item.left < left && item.right < right) categories.scrollLeft += item.left - left;
+        else if (item.right > right && item.left > left) categories.scrollLeft += item.right - right;
+        if (item.top < top && item.bottom < bottom) categories.scrollTop += item.top - top;
+        else if (item.bottom > bottom && item.top > top) categories.scrollTop += item.bottom - bottom;
+      }
       function addCategory(title, id, count) {
         const tab = document.createElement('button');
         tab.type = 'button';
@@ -197,7 +235,11 @@ body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;b
           badge.textContent = count;
           tab.append(badge);
         }
-        tab.addEventListener('click', () => { selected = id; update(); });
+        tab.addEventListener('click', () => {
+          selected = id;
+          update();
+          revealCategory();
+        });
         categories.append(tab);
         tabs.push(tab);
       }
@@ -241,8 +283,11 @@ body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;b
       filter.addEventListener('input', () => {
         selected = -1;
         update();
+        categories.scrollLeft = categories.scrollTop = 0;
       });
       update();
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(revealCategory).observe(categories);
+      else window.addEventListener('resize', revealCategory);
       if (location.hash === '#all-articles') index.scrollIntoView();
     });
   }
@@ -283,12 +328,38 @@ body.paysum-theme > header{position:sticky;top:0;z-index:20;background:#111b2a;b
     toggle.className = 'paysum-browse-toggle';
     toggle.setAttribute('aria-controls', nav.id);
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(nav.classList.toggle('is-open'))));
-    search.closest('form').before(toggle);
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => {
+      const open = !nav.classList.contains('is-open');
+      setOpen(open);
+      if (open) {
+        nav.scrollTop = 0;
+        nav.querySelector('a')?.focus({ preventScroll: true });
+      }
+    });
+    const closeOutside = (event) => {
+      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    nav.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || !nav.classList.contains('is-open')) return;
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+    });
+    (search.closest('form') || search.closest('.csh-header-search')).before(toggle);
     document.body.classList.add('paysum-theme');
     const setHeaderHeight = () => document.body.style.setProperty('--ph-header', header.offsetHeight + 'px');
     setHeaderHeight();
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(setHeaderHeight).observe(header);
+    window.addEventListener('resize', () => {
+      setHeaderHeight();
+      if (!toggle.getClientRects().length) setOpen(false);
+    });
     if (home) mountHome(home);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
